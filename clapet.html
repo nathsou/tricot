@@ -82,6 +82,55 @@
 
 <section class="band">
   <div class="wrap">
+    <p class="kicker">De près</p>
+    <h2>Anatomie d'une aiguille à clapet</h2>
+    <div class="cols inv">
+      <div class="sim" style="background:var(--papier)">
+        <canvas id="anat" aria-label="Une aiguille à clapet de machine familiale, très agrandie, avec ses parties nommées"></canvas>
+        <div class="ctl">
+          <div class="row" id="anatBtns" role="group" aria-label="Parties de l'aiguille"></div>
+          <div class="row">
+            <button class="btn" id="anatClap" aria-pressed="false">Fermer le clapet</button>
+          </div>
+        </div>
+        <p class="etape" id="anatTxt"></p>
+      </div>
+      <div>
+        <p>Une aiguille de machine familiale mesure une dizaine de centimètres. C'est une seule lame d'acier découpée, pliée et rivetée, plus quelques dixièmes de millimètre de jeu bien placés. Touchez une partie pour la voir.</p>
+        <p>Deux détails font tout le travail. Le <em>rivet</em> doit laisser pivoter le clapet sans le laisser battre de côté : un clapet qui flotte ne retombe plus juste dans le crochet. Et la <em>cuillère</em>, le bout creusé du clapet, doit venir coiffer exactement la pointe du crochet. Sinon le fil s'y coince, et la maille saute.</p>
+        <p>Le <em>talon</em>, lui, est la seule partie que le chariot touche : c'est par lui que les cames poussent et tirent l'aiguille, comme on le verra au chapitre suivant. Sur une machine à cartes, c'est aussi par le talon que l'aiguille est choisie, ou pas, pour le motif.</p>
+        <div class="aside">
+          <h3>La barre de mousse</h3>
+          <p>Sur la plupart des machines japonaises, Brother, Singer ou Silver Reed, une longue barre garnie de mousse appuie sur toutes les aiguilles pour les tenir dans leurs rainures. Avec les années, la mousse s'écrase : les aiguilles se soulèvent au passage du chariot et les mailles tombent sans raison apparente. Changer la barre de mousse est souvent la première réparation d'une machine qui sort du grenier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap cols">
+    <div>
+      <p class="kicker">Pourquoi le clapet a gagné</p>
+      <h2>Libérer chaque aiguille</h2>
+      <p>L'aiguille à bec n'est pas moins bonne : elle est plus fine, et son crochet souple ménage les fils délicats. Les métiers Cotton l'ont gardée pour les bas de soie et de nylon jusque dans les années 1960. Mais elle a besoin d'une presse, donc d'une barre commune à toutes les aiguilles.</p>
+      <p>L'aiguille à clapet se ferme seule. Trois choses deviennent alors possibles :</p>
+      <ol>
+        <li><b>Le tricot en rond, vite.</b> Des aiguilles posées en cercle montent et descendent l'une après l'autre en suivant une came fixe : c'est le métier circulaire, qui fait aujourd'hui les tee-shirts et les chaussettes.</li>
+        <li><b>Le choix de chaque aiguille.</b> Puisque chacune bouge seule, on peut en laisser certaines au repos et en pousser d'autres : c'est tout le principe des motifs, des cartes perforées et des chapitres 5 et 6.</li>
+        <li><b>La machine de la maison.</b> Pas de presse, pas de platines : un plateau d'aiguilles et un chariot à cames suffisent. La machine devient assez légère pour la table de la cuisine.</li>
+      </ol>
+      <p>Son défaut est la <em>course</em> : pour que la vieille maille passe derrière le clapet, puis revienne le fermer, l'aiguille doit avancer et reculer plus loin que l'aiguille à bec. Les machines d'aujourd'hui gardent pourtant le clapet, car il est simple, robuste et peu coûteux.</p>
+    </div>
+    <figure class="planche">
+      <img src="img/pepper-1876.png" width="972" height="1000" loading="lazy" alt="Dessin de brevet : une aiguille à clapet vue de côté, en coupe agrandie et de dessus, et une pointe de transfert fendue">
+      <figcaption><b>Brevet américain n° 180 785, John Pepper, 1876.</b> Fig. 1 et 2 : une aiguille à clapet (A), avec son clapet B qui pivote sur le rivet b, et son crochet a. Pepper invente surtout la pièce D, un « point-shifter » : sa fente e vient coiffer le crochet, et l'on fait passer la maille d'une aiguille à l'autre sans fermer le clapet, pour rétrécir. C'est l'ancêtre de l'outil de transfert des machines familiales. Le dessin à droite de la fig. 1, au bout de l'aiguille, est cette pointe. Brevet américain, domaine public.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <h2>Qui l'a inventée ?</h2>
     <div class="anec">
       <article>
@@ -109,6 +158,8 @@
     <ul class="src">
       <li>Matthew Townsend et l'aiguille à clapet de 1849 : <a href="https://web.archive.org/web/20260610121515/https://knittingtogether.org.uk/behind-the-scenes/the-people/matthew-townsend/">Knitting Together, « Matthew Townsend (1817-1879) »</a>.</li>
       <li>Pierre Jeandeau, 1806, et la légende du canif : <a href="https://en.wikipedia.org/wiki/Timeline_of_clothing_and_textiles_technology">Wikipedia, Timeline of clothing and textiles technology</a> ; <a href="https://fibres2fashion.blogspot.com/2012/03/features-of-latch-needle.html">Fibres2Fashion, « Latch Needle »</a>.</li>
+      <li>L'aiguille et le « point-shifter » de John Pepper : <a href="https://patents.google.com/patent/US180785A/en">brevet américain n° 180 785 (1876), Google Patents</a>.</li>
+      <li>Aiguille à bec et aiguille à clapet, course de l'aiguille, aiguilles des métiers Cotton : <a href="https://knittingtogether.org.uk/the-industry-and-me/the-bill-partridge-archive/fully-fashioned-stockings/">Knitting Together, « Fully Fashioned Stockings »</a> ; <a href="https://en.wikipedia.org/wiki/Knitting_machine">Wikipedia, Knitting machine</a>.</li>
       <li>Isaac W. Lamb, brevet américain n° 39 934 du 15 septembre 1863 : voir le chapitre « Deux fontures ».</li>
     </ul>
   </div>
@@ -237,6 +288,96 @@
   });
   onResize(dessine);
   dessine();
+}
+</script>
+<script>
+{
+  const { fit, onResize, couleur } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const cv = $('anat');
+  const PARTIES = {
+    crochet: ["Le crochet", "Il attrape le fil neuf quand l'aiguille recule. Sa pointe est polie, et sa courbe est calculée pour la grosseur de fil de la machine : une machine standard de 4,5 mm n'accepte pas les mêmes laines qu'une machine à grosses mailles de 9 mm."],
+    clapet: ["Le clapet", "La languette mobile. Ouvert, il laisse entrer le fil dans le crochet ; fermé, il fait du crochet un œil lisse, sur lequel la vieille maille glisse et passe par-dessus. Personne ne le pousse : ce sont les mailles qui le basculent."],
+    cuillere: ["La cuillère", "Le bout creusé du clapet. En se fermant, elle coiffe la pointe du crochet, pour que la maille ne s'y accroche pas au passage."],
+    rivet: ["Le rivet", "L'axe sur lequel pivote le clapet, serré dans une fente de la tige. Trop lâche, le clapet bat de côté ; trop serré, il reste coincé, ouvert ou fermé."],
+    tige: ["La tige", "Le corps de l'aiguille, qui coulisse dans sa rainure de la fonture. La vieille maille voyage le long de la tige : derrière le clapet quand l'aiguille avance, puis vers le crochet quand elle recule."],
+    talon: ["Le talon", "La partie qui dépasse de la fonture. Les cames du chariot le saisissent pour faire avancer et reculer l'aiguille. À la main, c'est aussi lui qu'on pousse pour mettre l'aiguille en position A, B, D ou E."],
+    queue: ["La queue", "L'arrière de l'aiguille, qui reste dans la fonture. Sur certaines machines, elle est coudée ou munie d'un second talon pour la sélection du motif."],
+  };
+  let sel = 'clapet', ferme = false;
+  const btns = $('anatBtns');
+  Object.entries(PARTIES).forEach(([k, [nom]]) => {
+    const b = document.createElement('button'); b.className = 'btn'; b.textContent = nom.replace(/^L[ea] |^L'/, '');
+    b.onclick = () => { sel = k; maj(); }; b.dataset.k = k; btns.appendChild(b);
+  });
+  $('anatClap').onclick = () => { ferme = !ferme; $('anatClap').setAttribute('aria-pressed', String(ferme)); $('anatClap').textContent = ferme ? 'Ouvrir le clapet' : 'Fermer le clapet'; maj(); };
+  function maj() {
+    btns.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === sel)));
+    const [nom, txt] = PARTIES[sel];
+    $('anatTxt').innerHTML = `<b>${nom}.</b> ${txt}`;
+    dessine();
+  }
+  function dessine() {
+    const W = cv.clientWidth || 560, H = Math.round(W * 0.42);
+    const { ctx } = fit(cv, H, W);
+    const k = W / 600; ctx.save(); ctx.scale(k, k);
+    ctx.fillStyle = couleur('--papier'); ctx.fillRect(0, 0, 600, 252);
+    const acier = '#8f96a3', clair = '#d6dae1', rouge = '#d9302b';
+    const col = p => p === sel ? rouge : acier;
+    const Y = 140;
+    // fonture suggérée
+    ctx.fillStyle = 'rgba(160,120,80,.18)'; ctx.fillRect(20, Y + 10, 400, 26);
+    ctx.fillStyle = couleur('--doux'); ctx.font = '600 11.5px system-ui, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('rainure de la fonture', 30, Y + 28);
+    // queue
+    ctx.fillStyle = col('queue'); ctx.fillRect(30, Y - 5, 110, 10);
+    ctx.beginPath(); ctx.arc(30, Y, 5, Math.PI / 2, Math.PI * 1.5); ctx.fill();
+    // talon
+    ctx.fillStyle = col('talon');
+    ctx.beginPath(); ctx.moveTo(140, Y - 5); ctx.lineTo(146, Y - 52); ctx.lineTo(172, Y - 52); ctx.lineTo(178, Y - 5); ctx.closePath(); ctx.fill();
+    // tige
+    ctx.fillStyle = col('tige'); ctx.fillRect(140, Y - 5, 330, 10);
+    // fente du clapet
+    ctx.fillStyle = '#4b5059'; ctx.fillRect(398, Y - 2, 62, 4);
+    // crochet
+    ctx.strokeStyle = col('crochet'); ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(466, Y); ctx.lineTo(512, Y); ctx.bezierCurveTo(548, Y, 548, Y - 46, 512, Y - 46); ctx.lineTo(500, Y - 44); ctx.stroke();
+    ctx.strokeStyle = clair; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(470, Y - 2); ctx.lineTo(512, Y - 2); ctx.bezierCurveTo(544, Y - 2, 544, Y - 43, 512, Y - 43); ctx.stroke();
+    // clapet : pivot en (420, Y), longueur 84
+    const piv = [420, Y - 1];
+    const ang = ferme ? Math.atan2(Y - 42 - piv[1], 500 - piv[0]) : Math.PI + 0.42;
+    const L = ferme ? Math.hypot(500 - piv[0], Y - 42 - piv[1]) : 80;
+    ctx.save(); ctx.translate(piv[0], piv[1]); ctx.rotate(ang);
+    ctx.fillStyle = col('clapet'); ctx.fillRect(0, -3.5, L - 12, 7);
+    ctx.fillStyle = col('cuillere');
+    ctx.beginPath(); ctx.ellipse(L - 8, 0, 11, 6.5, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(L - 7, 1, 6, 3, 0, 0, 7); ctx.fill();
+    ctx.restore();
+    // rivet
+    ctx.fillStyle = col('rivet'); ctx.beginPath(); ctx.arc(piv[0], piv[1], 7, 0, 7); ctx.fill();
+    ctx.fillStyle = clair; ctx.beginPath(); ctx.arc(piv[0] - 2, piv[1] - 2, 2.2, 0, 7); ctx.fill();
+    // étiquettes
+    const tipC = [piv[0] + Math.cos(ang) * (L - 8), piv[1] + Math.sin(ang) * (L - 8)];
+    const mid = [piv[0] + Math.cos(ang) * L * 0.45, piv[1] + Math.sin(ang) * L * 0.45];
+    const lab = (p, x, y, tx, ty, al) => {
+      ctx.strokeStyle = p === sel ? rouge : couleur('--doux'); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty + (ty > y ? -12 : 4)); ctx.stroke();
+      ctx.fillStyle = p === sel ? rouge : couleur('--encre');
+      ctx.font = (p === sel ? '800' : '600') + ' 13px system-ui, sans-serif'; ctx.textAlign = al || 'center';
+      ctx.fillText(PARTIES[p][0].replace(/^L[ea] |^L'/, ''), tx, ty);
+    };
+    lab('crochet', 540, Y - 30, 566, Y - 74);
+    lab('clapet', mid[0], mid[1], ferme ? 452 : 360, 40);
+    lab('cuillere', tipC[0], tipC[1], ferme ? 520 : 300, ferme ? 22 : 62);
+    lab('rivet', piv[0], piv[1] + 6, 430, Y + 64);
+    lab('tige', 300, Y + 4, 300, Y + 64);
+    lab('talon', 159, Y - 50, 159, Y - 76);
+    lab('queue', 70, Y + 4, 70, Y + 64);
+    ctx.restore();
+  }
+  onResize(dessine);
+  maj();
 }
 </script>
 </body>
