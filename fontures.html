@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux fontures · Maille après maille</title>
+<meta name="claude:search" content="Chapitre 7 d'un livre interactif sur les machines à tricoter : les machines à deux fontures et les côtes. Simulation où l'on met des aiguilles en travail sur la fonture avant et arrière pour obtenir des côtes 1/1, 2/2 ou du jersey, et où l'on étire le tricot pour voir son élasticité. Histoire : la côte de Derby de Jedediah Strutt (1759), le brevet d'Isaac Lamb (1863), Dubied à Couvet (1867), Passap et la Duomatic.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.photo{border-radius:14px;overflow:hidden;background:var(--panneau)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{font:15px/1.5 var(--sans);color:var(--doux);padding:10px 14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 7</p>
+    <h1>Deux fontures</h1>
+    <p class="lede">Une rangée d'aiguilles tricote du jersey : des V d'un côté, des bosses de l'autre. Ajoutez une seconde rangée en face, et le tricot peut montrer des V sur ses deux faces. C'est tout le secret des côtes, des poignets qui serrent et des cols qui reviennent en place.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap cols inv">
+    <div class="sim">
+      <canvas id="cv" tabindex="0" aria-label="Deux fontures vues de dessus et le tricot côtelé obtenu. Clique sur une aiguille pour la mettre en travail ou hors travail."></canvas>
+      <div class="ctl">
+        <div class="row">
+          <span class="lbl">Montage :</span>
+          <button class="btn" data-p="jersey">Jersey</button>
+          <button class="btn" data-p="c11">Côtes 1/1</button>
+          <button class="btn" data-p="c22">Côtes 2/2</button>
+          <button class="btn" data-p="c31">Côtes 3/1</button>
+        </div>
+        <label class="slider">Étirer <input type="range" id="etire" min="0" max="100" value="0" aria-label="Étirer le tricot en largeur"><output id="etireOut">0 %</output></label>
+      </div>
+      <p class="etape" id="txt"></p>
+    </div>
+    <div>
+      <h2>Pourquoi les côtes se resserrent</h2>
+      <p>Les aiguilles de la fonture avant forment leurs mailles vers l'avant : elles montrent un V. Celles de la fonture arrière les forment vers l'arrière : de face, on voit leur bosse. Dans des côtes 1/1, une maille sur deux est retournée.</p>
+      <p>Au repos, les colonnes de V s'avancent et cachent les colonnes de bosses, qui se replient derrière : le tricot se resserre comme un accordéon. Quand on tire, les bosses réapparaissent ; quand on lâche, tout revient. C'est pour cela que les bords des pulls, les poignets et les bonnets commencent presque toujours par des côtes.</p>
+      <p>Sur une machine à une seule fonture, il faut les « remonter » à la main, maille par maille, avec un petit crochet. Une seconde fonture le fait toute seule, à chaque rang.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>De Derby à Couvet</h2>
+    <div class="anec">
+      <article>
+        <span class="year">1759</span>
+        <h3>La côte de Derby</h3>
+        <p>Jedediah Strutt et son beau-frère William Woollatt font breveter un accessoire pour le métier à bas : une seconde rangée d'aiguilles, dressée, qui retourne une maille sur deux. Les bas côtelés « Derby rib » font fortune, et le brevet résiste à un procès en 1766. Strutt deviendra l'un des grands filateurs de la vallée de la Derwent.</p>
+      </article>
+      <article>
+        <span class="year">1863</span>
+        <h3>Isaac Lamb et sa machine en V</h3>
+        <p>Le 15 septembre 1863, un jeune Américain du Michigan, Isaac Wixom Lamb, obtient le brevet n° 39 934 pour une machine à deux fontures inclinées l'une vers l'autre, en V renversé, avec des aiguilles à clapet. Elle tricote à plat, en côtes, et même en tube pour les jambes de bas. Comme William Lee, Lamb est un homme d'église : il sera pasteur baptiste.</p>
+      </article>
+      <article>
+        <span class="year">1867</span>
+        <h3>Dubied, à Couvet</h3>
+        <p>À l'Exposition universelle de Paris, le Neuchâtelois Édouard Dubied découvre la machine de Lamb et en achète les droits pour l'Europe. Fils d'un fabricant d'absinthe du Val-de-Travers, il en lance la fabrication à Couvet dès 1868. Les machines rectilignes Dubied équiperont les ateliers de bonneterie pendant plus d'un siècle, jusqu'à la faillite de 1987.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <figure class="photo">
+      <img src="img/passap.jpg" alt="La Passap Duomatic de la maison, rouge et grise, avec son chariot double et un livre de points ouvert" loading="lazy">
+      <figcaption>La Passap Duomatic de la maison : deux fontures face à face, et le chariot qui les parcourt toutes les deux d'un seul geste.</figcaption>
+    </figure>
+    <div>
+      <h2>Passap, la machine suisse</h2>
+      <p>Passap naît en 1939 à Dietikon, près de Zurich. Ses machines familiales ont une particularité : deux fontures dès le départ, et un chariot qui travaille sur les deux à la fois. La Duomatic, au tournant des années 1960, devient la plus célèbre.</p>
+      <p>Derrière chaque aiguille de la fonture arrière se trouve un <em>poussoir</em>, une petite pièce qui décide si l'aiguille travaille ou non. Le lecteur de cartes Deco place ces poussoirs selon une carte perforée, et ne la fait avancer que tous les deux ou quatre rangs, au rythme du chariot qui va et vient. Avec les poussoirs, la Duomatic tricote des jacquards à l'endroit comme à l'envers, des côtes fantaisie et des points en relief.</p>
+      <p>Passap cesse de fabriquer des machines à tricoter à la fin des années 1990. Les Duomatic, elles, continuent de tourner dans les ateliers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>Jedediah Strutt, William Woollatt et la côte de Derby : <a href="https://collection.sciencemuseumgroup.org.uk/people/ap10939/strutt-jedediah">Science Museum Group, Jedediah Strutt</a> ; <a href="https://www.derwentvalleymills.org/discover/derwent-valley-mills-history/derwent-valley-mills-key-figures/key-figures-jedediah-strutt-1726-97/">Derwent Valley Mills, « Jedediah Strutt »</a>.</li>
+      <li>Isaac W. Lamb, brevet n° 39 934 du 15 septembre 1863, pasteur baptiste : <a href="https://shiawasseehistory.com/lamb.html">Shiawassee County history, « Isaac Lamb »</a> ; <a href="https://prabook.com/web/isaac.lamb/3760365">Prabook, Isaac Lamb</a>. Les sources divergent sur ses premiers brevets.</li>
+      <li>Édouard Dubied, Couvet et les droits de Lamb en 1867 : <a href="https://hls-dhs-dss.ch/fr/articles/041294/">Dictionnaire historique de la Suisse, Édouard Dubied</a> ; <a href="https://hls-dhs-dss.ch/fr/articles/024956/">Dictionnaire historique de la Suisse, famille Dubied</a>.</li>
+      <li>Passap, Dietikon, Madag, marques Duomatic et Deco : <a href="https://graph.swiss/en/companies/passap-ag/1225671">registre suisse, Passap AG</a> ; <a href="https://trademarks.justia.com/owners/madag-maschinen-und-apparatebau-dietikon-ag-35867">Justia, marques de Madag</a>. L'année exacte de la première Duomatic varie selon les collectionneurs.</li>
+      <li>Fin de la production Passap : <a href="https://groups.google.com/g/rec.crafts.textiles.machine-knit/c/Xh1L2_rQFVE">forum rec.crafts.textiles.machine-knit, décembre 1999</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, shade, vee, bump, onResize, boucle } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const cv = $('cv');
+  const N = 16;                          // aiguilles par fonture
+  const MONTAGES = {
+    jersey: { av: i => true, ar: i => false, txt: "<b>Jersey.</b> Seule la fonture avant travaille : rien que des V de ce côté. Le tricot est souple mais ne revient pas en place, et ses bords roulent." },
+    c11: { av: i => true, ar: i => true, txt: "<b>Côtes 1/1.</b> Une aiguille devant, une derrière, en alternance. Au repos, les colonnes de V cachent les bosses : étire pour les voir apparaître." },
+    c22: { av: i => i % 2 === 0, ar: i => i % 2 === 0, txt: "<b>Côtes 2/2.</b> Deux aiguilles devant, deux derrière. Des côtes plus marquées, très élastiques : les poignets et les bords de bonnet." },
+    c31: { av: i => i % 4 !== 3, ar: i => i % 4 === 2, txt: "<b>Côtes 3/1.</b> Trois mailles endroit, une envers. On peut inventer tous les montages : clique sur les aiguilles de chaque fonture." },
+  };
+  let av, ar, etire = 0, vis = 0;
+  function monter(k) {
+    av = Array.from({ length: N }, (_, i) => MONTAGES[k].av(i));
+    ar = Array.from({ length: N }, (_, i) => MONTAGES[k].ar(i));
+    document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+    $('txt').innerHTML = MONTAGES[k].txt;
+  }
+  // colonnes du tricot, de gauche à droite : fonture arrière décalée d'une demi-aiguille
+  function colonnes() {
+    const c = [];
+    for (let i = 0; i < N; i++) { if (av[i]) c.push('V'); if (ar[i]) c.push('o'); }
+    return c;
+  }
+  let geo;
+  function dessine() {
+    const W = cv.clientWidth || 600, pitch = W / (N + 1.5);
+    const bedH = 120, H = Math.round(bedH + 20 + pitch * 9.5);
+    geo = { W, pitch, bedH };
+    const { ctx } = fit(cv, H, W);
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+    const x0 = pitch * 0.5;
+    // fonture arrière (en haut) et avant (en bas), en V vu de dessus
+    ctx.fillStyle = '#9aa3b3'; ctx.fillRect(0, 8, W, 46);
+    ctx.fillStyle = '#c4c9d2'; ctx.fillRect(0, 64, W, 46);
+    for (let i = 0; i < N; i++) {
+      const xa = x0 + (i + 0.5) * pitch, xr = xa + pitch / 2;
+      // avant : aiguille pointant vers le haut (vers le milieu)
+      ctx.strokeStyle = av[i] ? '#1f2430' : '#7a7f8a'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(xa, 106); ctx.lineTo(xa, av[i] ? 60 : 80); ctx.stroke();
+      ctx.fillStyle = av[i] ? '#b3202a' : '#7a7f8a'; ctx.beginPath(); ctx.arc(xa, 96, 5, 0, 7); ctx.fill();
+      // arrière : aiguille pointant vers le bas
+      ctx.strokeStyle = ar[i] ? '#1f2430' : '#7a7f8a';
+      ctx.beginPath(); ctx.moveTo(xr, 12); ctx.lineTo(xr, ar[i] ? 58 : 38); ctx.stroke();
+      ctx.fillStyle = ar[i] ? '#b3202a' : '#7a7f8a'; ctx.beginPath(); ctx.arc(xr, 22, 5, 0, 7); ctx.fill();
+    }
+    ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'left';
+    for (const [t, y] of [['fonture arrière', 8], ['fonture avant', 92]]) {
+      const tw = ctx.measureText(t).width;
+      ctx.fillStyle = 'rgba(43,21,19,.85)'; ctx.fillRect(4, y + 2, tw + 10, 16);
+      ctx.fillStyle = '#f3e9e1'; ctx.fillText(t, 9, y + 14);
+    }
+    // le tricot
+    const c = colonnes();
+    const sw = Math.min(pitch * 0.95, (W - 20) / Math.max(4, c.length));
+    const largeur = t => (t === 'V' ? sw : sw * (0.18 + 0.82 * vis));
+    const total = c.reduce((s, t) => s + largeur(t), 0), plein = c.length * sw;
+    let x = (W - total) / 2;
+    const y0 = bedH + 14, sh = sw * 0.8, rows = Math.floor((H - y0) / sh);
+    // d'abord les bosses (derrière), puis les V (devant), qui débordent un peu au repos
+    const pos = c.map(t => { const p = { t, x, w: largeur(t) }; x += p.w; return p; });
+    for (const p of pos) if (p.t === 'o') for (let r = 0; r < rows; r++) bump(ctx, p.x, y0 + r * sh, Math.max(p.w, 3), sh, shade('#b3202a', -0.25 + 0.2 * vis));
+    for (const p of pos) if (p.t === 'V') {
+      const extra = (1 - vis) * sw * 0.18;
+      for (let r = 0; r < rows; r++) vee(ctx, p.x - extra / 2, y0 + r * sh - sh * 0.15, p.w + extra, sh, '#d9302b');
+    }
+    ctx.fillStyle = '#f3e9e1'; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(`${c.length} mailles · largeur : ${Math.round(100 * total / plein)} % de la largeur étirée`, W / 2, H - 8);
+  }
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const x0 = geo.pitch * 0.5;
+    if (y < 60) { const i = Math.round((x - x0 - geo.pitch) / geo.pitch); if (i >= 0 && i < N) ar[i] = !ar[i]; }
+    else if (y < 112) { const i = Math.round((x - x0 - geo.pitch / 2) / geo.pitch); if (i >= 0 && i < N) av[i] = !av[i]; }
+    else return;
+    document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', false));
+    $('txt').innerHTML = '<b>Montage libre.</b> Les aiguilles rouges travaillent. Chaque aiguille avant donne une colonne de V, chaque aiguille arrière une colonne de bosses.';
+  });
+  document.querySelectorAll('[data-p]').forEach(b => (b.onclick = () => monter(b.dataset.p)));
+  $('etire').oninput = e => { etire = e.target.value / 100; $('etireOut').textContent = e.target.value + ' %'; };
+  monter('c11');
+  boucle(cv, dt => { vis += (etire - vis) * Math.min(1, dt / 120); dessine(); });
+  onResize(dessine);
+  dessine();
+}
+</script>
+</body>
+</html>
