@@ -59,6 +59,24 @@
 </section>
 
 <section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Toute une maille dans une longueur de fil</h2>
+      <p>Qu'est-ce qui fixe la taille d'une maille ? Pas l'aiguille, comme on le croit souvent, mais la <strong>longueur de fil</strong> que chaque boucle avale : les techniciens l'appellent la <em>longueur de boucle</em>. Sur une machine, c'est exactement ce que règle le cadran de tension du chariot : plus le chiffre est grand, plus la came tire l'aiguille loin en arrière, et plus la boucle est longue.</p>
+      <p>En 1959, le chercheur anglais D. L. Munden montre qu'un jersey laissé au repos prend toujours la même forme : la hauteur d'un rang et la largeur d'une maille sont proportionnelles à la longueur de boucle. Pour un jersey de laine bien détendu, on divise cette longueur par 5,3 environ pour obtenir la hauteur d'un rang, et par 4,2 environ pour la largeur d'une maille. Ces « constantes de Munden » varient un peu selon la fibre et le repos du tricot, mais le principe ne bouge pas : <strong>doubler la longueur de boucle double la taille de la maille</strong>.</p>
+      <p>Faites glisser le curseur : les mailles grandissent, le nombre de mailles aux 10 cm baisse, et la longueur de fil qu'il faut pour un mètre d'écharpe de Lulu change aussi. Une écharpe jacquard en consomme beaucoup : à chaque rang, les deux fils traversent toute la largeur, l'un en tricotant, l'autre en flottant derrière.</p>
+    </div>
+    <div class="sim">
+      <canvas id="cvGeo" aria-label="Quelques mailles dessinées à l'échelle, avec leur largeur et leur hauteur"></canvas>
+      <div class="ctl">
+        <label class="slider">Longueur de boucle <input type="range" id="lb" min="8" max="30" step="0.5" value="17" aria-label="Longueur de boucle en millimètres"><output id="lbOut">17 mm</output></label>
+      </div>
+      <p class="etape" id="geoTxt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap">
     <h2>Avant les machines, les mains</h2>
     <div class="anec">
@@ -87,6 +105,7 @@
     <ul class="src">
       <li>Premiers tricots égyptiens et nålbinding : <a href="https://collections.vam.ac.uk/item/O107787/pair-of-socks-unknown">Victoria and Albert Museum, paire de chaussettes romano-égyptiennes</a> ; <a href="https://en.wikipedia.org/wiki/History_of_knitting">Wikipedia, History of knitting</a>.</li>
       <li>Retable de Buxtehude, maître Bertram, vers 1400-1410 : <a href="https://online-sammlung.hamburger-kunsthalle.de/en/objekt/HK-501">Hamburger Kunsthalle, collection en ligne</a> ; <a href="https://en.wikipedia.org/wiki/Master_Bertram">Wikipedia, Master Bertram</a>.</li>
+      <li>Longueur de boucle et constantes de Munden (D. L. Munden, <em>Journal of the Textile Institute</em>, 1959) : <a href="https://archive.nptel.ac.in/content/storage2/courses/116102008/relation%20between%20geometry%20and%20proiperties%20of%20a%20loop/geometry%20of%20a%20loop.html">NPTEL, « Geometry of a loop »</a> ; valeurs de 5,3 et 4,2 pour la laine d'après le même cours, qui donne des valeurs entre 5,3 et 5,8, et entre 4,1 et 4,8, selon les fibres.</li>
       <li>Bonnetiers de Troyes, 1505 : <a href="https://musees-troyes.com/wp-content/uploads/2025/02/AideALaVisite.Bonneterie.Final_.BD2-.pdf">Musées de Troyes, aide à la visite du musée de la Bonneterie</a>.</li>
     </ul>
   </div>
@@ -199,6 +218,37 @@
       ctx.strokeStyle = rayures && (rangs - 1) % 2 ? FIL2 : FIL; ctx.lineWidth = geo.th;
       ctx.beginPath(); ctx.moveTo(X(P[5][0]), P[5][1]); ctx.quadraticCurveTo(X(W - 10), P[5][1] - geo.h, X(W + 20), 0); ctx.stroke();
     }
+  }
+
+  // ---------- la géométrie d'une maille ----------
+  {
+    const cvG = document.getElementById('cvGeo'), KC = 5.3, KW = 4.2;
+    function geo() {
+      const l = +document.getElementById('lb').value;
+      document.getElementById('lbOut').textContent = l.toString().replace('.', ',') + ' mm';
+      const c = l / KC, w = l / KW;                       // en mm
+      const W = cvG.clientWidth || 420, H = 300;
+      const { ctx } = window.Livre.fit(cvG, H, W);
+      ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+      const px = Math.min(14, (W - 120) / (w * 5.2));    // pixels par mm, fixe pour la plupart des écrans
+      const sw = w * px, sh = c * px, nx = 5, ny = Math.min(9, Math.floor((H - 70) / sh));
+      const x0 = 70, y0 = 20;
+      for (let r = 0; r < ny; r++) for (let k = 0; k < nx; k++) window.Livre.vee(ctx, x0 + k * sw, y0 + r * sh, sw, sh * 1.12, (k + r) % 4 === 1 ? '#d9302b' : '#b3202a');
+      ctx.strokeStyle = '#f3e9e1'; ctx.fillStyle = '#f3e9e1'; ctx.lineWidth = 1.5; ctx.font = '700 13px system-ui, sans-serif';
+      // largeur d'une maille
+      const yb = y0 + ny * sh + 16;
+      ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x0 + sw, yb); ctx.moveTo(x0, yb - 5); ctx.lineTo(x0, yb + 5); ctx.moveTo(x0 + sw, yb - 5); ctx.lineTo(x0 + sw, yb + 5); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.fillText(`une maille : ${w.toFixed(1).replace('.', ',')} mm de large`, x0, yb + 20);
+      // hauteur d'un rang
+      ctx.beginPath(); ctx.moveTo(x0 - 14, y0); ctx.lineTo(x0 - 14, y0 + sh); ctx.moveTo(x0 - 19, y0); ctx.lineTo(x0 - 9, y0); ctx.moveTo(x0 - 19, y0 + sh); ctx.lineTo(x0 - 9, y0 + sh); ctx.stroke();
+      ctx.save(); ctx.translate(x0 - 22, y0 + sh / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(`${c.toFixed(1).replace('.', ',')} mm`, 0, 0); ctx.restore();
+      // le fil pour un mètre d'écharpe : 47 mailles, deux fils par rang (l'un tricote, l'autre flotte)
+      const rangsParMetre = 1000 / c, filParRang = 47 * l + 47 * w;
+      const metres = rangsParMetre * filParRang / 1000;
+      document.getElementById('geoTxt').innerHTML = `<b>${Math.round(100 / w)} mailles et ${Math.round(100 / c)} rangs pour 10 cm.</b> Pour un mètre d'écharpe de Lulu (47 mailles de large, en deux couleurs), il faut environ <b>${Math.round(metres / 10) * 10} m de fil</b>, dont la moitié à peu près part dans les boucles et le reste dans les flottés.`;
+    }
+    document.getElementById('lb').addEventListener('input', geo);
+    window.Livre.onResize(geo); geo();
   }
 
   boucle(cv, dt => {
