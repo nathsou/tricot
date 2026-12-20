@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deux fontures · Maille après maille</title>
-<meta name="claude:search" content="Chapitre 7 d'un livre interactif sur les machines à tricoter : les machines à deux fontures et les côtes. Simulation où l'on met des aiguilles en travail sur la fonture avant et arrière pour obtenir des côtes 1/1, 2/2 ou du jersey, et où l'on étire le tricot pour voir son élasticité. Histoire : la côte de Derby de Jedediah Strutt (1759), le brevet d'Isaac Lamb (1863), Dubied à Couvet (1867), Passap et la Duomatic.">
+<meta name="claude:search" content="Chapitre 7 d'un livre interactif sur les machines à tricoter : les machines à deux fontures et les côtes. Simulation où l'on met des aiguilles en travail sur la fonture avant et arrière pour obtenir des côtes 1/1, 2/2 ou du jersey, et où l'on étire le tricot pour voir son élasticité. Le brevet d'Isaac Lamb en coupe, et une simulation du tricot tubulaire et des côtes sur deux fontures. Histoire : la côte de Derby de Jedediah Strutt (1759), le brevet d'Isaac Lamb (1863), Dubied à Couvet (1867), Passap et la Duomatic.">
 <link rel="stylesheet" href="css/livre.css">
 <style>
 .photo{border-radius:14px;overflow:hidden;background:var(--panneau)}
@@ -77,6 +77,43 @@
 </section>
 
 <section class="band">
+  <div class="wrap">
+    <p class="kicker">Le brevet de 1863, de près</p>
+    <h2>Deux fontures en V, et un tube sans couture</h2>
+    <div class="cols">
+      <figure class="planche">
+        <img src="img/lamb-1863-coupe.png" width="848" height="980" loading="lazy" alt="Dessin de brevet : coupe verticale de la machine de Lamb, deux fontures inclinées en V renversé, fixées à la table par une presse à vis">
+        <figcaption><b>Brevet d'Isaac W. Lamb, n° 39 934, 1863, fig. 3.</b> La machine coupée en travers. Les deux plaques à aiguilles, A et A', se font face en V renversé ; les aiguilles <i>b</i> et <i>b'</i> y glissent dans leurs rainures. Au sommet, le guide-fil N. En bas, la presse à vis B qui serre la machine au bord de la table, comme on le fait encore aujourd'hui. Brevet américain, domaine public.</figcaption>
+      </figure>
+      <div>
+        <p>Lamb décrit sa machine comme « deux plaques à aiguilles plates », inclinées l'une vers l'autre, dont les faces rainurées sont « inclinées vers le haut, l'une vers l'autre ». Les têtes des aiguilles des deux fontures se rejoignent au sommet du V, juste sous le guide-fil : un seul fil peut donc servir aux deux rangées.</p>
+        <p>Le chariot, que Lamb appelle un <em>cadre coulissant</em>, porte une came en V pour chaque fonture. En débrayant l'une ou l'autre, on choisit :</p>
+        <ul>
+          <li><b>les deux à chaque passage</b> : la maille va de l'avant à l'arrière, ce sont des côtes ;</li>
+          <li><b>l'avant à l'aller, l'arrière au retour</b> : le fil fait le tour par les bords, et l'on obtient un tube, comme sur un métier circulaire. Lamb le dit lui-même : le travail des deux rangées est « réuni aux extrémités », et vaut celui d'une machine circulaire ;</li>
+          <li><b>une seule fonture</b> : un jersey ordinaire, comme sur la plupart des machines familiales.</li>
+        </ul>
+        <p>Pour un bas, il suffit ensuite de retirer des aiguilles aux bords pour rétrécir le tube : jambe, cheville, pied, sans couture. Sur la Passap de la maison, ce tricot tubulaire s'obtient de la même façon, une fonture à l'aller, l'autre au retour.</p>
+      </div>
+    </div>
+    <div class="sim" style="margin-top:24px;background:var(--papier)">
+      <canvas id="tube" aria-label="Deux fontures vues de dessus et le chemin du fil, rang après rang : côtes ou tube"></canvas>
+      <div class="ctl">
+        <div class="row" role="radiogroup" aria-label="Ce que font les deux fontures" id="tubeModes">
+          <button class="btn" data-m="tube">Tube : avant, puis arrière</button>
+          <button class="btn" data-m="cotes">Côtes : les deux à chaque passage</button>
+        </div>
+        <div class="row">
+          <button class="btn main" id="tubePasse">Passer le chariot</button>
+          <button class="btn" id="tubeRaz">Recommencer</button>
+        </div>
+      </div>
+      <p class="etape" id="tubeTxt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap cols">
     <figure class="photo">
       <img src="img/passap.jpg" alt="La Passap Duomatic de la maison, rouge et grise, avec son chariot double et un livre de points ouvert" loading="lazy">
@@ -96,6 +133,7 @@
     <h2>Sources du chapitre</h2>
     <ul class="src">
       <li>Jedediah Strutt, William Woollatt et la côte de Derby : <a href="https://collection.sciencemuseumgroup.org.uk/people/ap10939/strutt-jedediah">Science Museum Group, Jedediah Strutt</a> ; <a href="https://www.derwentvalleymills.org/discover/derwent-valley-mills-history/derwent-valley-mills-key-figures/key-figures-jedediah-strutt-1726-97/">Derwent Valley Mills, « Jedediah Strutt »</a>.</li>
+      <li>Le texte et les dessins du brevet de Lamb (plaques à aiguilles en V, cadre coulissant, travail « équivalent à celui d'une machine circulaire ») : <a href="https://patents.google.com/patent/US39934A/en">brevet américain n° 39 934, Google Patents</a>.</li>
       <li>Isaac W. Lamb, brevet n° 39 934 du 15 septembre 1863, pasteur baptiste : <a href="https://shiawasseehistory.com/lamb.html">Shiawassee County history, « Isaac Lamb »</a> ; <a href="https://prabook.com/web/isaac.lamb/3760365">Prabook, Isaac Lamb</a>. Les sources divergent sur ses premiers brevets.</li>
       <li>Édouard Dubied, Couvet et les droits de Lamb en 1867 : <a href="https://hls-dhs-dss.ch/fr/articles/041294/">Dictionnaire historique de la Suisse, Édouard Dubied</a> ; <a href="https://hls-dhs-dss.ch/fr/articles/024956/">Dictionnaire historique de la Suisse, famille Dubied</a>.</li>
       <li>Passap, Dietikon, Madag, marques Duomatic et Deco : <a href="https://graph.swiss/en/companies/passap-ag/1225671">registre suisse, Passap AG</a> ; <a href="https://trademarks.justia.com/owners/madag-maschinen-und-apparatebau-dietikon-ag-35867">Justia, marques de Madag</a>. L'année exacte de la première Duomatic varie selon les collectionneurs.</li>
@@ -191,6 +229,107 @@
   boucle(cv, dt => { vis += (etire - vis) * Math.min(1, dt / 120); dessine(); });
   onResize(dessine);
   dessine();
+}
+</script>
+<script>
+{
+  const { fit, onResize, boucle, reduce, couleur } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const cv = $('tube');
+  const N = 10;
+  let mode = 'tube', passes = 0, anim = 0;   // anim : 0..1 avancement du passage en cours
+  const TXT = {
+    tube: "<b>Le tube.</b> À l'aller, seule la fonture avant tricote ; au retour, seule la fonture arrière. Au bout de chaque rang, le fil passe d'une fonture à l'autre par le bord : vu en bout, il tourne en spirale. Le tricot est un tube, sans couture.",
+    cotes: "<b>Les côtes.</b> À chaque passage, les deux fontures tricotent : le fil fait des allers-retours de l'avant à l'arrière, entre chaque paire d'aiguilles. Le tricot est une seule épaisseur, endroit d'un côté et envers de l'autre, en alternance : des côtes 1/1.",
+  };
+  const btns = $('tubeModes').querySelectorAll('button');
+  const choisir = m => { mode = m; passes = 0; anim = 0; btns.forEach(b => { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(b.dataset.m === m)); b.setAttribute('aria-pressed', String(b.dataset.m === m)); }); $('tubeTxt').innerHTML = TXT[m]; };
+  btns.forEach(b => b.onclick = () => choisir(b.dataset.m));
+  $('tubePasse').onclick = () => { if (anim > 0 && anim < 1) return; anim = 0.001; };
+  $('tubeRaz').onclick = () => choisir(mode);
+  // positions des aiguilles (vue de dessus)
+  function geo() {
+    const W = cv.clientWidth || 700, H = Math.round(Math.min(330, Math.max(260, W * 0.42)));
+    return { W, H };
+  }
+  function chemin(p, x0, pas, yAv, yAr) {
+    // points du fil pour le passage p (0 : aller de gauche à droite)
+    const pts = [], aller = p % 2 === 0;
+    for (let k = 0; k < N; k++) {
+      const i = aller ? k : N - 1 - k;
+      if (mode === 'tube') pts.push([x0 + i * pas, (p % 2 === 0) ? yAv : yAr]);
+      else if (aller) { pts.push([x0 + i * pas, yAv]); pts.push([x0 + (i + 0.5) * pas, yAr]); }
+      else { pts.push([x0 + (i + 0.5) * pas, yAr]); pts.push([x0 + i * pas, yAv]); }
+    }
+    return pts;
+  }
+  function dessine() {
+    const { W, H } = geo();
+    const { ctx } = fit(cv, H, W);
+    const encre = couleur('--encre'), doux = couleur('--doux');
+    ctx.fillStyle = couleur('--papier'); ctx.fillRect(0, 0, W, H);
+    const etroit = W < 560;
+    const L = etroit ? W - 20 : W * 0.62, x0 = 30, pas = (L - 50) / (N - 0.5);
+    const yAr = 70, yAv = H - 90;
+    ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'left';
+    // fontures
+    ctx.fillStyle = 'rgba(160,120,80,.16)'; ctx.fillRect(x0 - 16, yAr - 34, L - 10, 30); ctx.fillRect(x0 - 16, yAv + 4, L - 10, 30);
+    ctx.fillStyle = doux; ctx.fillText('fonture arrière', x0 - 12, yAr - 40); ctx.fillText('fonture avant', x0 - 12, yAv + 50);
+    for (let i = 0; i < N; i++) {
+      ctx.fillStyle = '#9aa1ad';
+      ctx.fillRect(x0 + i * pas - 2, yAv + 4, 4, 28);
+      const xb = mode === 'tube' ? x0 + i * pas : x0 + (i + 0.5) * pas;
+      ctx.fillRect(xb - 2, yAr - 34, 4, 28);
+    }
+    // rangs déjà faits (les plus récents en plus foncé)
+    const nb = passes + (anim > 0 ? 1 : 0);
+    for (let p = Math.max(0, nb - 6); p < nb; p++) {
+      const age = nb - 1 - p, dy = age * 7;
+      const pts = chemin(p, x0, pas, yAv + dy, yAr + dy);
+      const enCours = anim > 0 && p === nb - 1;
+      const n = enCours ? Math.max(1, Math.round(pts.length * anim)) : pts.length;
+      ctx.strokeStyle = age === 0 ? '#d9302b' : `rgba(179,32,42,${0.55 - age * 0.08})`;
+      ctx.lineWidth = age === 0 ? 3.5 : 2.5; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      // liaison avec le rang précédent, par le bord
+      if (p > 0) { const prev = chemin(p - 1, x0, pas, yAv + dy + 7, yAr + dy + 7); const a = prev[prev.length - 1]; ctx.moveTo(a[0], a[1]); ctx.lineTo(pts[0][0] + (p % 2 ? 14 : -14), (a[1] + pts[0][1]) / 2); ctx.lineTo(pts[0][0], pts[0][1]); }
+      else ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let k = 1; k < n; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+      ctx.stroke();
+      for (let k = 0; k < n; k++) { ctx.fillStyle = age === 0 ? '#d9302b' : 'rgba(179,32,42,.4)'; ctx.beginPath(); ctx.arc(pts[k][0], pts[k][1], 3.4, 0, 7); ctx.fill(); }
+      if (enCours) {
+        const c = pts[n - 1];
+        ctx.fillStyle = 'rgba(226,169,59,.85)'; ctx.fillRect(c[0] - 18, yAr - 4, 36, yAv - yAr + 8);
+        ctx.fillStyle = '#5a3d00'; ctx.textAlign = 'center'; ctx.fillText('chariot', c[0], (yAr + yAv) / 2 + 4); ctx.textAlign = 'left';
+      }
+    }
+    // vue en bout
+    if (!etroit) {
+      const cx = W * 0.83, cy = H / 2 - 6, rx = Math.min(W * 0.12, 90), ry = rx * 0.62;
+      ctx.fillStyle = encre; ctx.textAlign = 'center'; ctx.fillText('le tricot vu en bout', cx, 26);
+      if (mode === 'tube') {
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#7e141c'; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#d9302b'; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI); ctx.stroke();
+        ctx.fillStyle = doux; ctx.fillText('arrière', cx, cy - ry - 12); ctx.fillText('avant', cx, cy + ry + 22);
+        ctx.fillText('un tube', cx, cy + 4);
+      } else {
+        ctx.strokeStyle = '#d9302b'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let k = 0; k <= 10; k++) { const x = cx - rx + k * rx / 5; ctx.lineTo(x, cy + (k % 2 ? -14 : 14)); }
+        ctx.stroke();
+        ctx.fillStyle = doux; ctx.fillText('une seule épaisseur, en zigzag', cx, cy + 44);
+      }
+    }
+    ctx.fillStyle = doux; ctx.textAlign = 'left';
+    ctx.fillText(`${passes} passage${passes > 1 ? 's' : ''}${mode === 'tube' ? ` · ${Math.floor(passes / 2)} tour${Math.floor(passes / 2) > 1 ? 's' : ''} de tube` : ''}`, x0 - 12, H - 10);
+  }
+  boucle(cv, dt => {
+    if (anim > 0) { anim += dt / (reduce ? 150 : 1300); if (anim >= 1) { anim = 0; passes++; } }
+    dessine();
+  });
+  onResize(dessine);
+  choisir('tube');
 }
 </script>
 </body>
