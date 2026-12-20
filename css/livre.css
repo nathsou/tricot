@@ -1,0 +1,100 @@
+/* Le livre des machines à tricoter : feuille de style commune. Aucune police externe. */
+:root{color-scheme:light dark;
+  --rouge:#b3202a;--rouge-f:#7e141c;--rouge-vif:#d9302b;--rose:#f6d9d3;
+  --papier:light-dark(#fbf6ee,#1b1311);--encre:light-dark(#2b1d1a,#f3e9e1);--doux:light-dark(#6d5853,#c4b1a9);
+  --panneau:light-dark(#f3e8da,#2a1f1c);--trait:light-dark(#e2d1bf,#43332d);--lien:light-dark(#a01d26,#ff9c92);
+  --sapin:#1e3c35;--or:#e2a93b;--bleu:#2453a6;--creme:#f6f1e4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--encre);font:18px/1.62 var(--serif);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(27px,3.4vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--lien);text-underline-offset:3px}
+em{font-style:italic}
+img{max-width:100%}
+figure{margin:0}
+.band{padding-block:clamp(30px,4.4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.narrow{max-width:760px}
+.soft{color:var(--doux)}
+.note{font-size:15px}
+.kicker{font:700 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;opacity:.85}
+
+/* barre du haut */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(5vw,16px);font:600 14px/1.2 var(--sans);background:var(--rouge-f);color:#fbe9e5}
+.topbar a{color:inherit;text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.topbar .titre{display:flex;align-items:center;gap:8px}
+.topbar .titre svg{flex:none}
+
+/* en-tête de chapitre */
+.hero{background:var(--rouge);color:#fff;position:relative}
+.hero .lede{font-size:clamp(18px,1.7vw,21px);color:#fde4df;max-width:58ch}
+.hero a{color:#fff}
+.hero .kicker{color:#ffd6cf}
+.hero-tricot{position:absolute;inset:auto 0 0 0;height:22px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(255,255,255,.14) 6px 7px);opacity:.7;pointer-events:none}
+
+/* colonnes texte + illustration */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3.4vw,48px);align-items:start}
+.cols.inv{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media(max-width:820px){.cols,.cols.inv{grid-template-columns:minmax(0,1fr)}}
+
+/* panneau de simulation */
+.sim{background:var(--panneau);border:1px solid var(--trait);border-radius:16px;padding:14px}
+.sim canvas{display:block;width:100%;border-radius:10px;touch-action:none}
+.sim .cap{font:15px/1.45 var(--sans);color:var(--doux);margin:10px 2px 0;max-width:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{margin-top:12px;display:grid;gap:10px}
+.lbl{font:600 14px/1.2 var(--sans);color:var(--doux);margin-right:2px}
+.btn{font:600 15px/1 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--trait);background:var(--papier);color:var(--encre);cursor:pointer}
+.btn:hover{border-color:var(--rouge)}
+.btn.main,.btn[aria-pressed=true]{background:var(--rouge);border-color:var(--rouge);color:#fff}
+.btn:focus-visible,canvas:focus-visible,input:focus-visible,a:focus-visible,.seg input:focus-visible+label{outline:3px solid var(--or);outline-offset:2px}
+input[type=range]{accent-color:var(--rouge);width:100%;min-height:32px}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:600 14px/1.2 var(--sans);color:var(--doux)}
+.slider output{font-variant-numeric:tabular-nums;color:var(--encre);min-width:3ch;text-align:right}
+.etape{font:16px/1.5 var(--sans);background:var(--papier);border-left:4px solid var(--rouge);border-radius:0 10px 10px 0;padding:10px 14px;margin-top:12px;min-height:4.6em}
+.etape b{color:var(--rouge)}
+
+/* encadrés */
+.aside{background:var(--panneau);border-left:5px solid var(--rouge);border-radius:0 14px 14px 0;padding:16px 20px;margin:1.4em 0}
+.aside h3{font-size:18px;margin-bottom:.3em}
+.aside p:last-child{margin-bottom:0}
+.lulu{display:flex;gap:12px;align-items:center;background:var(--creme);color:#2b2418;border-radius:14px;padding:10px 14px;margin-top:14px}
+.lulu canvas{width:46px;height:auto;flex:none;image-rendering:pixelated;border-radius:4px}
+.lulu p{margin:0;font:15px/1.45 var(--sans)}
+.cite{font-style:italic;border-left:3px solid var(--trait);padding-left:14px;margin:1em 0;color:var(--doux)}
+
+/* étapes numérotées et anecdotes */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:20px}
+.step{border-top:4px solid var(--rouge);padding-top:12px}
+.step b{display:block;font:800 30px/1 var(--sans);color:var(--rouge)}
+.anec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px;margin-top:22px}
+.anec article{background:var(--panneau);border-radius:14px;padding:18px 20px}
+.anec p{font-size:17px}
+.year{font:800 38px/1 var(--sans);color:var(--rouge);display:block;margin-bottom:6px}
+.rouge-band{background:var(--rouge);color:#fff}
+.rouge-band .soft{color:#fde4df}
+.rouge-band a{color:#fff}
+.sombre-band{background:var(--rouge-f);color:#fbe9e5}
+.sombre-band .soft{color:#f0c9c2}
+
+/* sources */
+.src{font:15px/1.5 var(--sans);color:var(--doux);padding-left:1.2em}
+.src li{margin-bottom:6px}
+.src a{overflow-wrap:anywhere}
+
+/* navigation entre chapitres */
+.chapnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:8px}
+.chapnav a{display:block;text-decoration:none;color:var(--encre);background:var(--panneau);border:1px solid var(--trait);border-radius:14px;padding:14px 18px}
+.chapnav a:hover{border-color:var(--rouge)}
+.chapnav small{display:block;font:700 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--rouge);margin-bottom:4px}
+.chapnav .suiv{text-align:right}
+.fin{border-top:1px solid var(--trait)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

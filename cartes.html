@@ -5,79 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Du trou à la maille</title>
 <meta name="claude:search" content="Chapitre interactif d'un livre sur les machines à tricoter : on perce une carte perforée de 24 mailles et l'on regarde une machine tricoter le motif jacquard en deux couleurs, à l'endroit ou à l'envers avec ses flottés. Motifs de flocons, sapins, rennes et de Lulu, la peluche dragon, reproductions d'un pull, d'une écharpe et d'un bonnet, anecdotes historiques sourcées sur les cartes perforées et le jacquard.">
+<link rel="stylesheet" href="css/livre.css">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#12182b,#eef1f8);--soft:light-dark(#4a5470,#aab4cc);
-  --blue:#2453a6;--navy:#0f2153;--green:#2f9a49;--red:#d63a2f;--cream:#f6f1e4;
-  --panel:light-dark(#f2f4f9,#131d3d);--line:light-dark(#d9deea,#26325a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
-h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
-h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
-h3{font-size:19px;font-weight:700;line-height:1.25}
-p{margin:0 0 1em;max-width:68ch}
-a{color:inherit;text-underline-offset:3px}
-.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--blue);color:#fff}
-.hero .lede{font-size:clamp(17px,1.6vw,19px);color:#dfe8fb;max-width:60ch}
 .atelier{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:22px;align-items:start}
 @media(max-width:760px){.atelier{grid-template-columns:minmax(0,1fr)}}
-.carte{background:#173f86;border-radius:14px;padding:12px}
+.carte{background:var(--rouge-f);border-radius:14px;padding:12px}
 .carte canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:6px}
-.cap{font-size:14px;color:#cfdcf7;margin:8px 2px 0}
-.machine{background:#0d1c42;border-radius:14px;padding:12px}
+.hero .cap{font:14px/1.45 var(--sans);color:#fde4df;margin:8px 2px 0}
+.machine{background:#2b1513;border-radius:14px;padding:12px}
 .machine canvas{display:block;width:100%;border-radius:8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctl{margin-top:14px;display:grid;gap:10px}
-button,.seg label{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
-button:hover{background:rgba(255,255,255,.16)}
-button:focus-visible,.seg input:focus-visible+label,canvas:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
-button.main{background:#fff;color:var(--navy);border-color:#fff}
-button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.hero button,.seg label{font:600 15px/1 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.hero button:hover{background:rgba(255,255,255,.16)}
+.hero button.main{background:#fff;color:var(--rouge-f);border-color:#fff}
+.hero button[aria-pressed=true]{background:#fff;color:var(--rouge-f);border-color:#fff}
 .seg{display:inline-flex;gap:0;border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.35)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{border:0;border-radius:0;display:inline-flex;align-items:center}
-.seg input:checked+label{background:#fff;color:var(--navy)}
-.lbl{font-size:14px;color:#cfdcf7;margin-right:4px}
+.seg input:checked+label{background:#fff;color:var(--rouge-f)}
+.hero .lbl{color:#fde4df}
 input[type=color]{width:44px;height:44px;border:2px solid rgba(255,255,255,.35);border-radius:50%;padding:2px;background:none;cursor:pointer}
-.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#dfe8fb;margin-top:10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:15px/1.4 var(--sans);color:#fde4df;margin-top:10px}
 .stats b{color:#fff;font-variant-numeric:tabular-nums}
 .warn b{color:#ffd24a}
-.lulu{display:flex;gap:12px;align-items:center;background:var(--cream);color:#2b2418;border-radius:14px;padding:10px 14px;margin-top:14px}
-.lulu canvas{width:52px;height:auto;flex:none;image-rendering:pixelated}
-.lulu p{margin:0;font-size:15px;line-height:1.45}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:20px}
-.step{border-top:4px solid var(--blue);padding-top:12px}
-.step b{display:block;font-size:30px;color:var(--blue);line-height:1}
-.dark-band{background:var(--navy);color:#eef1f8}
-.dark-band .soft{color:#b9c6e6}
-.soft{color:var(--soft)}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px);margin-top:22px}
 .piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 .piece img,.piece canvas{width:100%;display:block;border-radius:10px}
-.piece figcaption{grid-column:1/-1;font-size:15px}
+.piece figcaption{grid-column:1/-1;font:15px/1.5 var(--sans)}
 .duo{align-items:start}
 figure{margin:0}
-.anec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:22px}
-.anec article{background:var(--panel);border-radius:14px;padding:18px 20px}
-.year{font-size:40px;font-weight:800;color:var(--red);line-height:1;display:block;margin-bottom:6px}
-.green-band{background:var(--green);color:#fff}
-.green-band .soft{color:#e3f5e7}
-.src{font-size:14px;color:var(--soft)}
-.src li{margin-bottom:4px}
-.src a{overflow-wrap:anywhere}
-.note{font-size:14px}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <header class="band hero">
   <div class="wrap">
+    <p class="kicker">Chapitre 5</p>
     <h1>Du trou à la maille</h1>
     <p class="lede">Sur une machine à cartes perforées, chaque trou dit à une aiguille : « prends l'autre fil ». Perce la carte, lance le chariot et regarde le jacquard pousser sous la fonture, rang après rang.</p>
 
@@ -142,7 +106,7 @@ figure{margin:0}
   </div>
 </section>
 
-<section class="band dark-band">
+<section class="band sombre-band">
   <div class="wrap">
     <h2>Les flottés, ou pourquoi un motif peut « tirer »</h2>
     <p class="soft">Un flotté trop long accroche les doigts et fronce le tricot. Il n'y a pas de règle unique : tout dépend du fil, de la jauge et de ce que l'on tricote. Pour le raccourcir, on ajoute un petit point isolé dans le vide, ou l'on accroche le fil en cours de route. Le compteur sous la machine mesure le plus long flotté de ta carte ; Lulu tire la sonnette d'alarme au-delà de 12 mailles. Dessine un grand aplat pour voir.</p>
@@ -179,10 +143,10 @@ figure{margin:0}
   </div>
 </section>
 
-<section class="band green-band">
+<section class="band rouge-band">
   <div class="wrap">
     <h2>D'où viennent ces motifs et ces cartes</h2>
-    <div class="anec" style="color:var(--ink)">
+    <div class="anec" style="color:var(--encre)">
       <article>
         <span class="year">1725</span>
         <h3>Lyon invente la carte perforée</h3>
@@ -217,11 +181,11 @@ figure{margin:0}
       <li>Superba et S.I.T. à Mulhouse : <a href="https://www.alsace-histoire.org/netdba/gloeckler-alfred-marcel/">Fédération des sociétés d'histoire et d'archéologie d'Alsace, notice Alfred Gloeckler</a> ; <a href="https://mightyknittymachines.com/km-encyclopedia/by-manufacturer/singer/">Mighty Knitty Machines, machines Singer</a>.</li>
       <li>Cartes de 24 mailles sur les machines Brother : <a href="https://alessandrina.com/2015/09/03/brother-kms-punchcards-and-their-use/">alessandrina.com, « Brother KMs: punchcards and their use »</a>.</li>
     </ul>
-    <p class="note soft">Chapitre d'essai d'un livre interactif sur les machines à tricoter.</p>
-  </div>
+      </div>
 </footer>
 
 <script src="js/motifs.js"></script>
+<script src="js/livre.js"></script>
 <script>
 {
 const { MOTIFS, PROJETS } = window.TRICOT;
@@ -337,7 +301,7 @@ function drawCard() {
   cardGeo = { side, cell, top: cell * 0.6 };
   cx.fillStyle = '#eceee8'; cx.fillRect(0, 0, w, h);
   // trous d'entraînement
-  cx.fillStyle = '#173f86';
+  cx.fillStyle = '#7e141c';
   for (let y = cardGeo.top + cell; y < h - cell * 0.5; y += cell * 2) for (const x of [side * 0.5, w - side * 0.5]) {
     cx.beginPath(); cx.arc(x, y, cell * 0.32, 0, 7); cx.fill();
   }
@@ -347,7 +311,7 @@ function drawCard() {
   cx.fillStyle = 'rgba(255,210,74,.55)';
   cx.fillRect(side - 2, cardGeo.top + ry * cell, CW * cell + 4, cell);
   // grille légère
-  cx.strokeStyle = 'rgba(23,63,134,.13)'; cx.lineWidth = 1;
+  cx.strokeStyle = 'rgba(126,20,28,.14)'; cx.lineWidth = 1;
   for (let i = 0; i <= CW; i++) { cx.beginPath(); cx.moveTo(side + i * cell, cardGeo.top); cx.lineTo(side + i * cell, cardGeo.top + rows * cell); cx.stroke(); }
   for (let j = 0; j <= rows; j++) { cx.beginPath(); cx.moveTo(side, cardGeo.top + j * cell); cx.lineTo(side + CW * cell, cardGeo.top + j * cell); cx.stroke(); }
   // trous
@@ -391,7 +355,7 @@ function drawMachine() {
   mx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const [A, B] = state.pal;
   // fond
-  mx.fillStyle = '#0d1c42'; mx.fillRect(0, 0, w, h);
+  mx.fillStyle = '#2b1513'; mx.fillRect(0, 0, w, h);
   const x0 = sw;
   // tricot qui pend sous la fonture : le dernier rang en haut
   const visible = Math.ceil((h - bedH) / sh) + 1;

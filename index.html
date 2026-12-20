@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maille après maille</title>
+<meta name="description" content="Petite histoire, illustrée et animée, des machines à tricoter : de William Lee en 1589 aux machines à cartes perforées, avec des simulations interactives.">
+<meta name="claude:search" content="Couverture et sommaire d'un livre interactif en français sur l'histoire et le fonctionnement des machines à tricoter : la maille, le métier de William Lee, l'aiguille à clapet, le chariot, les cartes perforées et le jacquard, les points, les deux fontures, une frise historique, un musée des machines et un lexique.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.couv{background:var(--rouge);color:#fff;overflow:hidden}
+.couv canvas{display:block;width:100%;height:240px}
+.couv .band{padding-top:clamp(26px,4vw,48px)}
+.couv h1{font-size:clamp(46px,8vw,96px);margin-bottom:.15em}
+.couv .sous{font-size:clamp(19px,2.2vw,26px);color:#fde4df;max-width:34ch;margin-bottom:1.2em}
+.dedi{font-size:clamp(18px,1.8vw,21px);max-width:52ch;border-left:3px solid rgba(255,255,255,.5);padding-left:18px;color:#fff}
+.dedi p{margin-bottom:.6em}
+.dedi .sig{font-style:italic;color:#fde4df}
+.sommaire{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;counter-reset:ch}
+.sommaire li{counter-increment:ch}
+.sommaire a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;text-decoration:none;color:var(--encre);background:var(--panneau);border:1px solid var(--trait);border-radius:14px;padding:14px 18px;height:100%}
+.sommaire a:hover{border-color:var(--rouge)}
+.sommaire a::before{content:counter(ch);grid-row:span 2;font:800 34px/1 var(--sans);color:var(--rouge);min-width:1.3em}
+.sommaire b{font-size:20px;line-height:1.2}
+.sommaire span{font:15px/1.4 var(--sans);color:var(--doux)}
+.lire{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+</style>
+</head>
+<body>
+
+<header class="couv">
+  <canvas id="tricot" aria-label="Une machine tricote un ruban de flocons et de petites Lulu, rang après rang"></canvas>
+  <div class="band">
+    <div class="wrap">
+      <p class="kicker">Un livre animé · Noël 2026</p>
+      <h1>Maille après maille</h1>
+      <p class="sous">Petite histoire, illustrée et animée, des machines à tricoter.</p>
+      <div class="dedi" id="dedicace">
+        <p>Pour Maman,</p>
+        <p>née en 1963, cent ans tout rond après le brevet d'Isaac Lamb et sa machine à deux fontures. Assez de machines aujourd'hui pour ouvrir un musée, et assez de patience pour tricoter Lulu sur une écharpe et sur un bonnet.</p>
+        <p>Les mots allemands du lexique sont pour la professeure.</p>
+        <p class="sig">Joyeux Noël !</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="sommaire">
+  <div class="wrap">
+    <h2>Sommaire</h2>
+    <p class="soft">Chaque chapitre se lit en quelques minutes, et presque chaque image se manipule : on y clique, on y glisse, on y fait tourner des manivelles.</p>
+    <ol class="sommaire" id="toc"></ol>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Comment lire ce livre</h2>
+    <div class="lire">
+      <div class="step"><b>1</b><h3>Dans l'ordre ou au hasard</h3><p>Les chapitres se suivent, de la maille toute seule jusqu'aux machines de la maison, mais chacun tient debout sans les autres.</p></div>
+      <div class="step"><b>2</b><h3>Tout se touche</h3><p>Les boutons rouges lancent les animations. Les curseurs font avancer les mécanismes pas à pas, pour voir ce qui va trop vite en vrai.</p></div>
+      <div class="step"><b>3</b><h3>Des faits vérifiés</h3><p>Les dates et les anecdotes viennent de musées, d'archives et d'ouvrages d'histoire. Quand les sources ne s'accordent pas, le texte le dit. Tout est listé à la fin.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="note soft">Les photos montrent des machines et des tricots de la maison. Les simulations sont dessinées au fil du code, sans aucune bibliothèque : ce livre est fait de pages toutes simples, qu'on peut garder et ouvrir sans connexion.</p>
+  </div>
+</footer>
+
+<script src="js/motifs.js"></script>
+<script src="js/livre.js"></script>
+<script>
+{
+  const { CHAPITRES, fit, vee, onResize, boucle, reduce } = window.Livre;
+  const { MOTIFS } = window.TRICOT;
+  document.getElementById('toc').innerHTML = CHAPITRES.map(c => `<li><a href="${c.f}"><b>${c.t}</b><span>${c.s}</span></a></li>`).join('');
+
+  // Un ruban qui se tricote sur la couverture : flocons, Lulu, sapins, Lulu…
+  const cv = document.getElementById('tricot');
+  const ROUGE = '#b3202a', CREME = '#f6eee2';
+  const bande = [];
+  const ajoute = (rows, w) => rows.slice().reverse().forEach(r => bande.push(r));
+  const vide = n => Array.from({ length: n }, () => Array(24).fill(0));
+  const lulu = MOTIFS.lulu.grid;
+  [vide(3), MOTIFS.flocons.grid, vide(3), [Array(24).fill(1)], vide(2), lulu, vide(2), [Array(24).fill(1)], vide(3), MOTIFS.sapins.grid, vide(3), [Array(24).fill(1)], vide(2), lulu, vide(2), [Array(24).fill(1)]]
+    .forEach(g => ajoute(g));
+  let fait = [], k = 0, t = 0;
+  for (; k < 18; k++) fait.push(bande[k % bande.length]);
+  function dessine() {
+    const { ctx, w, h } = fit(cv, cv.clientHeight || 240);
+    const sw = Math.max(11, Math.min(16, w / 90)), sh = sw * 0.8, n = Math.ceil(w / sw) + 1;
+    const lit = 30;                                  // hauteur de la fonture
+    ctx.fillStyle = '#8f1820'; ctx.fillRect(0, 0, w, h);
+    const ligne = (row, y, part) => {
+      const x0 = (w - n * sw) / 2;
+      for (let i = 0; i < n; i++) {
+        if (part !== undefined && i / n > part) break;
+        vee(ctx, x0 + i * sw, y, sw, sh, row[i % 24] ? CREME : ROUGE);
+      }
+    };
+    // rang en cours, puis les rangs déjà faits, du plus récent au plus ancien
+    let y = lit + 2;
+    ligne(bande[k % bande.length], y, t);
+    for (let j = fait.length - 1; j >= 0 && y < h; j--) { y += sh; ligne(fait[j], y); }
+    // fonture et chariot
+    ctx.fillStyle = '#e9e3da'; ctx.fillRect(0, 0, w, lit - 6);
+    ctx.fillStyle = '#5c5550'; ctx.fillRect(0, lit - 6, w, 3);
+    ctx.strokeStyle = '#8b847c'; ctx.lineWidth = 1;
+    for (let x = 4; x < w; x += sw) { ctx.beginPath(); ctx.moveTo(x, 4); ctx.lineTo(x, lit - 8); ctx.stroke(); }
+    const cw = Math.max(120, w * 0.12), cx = -cw * 0.2 + (w + cw * 0.2 - cw * 0.8) * t;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(cx + 4, 6, cw, lit + 6, 8); ctx.fill();
+    ctx.fillStyle = '#fbf6ee'; ctx.beginPath(); ctx.roundRect(cx, 2, cw, lit + 6, 8); ctx.fill();
+    ctx.fillStyle = ROUGE; ctx.beginPath(); ctx.roundRect(cx + cw * 0.08, 10, cw * 0.22, lit - 12, 4); ctx.fill();
+    ctx.fillStyle = '#d8cfc2'; ctx.beginPath(); ctx.arc(cx + cw * 0.62, lit / 2 + 4, lit * 0.32, 0, 7); ctx.fill();
+  }
+  boucle(cv, dt => {
+    t += dt / (reduce ? 1e9 : 1400);
+    if (t >= 1) { t = 0; fait.push(bande[k % bande.length]); k++; if (fait.length > 60) fait.shift(); }
+    dessine();
+  });
+  onResize(dessine);
+  dessine();
+}
+</script>
+</body>
+</html>
