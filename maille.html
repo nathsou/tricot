@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La maille · Maille après maille</title>
+<meta name="claude:search" content="Chapitre 1 d'un livre interactif sur les machines à tricoter : ce qu'est une maille, un seul fil bouclé dans le rang du dessous. Simulation du fil boucle par boucle, à l'endroit et à l'envers, qu'on peut étirer, détricoter ou laisser filer en échelle. Histoire : premières chaussettes tricotées d'Égypte, la Vierge qui tricote du maître Bertram.">
+<link rel="stylesheet" href="css/livre.css">
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 1</p>
+    <h1>La maille</h1>
+    <p class="lede">Un tricot, c'est un seul fil, plié en boucles qui passent chacune dans la boucle du rang d'en dessous. Tout le reste de ce livre, des aiguilles de William Lee aux cartes perforées, ne sert qu'à fabriquer ces boucles plus vite.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Regarde le fil de près</h2>
+      <p>Voici un petit morceau de jersey, le point le plus simple, celui de la machine. Chaque boucle a deux <em>jambes</em>, qui forment le V que l'on voit à l'endroit, et une <em>tête</em>, qui passe derrière les jambes de la boucle du dessus. Entre deux boucles, le fil redescend en petit pont : la <em>boucle de platine</em>, du nom de la pièce de métal qui la forme sur les machines.</p>
+      <p>Retourne le tricot : à l'envers, les têtes et les ponts passent devant et dessinent des petites bosses. C'est le même fil, simplement vu de l'autre côté. Sur une machine à une fonture, c'est d'ailleurs l'envers qui fait face à la tricoteuse pendant tout le travail.</p>
+      <div class="aside">
+        <h3>Essaie</h3>
+        <p>Étire le tricot avec le curseur, défais le dernier rang, ou clique sur une maille pour la laisser filer.</p>
+      </div>
+    </div>
+    <div class="sim">
+      <canvas id="cv" tabindex="0" aria-label="Un morceau de jersey dessiné fil par fil. Clique sur une maille pour la laisser filer."></canvas>
+      <div class="ctl">
+        <div class="row">
+          <button class="btn main" id="defaire">Détricoter un rang</button>
+          <button class="btn" id="cote" aria-pressed="false">Voir l'envers</button>
+          <button class="btn" id="rayures" aria-pressed="false">Rayures</button>
+          <button class="btn" id="reparer">Tout refaire</button>
+        </div>
+        <label class="slider">Étirer <input type="range" id="etire" min="0" max="100" value="0" aria-label="Étirer le tricot en largeur"><output id="etireOut">0 %</output></label>
+      </div>
+      <p class="cap" id="cap">Clique sur une maille : elle file, et l'échelle descend jusqu'en bas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Pourquoi un tricot s'étire, et pourquoi il file</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Des boucles, pas des croisements</h3><p>Un tissu tissé croise deux familles de fils à angle droit : il ne bouge presque pas. Le tricot, lui, n'est fait que de boucles. Quand on tire, elles s'ouvrent en largeur et se raccourcissent en hauteur, puis reprennent leur forme.</p></div>
+      <div class="step"><b>2</b><h3>Chaque maille tient l'autre</h3><p>Une boucle n'est retenue que par la boucle du dessus. Si l'une d'elles s'échappe, rien ne retient plus celle du dessous, qui s'échappe à son tour : la maille <em>file</em>, et il reste une échelle de petits barreaux.</p></div>
+      <div class="step"><b>3</b><h3>Un rang se défait d'un coup</h3><p>À l'inverse, tirer sur le bout du fil défait tout le dernier rang, boucle après boucle. C'est pour cela qu'on rabat les mailles à la fin d'un ouvrage : on les enchaîne pour qu'elles ne puissent plus s'échapper.</p></div>
+      <div class="step"><b>4</b><h3>Une aiguille par maille</h3><p>À la main, on forme les boucles une par une, avec deux aiguilles. Une machine en forme un rang entier d'un seul geste, avec une aiguille pour chaque maille. Tout le secret est là.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Avant les machines, les mains</h2>
+    <div class="anec">
+      <article>
+        <span class="year">XI<sup>e</sup> s.</span>
+        <h3>Les plus vieilles chaussettes</h3>
+        <p>Les plus anciens tricots connus viennent d'Égypte, à l'époque islamique : des chaussettes et des fragments de coton aux motifs bleus et blancs, du XI<sup>e</sup> au XIII<sup>e</sup> siècle. Les fameuses chaussettes coptes, bien plus anciennes, sont faites d'une autre technique à une seule aiguille, le <em>nålbinding</em>.</p>
+      </article>
+      <article>
+        <span class="year">vers 1400</span>
+        <h3>La Vierge qui tricote</h3>
+        <p>Sur un retable peint pour l'église de Buxtehude, près de Hambourg, maître Bertram représente Marie en train de tricoter un petit vêtement sur quatre aiguilles. On y voit déjà le tricot en rond, comme pour une chaussette. Le retable est aujourd'hui à la Kunsthalle de Hambourg.</p>
+      </article>
+      <article>
+        <span class="year">1505</span>
+        <h3>Troyes et ses bonnetiers</h3>
+        <p>Les statuts d'une corporation de bonnetiers sont enregistrés à Troyes, où le mot <em>bonneterie</em> devient officiel. La ville deviendra la capitale française de la maille, quand les métiers à tricoter y arriveront au XVIII<sup>e</sup> siècle. Elle a toujours son musée de la Bonneterie.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>Premiers tricots égyptiens et nålbinding : <a href="https://collections.vam.ac.uk/item/O107787/pair-of-socks-unknown">Victoria and Albert Museum, paire de chaussettes romano-égyptiennes</a> ; <a href="https://en.wikipedia.org/wiki/History_of_knitting">Wikipedia, History of knitting</a>.</li>
+      <li>Retable de Buxtehude, maître Bertram, vers 1400-1410 : <a href="https://online-sammlung.hamburger-kunsthalle.de/en/objekt/HK-501">Hamburger Kunsthalle, collection en ligne</a> ; <a href="https://en.wikipedia.org/wiki/Master_Bertram">Wikipedia, Master Bertram</a>.</li>
+      <li>Bonnetiers de Troyes, 1505 : <a href="https://musees-troyes.com/wp-content/uploads/2025/02/AideALaVisite.Bonneterie.Final_.BD2-.pdf">Musées de Troyes, aide à la visite du musée de la Bonneterie</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, shade, onResize, boucle, reduce } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const cv = $('cv');
+  const NC = 10, NR0 = 7;
+  const FIL = '#d9302b', FIL2 = '#f3ece0', FOND = '#2b1513';
+
+  let rangs = NR0;             // rangs encore tricotés
+  let defait = 0;              // progression du rang qu'on défait (0 à 1)
+  let enCours = false;
+  let envers = false, rayures = false;
+  let etire = 0, etireVis = 0; // 0 à 1
+  let chutes = [];             // [{ i, j, t0 }] mailles qui filent
+  let temps = 0;
+  const chute = (i, j) => {    // 0 à 1 : la maille (i, j) a-t-elle filé ?
+    let v = 0;
+    for (const c of chutes) if (c.i === i && j <= c.j) v = Math.max(v, Math.min(1, Math.max(0, (temps - c.t0 - (c.j - j) * 180) / 260)));
+    return v;
+  };
+
+  let geo = null;
+  function geometrie() {
+    const W = cv.clientWidth || 600;
+    const base = W / ((NC + 1) * 1.42);
+    const H = Math.round((NR0 + 2.4) * base * 0.92);
+    const sx = 1 + etireVis * 0.55, sy = 1 / Math.sqrt(sx);
+    const w = base * sx, h = base * 0.92 * sy;
+    const x0 = (W - NC * w) / 2;
+    const yb = H - (H - (NR0 - 0.2) * h) / 2;
+    return { W, H, w, h, x0, yb, th: base * 0.2 };
+  }
+  // Les points d'une boucle (i, j) : A pont, B pied, C jambe, D tête, E jambe, F pied, puis le pont suivant.
+  function points(i, j) {
+    const { w, h, x0, yb } = geo;
+    const cx = x0 + (i + 0.5) * w, y = yb - j * h;
+    let P = [
+      [cx - 0.5 * w, y + 0.32 * h], [cx - 0.13 * w, y + 0.02 * h], [cx - 0.4 * w, y - 0.62 * h],
+      [cx, y - 1.06 * h], [cx + 0.4 * w, y - 0.62 * h], [cx + 0.13 * w, y + 0.02 * h],
+    ];
+    const d = chute(i, j);
+    if (d > 0) P = P.map(([x, yy], k) => [x + (cx - 0.5 * w + w * k / 6 - x) * d, yy + ((y + 0.3 * h) - yy) * d]);
+    if (j === rangs - 1 && defait > 0) {
+      const f = Math.min(1, Math.max(0, defait * (NC + 3) - (NC - 1 - i)));
+      const ty = y - 1.45 * h - (i / NC) * 0.35 * h;
+      P = P.map(([x, yy], k) => [x, yy + (ty + Math.sin(k * 1.3) * 0.08 * h - yy) * f]);
+    }
+    return P;
+  }
+  // Courbe lisse (Catmull-Rom) découpée en segments devant / derrière.
+  const DEVANT = [false, true, false, false, true, false];
+  function segments(j) {
+    const pts = [];
+    for (let i = 0; i < NC; i++) pts.push(...points(i, j));
+    const last = points(NC - 1, j);
+    pts.push([last[0][0] + geo.w, last[0][1]]);
+    const segs = [];
+    for (let k = 0; k < pts.length - 1; k++) {
+      const p0 = pts[k - 1] || pts[k], p1 = pts[k], p2 = pts[k + 1], p3 = pts[k + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      const i = Math.floor(k / 6), kind = k % 6;
+      let devant = DEVANT[kind];
+      if (chute(i, j) > 0.6) devant = true;
+      segs.push({ p1, c1, c2, p2, devant });
+    }
+    return segs;
+  }
+  function trait(ctx, s, col, back) {
+    const X = x => (envers ? geo.W - x : x);
+    const path = () => { ctx.beginPath(); ctx.moveTo(X(s.p1[0]), s.p1[1]); ctx.bezierCurveTo(X(s.c1[0]), s.c1[1], X(s.c2[0]), s.c2[1], X(s.p2[0]), s.p2[1]); };
+    const t = geo.th;
+    const c = back ? shade(col, -0.28) : col;
+    path(); ctx.strokeStyle = shade(col, -0.62); ctx.lineWidth = t * 1.45; ctx.stroke();
+    path(); ctx.strokeStyle = c; ctx.lineWidth = t; ctx.stroke();
+    if (!back) {
+      ctx.save(); ctx.translate(0, -t * 0.18);
+      path(); ctx.strokeStyle = shade(col, 0.32); ctx.lineWidth = t * 0.28; ctx.stroke();
+      ctx.restore();
+    }
+  }
+  function dessine() {
+    geo = geometrie();
+    const { ctx } = fit(cv, geo.H, geo.W), W = geo.W, H = geo.H;
+    ctx.fillStyle = FOND; ctx.fillRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    const tous = [];
+    for (let j = 0; j < rangs; j++) {
+      const col = rayures && j % 2 ? FIL2 : FIL;
+      for (const s of segments(j)) tous.push({ s, col });
+    }
+    // à l'endroit, les jambes passent devant ; à l'envers, les têtes et les ponts
+    const avant = x => (envers ? !x.s.devant : x.s.devant);
+    for (const x of tous) if (!avant(x)) trait(ctx, x.s, x.col, true);
+    for (const x of tous) if (avant(x)) trait(ctx, x.s, x.col, false);
+    // les mailles du premier rang tiennent sur un fil de départ
+    ctx.strokeStyle = '#7a6a60'; ctx.lineWidth = geo.th * 0.8;
+    ctx.beginPath(); ctx.moveTo(geo.x0 - geo.w * 0.3, geo.yb + 0.42 * geo.h); ctx.lineTo(geo.x0 + NC * geo.w + geo.w * 0.3, geo.yb + 0.42 * geo.h); ctx.stroke();
+    // le bout du fil qu'on tire
+    if (defait > 0 && rangs > 0) {
+      const P = points(NC - 1, rangs - 1);
+      const X = x => (envers ? W - x : x);
+      ctx.strokeStyle = rayures && (rangs - 1) % 2 ? FIL2 : FIL; ctx.lineWidth = geo.th;
+      ctx.beginPath(); ctx.moveTo(X(P[5][0]), P[5][1]); ctx.quadraticCurveTo(X(W - 10), P[5][1] - geo.h, X(W + 20), 0); ctx.stroke();
+    }
+  }
+
+  boucle(cv, dt => {
+    temps += reduce ? 2000 : dt;
+    etireVis += (etire - etireVis) * Math.min(1, dt / 120);
+    if (enCours) {
+      defait += dt / (reduce ? 1 : 1600);
+      if (defait >= 1) {
+        defait = 0; enCours = false; rangs--;
+        chutes = chutes.filter(c => c.j < rangs);
+        $('cap').textContent = rangs ? `Un rang de moins : il en reste ${rangs}. Les boucles du dessous sont maintenant libres, prêtes à s'échapper.` : "Plus rien : il ne reste que le fil de départ. « Tout refaire » pour retricoter.";
+      }
+    }
+    dessine();
+  });
+
+  $('defaire').onclick = () => { if (rangs > 0 && !enCours) { enCours = true; $('cap').textContent = 'On tire sur le bout du fil : les boucles du dernier rang sortent une à une.'; } };
+  $('cote').onclick = () => {
+    envers = !envers; $('cote').setAttribute('aria-pressed', envers);
+    $('cote').textContent = envers ? "Voir l'endroit" : "Voir l'envers";
+    $('cap').textContent = envers ? "L'envers : les têtes des boucles et les petits ponts passent devant. Ce sont les « bosses » de l'envers du jersey." : "L'endroit : les deux jambes de chaque boucle dessinent un V.";
+  };
+  $('rayures').onclick = () => { rayures = !rayures; $('rayures').setAttribute('aria-pressed', rayures); };
+  $('reparer').onclick = () => { rangs = NR0; defait = 0; enCours = false; chutes = []; $('cap').textContent = 'Comme neuf. Clique sur une maille pour la laisser filer.'; };
+  $('etire').oninput = e => { etire = e.target.value / 100; $('etireOut').textContent = e.target.value + ' %'; };
+  cv.addEventListener('pointerdown', e => {
+    if (!geo) return;
+    const r = cv.getBoundingClientRect();
+    let x = e.clientX - r.left; const y = e.clientY - r.top;
+    if (envers) x = geo.W - x;
+    const i = Math.floor((x - geo.x0) / geo.w);
+    const j = Math.floor((geo.yb + 0.3 * geo.h - y) / geo.h);
+    if (i < 0 || i >= NC || j < 0 || j >= rangs) return;
+    chutes.push({ i, j, t0: temps });
+    $('cap').textContent = j > 0 ? `La maille file : plus rien ne retient les ${j} boucles du dessous, qui s'échappent l'une après l'autre.` : 'La maille du premier rang s\'échappe : il ne reste qu\'un barreau.';
+  });
+  onResize(dessine);
+}
+</script>
+</body>
+</html>
