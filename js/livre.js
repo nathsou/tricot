@@ -105,6 +105,13 @@
       if (vis && !raf) { t0 = 0; raf = requestAnimationFrame(tick); }
     }).observe(el);
   }
+  // Couleur d'une variable CSS, résolue pour le thème clair ou sombre.
+  const sonde = document.createElement('i');
+  function couleur(v) {
+    if (!sonde.isConnected) { sonde.style.display = 'none'; document.documentElement.append(sonde); }
+    sonde.style.color = `var(${v})`;
+    return getComputedStyle(sonde).color;
+  }
   // Lulu, en petit portrait, d'après le motif de l'écharpe.
   function luluSprite(cv) {
     const T = window.TRICOT;
@@ -116,6 +123,6 @@
     g.forEach((r, y) => r.forEach((v, x) => { if (v && x >= 2 && x < 21) s.fillRect(x - 1, y + 1, 1, 1); }));
   }
 
-  window.Livre = { CHAPITRES, TITRE, reduce, shade, vee, bump, fit, onResize, boucle, luluSprite };
+  window.Livre = { CHAPITRES, TITRE, reduce, shade, vee, bump, fit, onResize, boucle, luluSprite, couleur };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', barres); else barres();
 })();

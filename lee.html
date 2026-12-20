@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le métier de William Lee · Maille après maille</title>
+<meta name="claude:search" content="Chapitre 2 d'un livre interactif sur les machines à tricoter : le métier à bas inventé par William Lee à Calverton en 1589. Animation pas à pas de l'aiguille à bec, des platines et de la presse ; comparaison des jauges de 8 et 20 aiguilles au pouce ; refus d'Élisabeth I, exil à Rouen, la compagnie des Framework Knitters, Troyes et les luddites.">
+<link rel="stylesheet" href="css/livre.css">
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 2 · 1589</p>
+    <h1>Le métier de William Lee</h1>
+    <p class="lede">Dans un village près de Nottingham, un ecclésiastique invente une machine qui tricote un rang entier d'un seul mouvement. La reine refuse de la breveter. Quatre cents ans plus tard, toutes les machines à tricoter en descendent.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Un pasteur à Calverton</h2>
+      <p>William Lee est né vers 1563, a étudié à Cambridge, et en 1589 il vit à Calverton, à une quinzaine de kilomètres de Nottingham. Cette année-là, il construit en bois et en fer un « métier à bas ». Une légende tenace raconte qu'il l'aurait imaginé en regardant sa femme, ou sa fiancée, tricoter à la main sans jamais lever les yeux vers lui. Les historiens d'aujourd'hui la tiennent pour une belle histoire, sans plus.</p>
+      <p>Ce qui est sûr, c'est l'idée : au lieu de deux aiguilles qui forment les mailles une par une, le métier aligne une aiguille par maille. Toutes travaillent ensemble, et chaque coup de presse fait un rang complet.</p>
+      <p>Le secret tient dans une aiguille très simple, l'<em>aiguille à bec</em> : une tige d'acier dont le bout est replié en crochet souple, le bec. En appuyant dessus, on fait entrer sa pointe dans une petite rainure de la tige, la <em>châsse</em> : le crochet se ferme et la vieille maille peut glisser par-dessus sans s'y accrocher.</p>
+    </div>
+    <div class="sim">
+      <canvas id="cv" aria-label="Vue de profil d'une aiguille à bec, d'une platine et de la presse, pendant la formation d'une maille"></canvas>
+      <div class="ctl">
+        <div class="row">
+          <button class="btn main" id="play">Lancer</button>
+          <button class="btn" id="next">Étape suivante</button>
+        </div>
+        <label class="slider">Étape <input type="range" id="u" min="0" max="5.99" step="0.01" value="0" aria-label="Avancer dans le cycle"><output id="uOut">1 / 6</output></label>
+      </div>
+      <p class="etape" id="txt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap cols inv">
+    <div class="sim" style="background:var(--papier)">
+      <canvas id="jauge" aria-label="Deux échantillons de même largeur : 8 mailles au pouce et 20 mailles au pouce"></canvas>
+      <p class="cap">Un pouce anglais (2,54 cm) de tricot : à gauche avec 8 aiguilles, comme le premier métier ; à droite avec 20, comme le métier à soie.</p>
+    </div>
+    <div>
+      <h2>« Vous visez haut, Maître Lee »</h2>
+      <p>Lee espère un brevet, c'est-à-dire un monopole. Il présente son métier à Élisabeth I<sup>re</sup>, qui refuse : le tricot de laine fait vivre une foule de tricoteuses à la main, et la reine craint de les ruiner. La tradition lui prête une réplique, « Vous visez haut, Maître Lee », qu'aucun document de l'époque ne confirme.</p>
+      <p>Le premier métier n'avait que 8 aiguilles au pouce : il donnait un tricot de laine assez grossier. Lee le perfectionne jusqu'à 20 aiguilles au pouce, assez fin pour la soie, et vers 1598 il tricote des bas de soie. Le nouveau roi, Jacques I<sup>er</sup>, refuse à son tour le brevet.</p>
+      <p>Alors Lee traverse la Manche. Il s'installe à Rouen avec des ouvriers et ses métiers, sous la protection d'Henri IV. Mais le roi est assassiné en 1610, et l'entreprise s'éteint. Lee meurt en France vers 1614, à Paris selon la plupart des récits. Son frère James rapporte les métiers en Angleterre, où la bonneterie au métier prend son essor autour de Londres et de Nottingham.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Ce que le métier a laissé derrière lui</h2>
+    <div class="anec">
+      <article>
+        <span class="year">1656</span>
+        <h3>Le métier passe en France</h3>
+        <p>Selon les récits, un Français nommé Jean Hindret (ou Hindes) apprend le métier en Angleterre et rapporte en France un métier à bas, sur lequel les suivants seront copiés. Les sources varient sur son nom et sur les détails : l'histoire tient en partie de l'espionnage industriel.</p>
+      </article>
+      <article>
+        <span class="year">1657</span>
+        <h3>Une compagnie à Londres</h3>
+        <p>Oliver Cromwell accorde aux tricoteurs sur métier leur propre compagnie, la <em>Company of Framework Knitters</em>. Charles II lui donne une nouvelle charte en 1663. Elle existe toujours, à Londres.</p>
+      </article>
+      <article>
+        <span class="year">1746</span>
+        <h3>Troyes se met au métier</h3>
+        <p>Une première manufacture de bonneterie au métier ouvre à Troyes, déjà ville de bonnetiers à la main. Un siècle plus tard, Troyes sera la capitale française de la maille. On peut y voir des métiers à bas au musée de la Bonneterie, à l'hôtel de Vauluisant.</p>
+      </article>
+      <article>
+        <span class="year">1811</span>
+        <h3>La colère des luddites</h3>
+        <p>À Arnold, près de Nottingham, des tricoteurs sur métier ruinés par la baisse des salaires brisent les métiers des patrons. Le mouvement prend le nom d'un chef imaginaire, Ned Ludd. En 1812, le Parlement fait du bris de métier un crime passible de la peine de mort.</p>
+      </article>
+    </div>
+    <div class="aside" style="margin-top:28px">
+      <h3>Combien de mailles à la minute ?</h3>
+      <p>Une estimation souvent citée donne au métier de Lee environ 600 boucles à la minute, selon le nombre d'aiguilles. Le chiffre vient de récits anciens et doit être pris comme un ordre de grandeur. Il dit l'essentiel : la machine ne tricote pas plus vite qu'une main, elle tricote toutes les mailles du rang à la fois.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>William Lee, Calverton, le refus d'Élisabeth I<sup>re</sup>, les 8 puis 20 aiguilles au pouce, Rouen : <a href="https://en.wikipedia.org/wiki/William_Lee_(inventor)">Wikipedia, William Lee (inventor)</a> ; <a href="https://her.nottinghamshire.gov.uk/whats-new/inventions-from-nottingham-the-stocking-frame">Nottinghamshire Historic Environment Record, « The Stocking Frame »</a> ; <a href="https://alumni.christs.cam.ac.uk/william-lee">Christ's College, Cambridge</a>.</li>
+      <li>L'aiguille à bec et le métier : <a href="https://knittingtogether.org.uk/the-industry-and-me/the-bill-partridge-archive/from-hand-knitting-to-frame-knitting/">Knitting Together, « From Hand Knitting to Frame Knitting »</a> ; <a href="https://en.wikipedia.org/wiki/Stocking_frame">Wikipedia, Stocking frame</a>.</li>
+      <li>La Company of Framework Knitters, 1657 et 1663 : <a href="https://www.frameworkknitters.co.uk/company-heritage/">Worshipful Company of Framework Knitters, « Company Heritage »</a>.</li>
+      <li>Jean Hindret ou Hindes, 1656 : <a href="https://geneacaux.fr/spip/IMG/pdf/le-badestamier_a133.pdf">Généacaux, « Le badestamier »</a>.</li>
+      <li>Troyes, 1746 : <a href="https://musees-troyes.com/wp-content/uploads/2025/02/AideALaVisite.Bonneterie.Final_.BD2-.pdf">Musées de Troyes, musée de la Bonneterie</a>.</li>
+      <li>Les luddites : <a href="https://www.nationalarchives.gov.uk/education/teaching-resources/why-did-the-luddites-protest/">The National Archives, « Why did the Luddites protest? »</a> ; <a href="https://victorianweb.org/victorian/history/riots/luddites.html">The Victorian Web, « The Luddites »</a>.</li>
+      <li>Les 600 boucles à la minute : <a href="https://www.ho-hose.co.uk/e/040.html">ho-hose.co.uk</a>, source unique, à prendre avec prudence.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, shade, vee, onResize, boucle, reduce, couleur } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const ETAPES = [
+    "<b>1. On pose le fil.</b> Un fil neuf est posé en travers de toutes les aiguilles, sur les tiges, derrière les becs. Les mailles du rang d'avant sont plus loin sur les tiges.",
+    "<b>2. Les platines le plient.</b> De fines lames de métal, les <em>platines</em>, descendent entre les aiguilles et poussent le fil vers le bas : il forme une boucle entre chaque paire d'aiguilles. C'est le <em>cueillage</em>.",
+    "<b>3. Sous les becs.</b> Les boucles neuves sont avancées le long des tiges jusque sous les becs, dans le crochet.",
+    "<b>4. La presse.</b> Une barre, la <em>presse</em>, appuie sur tous les becs à la fois. Leur pointe entre dans la châsse : les crochets sont fermés, avec la boucle neuve dedans.",
+    "<b>5. L'abattage.</b> Les anciennes boucles glissent vers l'avant, passent par-dessus les becs fermés et tombent sur les boucles neuves. Le tricot pend maintenant aux nouvelles boucles.",
+    "<b>6. On recommence.</b> La presse remonte, les boucles neuves reculent sur les tiges : ce sont elles, désormais, les anciennes. Un rang entier est fait, pour toutes les aiguilles à la fois.",
+  ];
+  const cv = $('cv');
+  let u = 0, play = false;
+  const ease = t => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  function etat(u) {
+    const k = Math.floor(u), f = ease(u - k);
+    const s = { fil: true, prof: 0, nx: 300, press: 0, vx: 170, vy: 0, vAlpha: 1, attache: 'vieille', platine: 0 };
+    if (k === 0) { s.prof = 0; s.platine = 0; s.fil = f > 0.15; }
+    if (k === 1) { s.prof = 46 * f; s.platine = f; }
+    if (k >= 2) { s.prof = 46; s.platine = k === 2 ? 1 - f : 0; }
+    if (k === 2) s.nx = lerp(300, 398, f);
+    if (k >= 3) s.nx = 398;
+    if (k === 3) s.press = f;
+    if (k === 4) { s.press = 1; s.vx = lerp(170, 468, f); if (f > 0.72) { s.vy = (f - 0.72) / 0.28 * 30; s.vAlpha = 1 - (f - 0.72) / 0.28; s.attache = 'neuve'; } }
+    if (k === 5) { s.press = 1 - f; s.nx = lerp(398, 170, f); s.vAlpha = 0; s.attache = 'neuve'; }
+    return s;
+  }
+  function dessine() {
+    const W = cv.clientWidth || 560, H = Math.round(W * 0.56);
+    const { ctx } = fit(cv, H, W);
+    const k = W / 560;
+    ctx.save(); ctx.scale(k, k);
+    const s = etat(u);
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, 560, 314);
+    const Y = 170;
+    // bâti en bois
+    ctx.fillStyle = '#6b4a2f'; ctx.fillRect(20, Y + 8, 120, 16);
+    ctx.fillStyle = '#7d5a3c'; ctx.fillRect(20, Y + 8, 120, 4);
+    // platine (derrière l'aiguille)
+    const py = lerp(40, 112, s.platine);
+    ctx.fillStyle = 'rgba(200,205,214,.55)';
+    ctx.beginPath(); ctx.moveTo(282, py - 40); ctx.lineTo(300, py - 40); ctx.lineTo(300, py + 50); ctx.lineTo(306, py + 58); ctx.lineTo(290, py + 64); ctx.lineTo(282, py + 52); ctx.closePath(); ctx.fill();
+    // tricot qui pend (vu par la tranche)
+    const ax = s.attache === 'vieille' ? s.vx : s.nx, ay = s.attache === 'vieille' ? Y + 22 : Y + 18 + s.prof * 0.5;
+    ctx.strokeStyle = '#b3202a'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(ax, ay);
+    ctx.bezierCurveTo(ax + 10, ay + 40, ax - 30, 250, ax - 10, 320); ctx.stroke();
+    ctx.strokeStyle = '#d9302b'; ctx.lineWidth = 3; ctx.setLineDash([6, 5]); ctx.stroke(); ctx.setLineDash([]);
+    // ancienne boucle : la moitié arrière
+    const vieille = back => {
+      if (s.vAlpha <= 0) return;
+      ctx.globalAlpha = s.vAlpha;
+      const top = s.vx > 380 && s.vx < 460 ? Y - 32 + Math.max(0, (s.vx - 420)) * 0.4 : Y - 12;
+      ctx.strokeStyle = back ? '#7e141c' : '#e04a3f'; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.ellipse(s.vx, (top + Y + 24) / 2 + s.vy, 8, (Y + 24 - top) / 2, 0, back ? Math.PI * 0.5 : -Math.PI * 0.5, back ? Math.PI * 1.5 : Math.PI * 0.5); ctx.stroke();
+      ctx.globalAlpha = 1;
+    };
+    vieille(true);
+    // aiguille : tige, châsse, bec
+    ctx.fillStyle = '#c7ccd6'; ctx.fillRect(60, Y - 3, 372, 7);
+    ctx.fillStyle = '#8b919c'; ctx.fillRect(346, Y - 3, 14, 3);
+    const ex = lerp(348, 352, s.press), ey = lerp(Y - 26, Y - 3, s.press);
+    ctx.strokeStyle = '#c7ccd6'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(430, Y); ctx.bezierCurveTo(462, Y, 462, Y - 30, 430, Y - 30); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.strokeStyle = '#eef0f4'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(430, Y - 1); ctx.bezierCurveTo(459, Y - 1, 459, Y - 29, 430, Y - 29); ctx.lineTo(ex, ey - 1); ctx.stroke();
+    // fil neuf
+    if (s.fil) {
+      ctx.strokeStyle = '#ffd0c8'; ctx.lineWidth = 6;
+      if (s.prof < 2) { ctx.fillStyle = '#ffd0c8'; ctx.beginPath(); ctx.arc(s.nx, Y - 9, 4.5, 0, 7); ctx.fill(); }
+      else { ctx.beginPath(); ctx.ellipse(s.nx, Y - 9 + s.prof / 2, 7, s.prof / 2 + 4, 0, 0, 7); ctx.stroke(); }
+    }
+    vieille(false);
+    // presse
+    const pY = lerp(70, Y - 44 + 18, s.press);
+    ctx.fillStyle = '#9aa3b3'; ctx.fillRect(330, pY - 30, 110, 22);
+    ctx.fillStyle = '#c9ced8'; ctx.fillRect(330, pY - 30, 110, 5);
+    ctx.fillStyle = '#6b7280'; ctx.fillRect(380, 0, 10, pY - 30);
+    // étiquettes
+    ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = '#f3e9e1'; ctx.textAlign = 'left';
+    ctx.fillText('presse', 446, pY - 16);
+    ctx.fillText('platine', 222, py - 26);
+    ctx.fillText('bec', 470, Y - 22);
+    ctx.fillText('châsse', 330, Y + 24);
+    ctx.fillText('tige', 90, Y - 10);
+    ctx.fillStyle = '#ffd0c8'; ctx.fillText('fil neuf', 236, Y - 48);
+    ctx.fillStyle = '#ff9c92'; if (s.vAlpha > 0) ctx.fillText('ancienne maille', 112, Y - 34);
+    ctx.fillStyle = '#d9a39c'; ctx.fillText('le tricot', 30, 290);
+    ctx.restore();
+    const n = Math.min(5, Math.floor(u));
+    $('txt').innerHTML = ETAPES[n];
+    $('uOut').textContent = (n + 1) + ' / 6';
+  }
+  $('u').oninput = e => { u = +e.target.value; play = false; $('play').textContent = 'Lancer'; dessine(); };
+  $('play').onclick = () => { play = !play; $('play').textContent = play ? 'Pause' : 'Lancer'; };
+  $('next').onclick = () => { play = false; $('play').textContent = 'Lancer'; u = (Math.floor(u) + 1) % 6 + 0.98; if (u >= 6) u -= 6; $('u').value = u; dessine(); };
+  boucle(cv, dt => {
+    if (play) { u = (u + dt / (reduce ? 400 : 1700)) % 6; $('u').value = u; }
+    dessine();
+  });
+
+  // Deux jauges : 8 et 20 aiguilles au pouce
+  const jg = $('jauge');
+  function jauge() {
+    const W = jg.clientWidth || 500, H = Math.round(Math.min(260, W * 0.5));
+    const { ctx } = fit(jg, H, W);
+    ctx.fillStyle = couleur('--papier'); ctx.fillRect(0, 0, W, H);
+    const pad = 12, cw = (W - pad * 3) / 2;
+    [[8, '#b3202a'], [20, '#b3202a']].forEach(([n, col], q) => {
+      const x0 = pad + q * (cw + pad), sw = cw / n, sh = sw * 0.8;
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, 30, cw, H - 40); ctx.clip();
+      ctx.fillStyle = shade(col, -0.5); ctx.fillRect(x0, 30, cw, H - 40);
+      for (let y = 30 - sh * 0.15; y < H; y += sh) for (let i = 0; i < n; i++) vee(ctx, x0 + i * sw, y, sw, sh, col);
+      ctx.restore();
+      ctx.fillStyle = couleur('--encre');
+      ctx.font = '700 14px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`${n} aiguilles au pouce`, x0 + cw / 2, 20);
+    });
+  }
+  onResize(() => { dessine(); jauge(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', jauge);
+  dessine(); jauge();
+}
+</script>
+</body>
+</html>
