@@ -8,7 +8,7 @@
     { f: 'cartes.html', t: 'Du trou à la maille', s: 'Cartes perforées, jacquard, et les tricots de la maison' },
     { f: 'points.html', t: 'Mailles chargées, glissées, ajourées', s: "Ce qu'une aiguille peut faire d'autre que tricoter" },
     { f: 'fontures.html', t: 'Deux fontures', s: 'Côtes, Lamb, Dubied et Passap' },
-    { f: 'frise.html', t: 'La frise du temps', s: 'Quatre siècles de mailles, de Calverton à Mulhouse' },
+    { f: 'frise.html', t: 'La frise du temps', s: "Mille ans de mailles, de l'Égypte à Mulhouse" },
     { f: 'musee.html', t: 'Le musée de la maison', s: 'Les machines de la collection' },
     { f: 'lexique.html', t: 'Petit lexique', s: 'Les mots de la maille, en français et en allemand' },
     { f: 'sources.html', t: 'Sources', s: "D'où viennent les faits de ce livre" },
