@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le chariot et ses cames · Maille après maille</title>
+<meta name="claude:search" content="Chapitre 4 d'un livre interactif sur les machines à tricoter : le chariot et son chemin de cames. Simulation où l'on fait glisser le chariot sur la fonture : les talons des aiguilles suivent les cames, les aiguilles tricotent ou restent en attente selon leur position A, B, D ou E, le cadran de tension change la taille des mailles, et les rangs raccourcis donnent un talon de chaussette.">
+<link rel="stylesheet" href="css/livre.css">
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 4</p>
+    <h1>Le chariot et ses cames</h1>
+    <p class="lede">Sous le chariot, il n'y a ni moteur ni engrenage : seulement des pièces de métal en relief, les cames, qui dessinent un chemin. En glissant, il pousse le talon de chaque aiguille sur ce chemin, l'une après l'autre. Un aller, et le rang est tricoté.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="sim">
+      <canvas id="cv" tabindex="0" aria-label="La fonture vue de dessus, avec ses aiguilles, le chariot et son chemin de cames, et le tricot qui pend dessous. Fais glisser le chariot ; clique sur un talon pour changer la position de l'aiguille."></canvas>
+      <div class="ctl">
+        <div class="row">
+          <button class="btn main" id="passe">Passer le chariot</button>
+          <button class="btn" id="levier" aria-pressed="false">Levier de maintien : N</button>
+          <button class="btn" id="talon">Faire un talon</button>
+          <button class="btn" id="raz">Recommencer</button>
+        </div>
+        <label class="slider">Tension <input type="range" id="tension" min="0" max="10" step="1" value="6" aria-label="Cadran de tension, taille des mailles"><output id="tensionOut">6</output></label>
+      </div>
+      <p class="etape" id="txt"><b>Fais glisser le chariot</b> avec la souris ou le doigt, ou appuie sur « Passer le chariot ». Clique sur le talon d'une aiguille pour la changer de position : A, B, D ou E.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>A, B, D, E : les quatre places d'une aiguille</h2>
+    <p class="soft">Sur le devant de la fonture des machines Brother, des lettres marquent les positions des aiguilles. Les autres marques ont leurs propres repères, mais l'idée est la même partout.</p>
+    <div class="steps">
+      <div class="step"><b>A</b><h3>Hors travail</h3><p>L'aiguille est tout au fond. Les cames passent au-dessus de son talon sans le toucher : elle ne tricote pas, et sa colonne reste vide.</p></div>
+      <div class="step"><b>B</b><h3>En travail</h3><p>La position normale. Le chariot la fait avancer, prendre le fil et reculer : elle tricote une maille à chaque passage.</p></div>
+      <div class="step"><b>D</b><h3>Sélectionnée</h3><p>Un peu plus en avant. Sur les machines à cartes, c'est là que la carte envoie les aiguilles choisies pour qu'elles prennent l'autre fil.</p></div>
+      <div class="step"><b>E</b><h3>En attente</h3><p>Tout devant. Si le levier de maintien est sur H, le chariot les laisse tranquilles : leurs mailles attendent. C'est ainsi qu'on tricote les talons, les épaules et les cols.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Le cadran de tension</h2>
+      <p>Au milieu du chariot, un cadran gradué règle la profondeur de la <em>came de maille</em>, celle qui tire l'aiguille vers le fond. Plus elle descend, plus l'aiguille emporte de fil et plus la maille est longue. Sur la simulation, tricote quelques rangs à 2, puis à 9 : le tricot devient plus lâche, et plus long.</p>
+      <p>C'est le premier réglage d'un ouvrage : on tricote un échantillon, on compte les mailles et les rangs sur dix centimètres, et l'on choisit la tension qui tombe juste.</p>
+    </div>
+    <div>
+      <h2>Les rangs raccourcis</h2>
+      <p>Mettre des aiguilles en attente, c'est tricoter certains rangs sur une partie seulement de la largeur. Pour un talon de chaussette, on met en attente une aiguille de plus à chaque rang, d'un côté puis de l'autre, puis on les remet en travail une à une. Le tricot se creuse comme une coupelle.</p>
+      <p>Appuie sur « Faire un talon » : la simulation le fait pour toi, rang après rang.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rouge-band">
+  <div class="wrap">
+    <h2>Une machine dans chaque salon</h2>
+    <div class="anec" style="color:var(--encre)">
+      <article>
+        <span class="year">1954</span>
+        <h3>Brother se met au tricot</h3>
+        <p>Le fabricant japonais de machines à coudre lance sa première machine à tricoter familiale. C'est sa toute première diversification hors de la couture. Les machines Brother deviendront parmi les plus répandues au monde.</p>
+      </article>
+      <article>
+        <span class="year">1955</span>
+        <h3>Superba, à Mulhouse</h3>
+        <p>Alfred Gloeckler fonde Superba sur le site d'une ancienne filature mulhousienne. Ses machines seront vendues sous les marques Superba, Singer, Phildar ou White. Celle de la maison, une Singer, sort de cette filière alsacienne.</p>
+      </article>
+      <article>
+        <span class="year">années 1970</span>
+        <h3>Le temps des démonstrations</h3>
+        <p>Les machines familiales se vendent en magasin, sur catalogue et lors de démonstrations à domicile. Les fabricants publient des revues de modèles et des cartes perforées prêtes à l'emploi. Les manuels de la maison, Singer et Passap, en sont les témoins.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>Brother et la machine à tricoter familiale de 1954 : <a href="https://museum.global.brother/guide/zone/2/55?lang=en">Brother Museum, History Zone</a>.</li>
+      <li>Positions A, B, D et E des aiguilles sur les machines Brother : <a href="https://alessandrina.com/2015/09/03/brother-kms-punchcards-and-their-use/">alessandrina.com, « Brother KMs: punchcards and their use »</a>.</li>
+      <li>Superba et S.I.T. à Mulhouse : <a href="https://www.alsace-histoire.org/netdba/gloeckler-alfred-marcel/">Fédération des sociétés d'histoire et d'archéologie d'Alsace, notice Alfred Gloeckler</a> ; <a href="https://machineknitting.fandom.com/wiki/Superba_main?oldid=4271">Machine Knitting Wiki, Superba</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, shade, vee, onResize, boucle, reduce } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const cv = $('cv');
+  const N = 30;                       // aiguilles visibles
+  const POS = { A: -1, B: 0, D: 0.7, E: 1.4 };
+  const NOMS = ['A', 'B', 'D', 'E'];
+  let aig, cols, cx, dir, anim = null, tension = 6, levierH = false, talon = null;
+  function raz() {
+    aig = Array.from({ length: N }, (_, i) => ({ p: i < 3 || i >= N - 3 ? 'A' : 'B', y: 0, fait: false, cote: -1 }));
+    aig.forEach(a => (a.y = POS[a.p]));
+    cols = Array.from({ length: N }, (_, i) => (aig[i].p === 'A' ? [] : Array(4).fill(5)));
+    cx = -0.25; dir = 1; talon = null;
+  }
+  raz();
+
+  let geo;
+  function geometrie() {
+    const W = cv.clientWidth || 900;
+    const sw = W / (N + 4), x0 = sw * 2;
+    const H = Math.round(Math.max(440, Math.min(580, W * 0.64)));
+    return { W, H, sw, x0, top: 34, unit: 30, yB: 110, gate: 250, cw: Math.max(sw * 9, 150) };
+  }
+  // Profil des cames vu par une aiguille, selon sa place sous le chariot (t de -1, à l'avant, à +1, à l'arrière).
+  function profil(t, base) {
+    const fond = -0.45 - tension * 0.06;
+    if (t < -0.85) return base;
+    if (t < -0.15) return base + (1.9 - base) * ((t + 0.85) / 0.7);
+    if (t < 0.12) return 1.9 + (fond - 1.9) * ((t + 0.15) / 0.27);
+    if (t < 0.6) return fond * (1 - (t - 0.12) / 0.48);
+    return 0;
+  }
+  function travaille(a) { return a.p === 'B' || a.p === 'D' || (a.p === 'E' && !levierH); }
+  function majAiguilles() {
+    for (let i = 0; i < N; i++) {
+      const a = aig[i];
+      const x = geo.x0 + (i + 0.5) * geo.sw;
+      const d = (x - (geo.x0 + cx * geo.sw * N)) / (geo.cw / 2);   // position relative au chariot
+      const t = -d * dir;
+      const sous = Math.abs(d) < 1;
+      if (!travaille(a)) { a.y = POS[a.p]; continue; }
+      if (sous) {
+        a.y = profil(t, POS[a.p]);
+        if (t > 0.12 && !a.fait) { a.fait = true; cols[i].unshift(tension); if (cols[i].length > 40) cols[i].pop(); }
+      } else {
+        if (t > 0 && a.fait) { a.p = 'B'; }
+        a.y = POS[a.p];
+        if (t < 0) a.fait = false;
+      }
+    }
+  }
+  function dessine() {
+    geo = geometrie();
+    const { W, H, sw, x0, unit, yB, gate } = geo;
+    const { ctx } = fit(cv, H, W);
+    const Yp = p => yB + p * unit;                       // vers le bas = vers l'avant
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+    // le tricot, sous les dents
+    ctx.save(); ctx.beginPath(); ctx.rect(0, gate, W, H - gate); ctx.clip();
+    for (let i = 0; i < N; i++) {
+      let y = gate - sw * 0.15;
+      for (const ten of cols[i]) {
+        const h = sw * (0.62 + ten * 0.045);
+        vee(ctx, x0 + i * sw, y, sw, h, '#c9262c');
+        y += h * 0.98;
+        if (y > H) break;
+      }
+    }
+    ctx.restore();
+    // fonture
+    ctx.fillStyle = '#c4c9d2'; ctx.fillRect(x0 - sw, 20, N * sw + 2 * sw, gate - 20);
+    ctx.fillStyle = '#9aa1ad';
+    for (let i = 0; i <= N; i++) ctx.fillRect(x0 + i * sw - 1, 24, 2, gate - 30);
+    // repères A B D E
+    ctx.font = `700 ${Math.max(11, sw * 0.42)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const n of NOMS) {
+      ctx.fillStyle = '#5c5550'; ctx.fillText(n, x0 - sw * 0.5, Yp(POS[n]));
+      ctx.strokeStyle = 'rgba(92,85,80,.25)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(x0, Yp(POS[n])); ctx.lineTo(x0 + N * sw, Yp(POS[n])); ctx.stroke(); ctx.setLineDash([]);
+    }
+    // dents
+    ctx.fillStyle = '#8b847c'; ctx.fillRect(x0 - sw, gate - 8, N * sw + 2 * sw, 8);
+    // aiguilles
+    for (let i = 0; i < N; i++) {
+      const a = aig[i], x = x0 + (i + 0.5) * sw, yb = Yp(a.y);
+      ctx.strokeStyle = '#4b5366'; ctx.lineWidth = Math.max(1.5, sw * 0.12); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x, yb - unit * 1.1); ctx.lineTo(x, yb + unit * 1.6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x - sw * 0.1, yb + unit * 1.6, sw * 0.12, 0, Math.PI); ctx.stroke();
+      ctx.fillStyle = a.p === 'E' && levierH ? '#e2a93b' : a.p === 'A' ? '#7a7f8a' : '#1f2430';
+      ctx.beginPath(); ctx.roundRect(x - sw * 0.3, yb - 6, sw * 0.6, 12, 3); ctx.fill();
+    }
+    // chariot et chemin de cames
+    const ccx = x0 + cx * sw * N, cw = geo.cw;
+    ctx.fillStyle = 'rgba(251,246,238,.62)';
+    ctx.beginPath(); ctx.roundRect(ccx - cw / 2, 12, cw, gate - 30, 12); ctx.fill();
+    ctx.strokeStyle = '#b3202a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = 'rgba(179,32,42,.85)'; ctx.lineWidth = 9; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let k = 0; k <= 60; k++) {
+      const t = -1 + k / 30, x = ccx - t * dir * cw / 2, y = Yp(profil(t, 0));
+      k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    // cadran de tension
+    ctx.fillStyle = '#f3efe6'; ctx.beginPath(); ctx.arc(ccx, 44, 18, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#7a7262'; ctx.lineWidth = 2; ctx.stroke();
+    const ang = -Math.PI * 0.75 + (tension / 10) * Math.PI * 1.5;
+    ctx.beginPath(); ctx.moveTo(ccx, 44); ctx.lineTo(ccx + Math.sin(ang) * 14, 44 - Math.cos(ang) * 14); ctx.stroke();
+    ctx.fillStyle = '#b3202a'; ctx.font = '700 11px system-ui, sans-serif'; ctx.fillText(tension, ccx, 72);
+    // flèche du sens
+    ctx.fillStyle = '#b3202a'; ctx.beginPath();
+    const fx = ccx + dir * (cw / 2 - 16);
+    ctx.moveTo(fx + dir * 10, 30); ctx.lineTo(fx - dir * 4, 22); ctx.lineTo(fx - dir * 4, 38); ctx.closePath(); ctx.fill();
+    // poignée
+    ctx.fillStyle = '#b3202a'; ctx.beginPath(); ctx.roundRect(ccx - 20, 2, 40, 12, 6); ctx.fill();
+  }
+  function tick(dt) {
+    if (anim) {
+      cx += anim.v * dt / 1000;
+      if ((anim.v > 0 && cx >= anim.to) || (anim.v < 0 && cx <= anim.to)) { cx = anim.to; anim = null; finPassage(); }
+    }
+    geo = geometrie();
+    majAiguilles();
+    dessine();
+  }
+  const bord = () => (geo.cw / 2 + geo.sw) / (geo.sw * N);
+  function finPassage() {
+    dir = cx > 0.5 ? -1 : 1;
+    if (talon) etapeTalon();
+  }
+  function passe() {
+    if (anim) return;
+    geo = geometrie();
+    const to = dir > 0 ? 1 + bord() : -bord();
+    anim = { to, v: (to - cx) / (reduce ? 0.05 : 1.5) };
+  }
+  // Talon : on met en attente une aiguille de plus à chaque rang, d'un côté puis de l'autre, puis on les reprend.
+  function etapeTalon() {
+    const travail = aig.map((a, i) => i).filter(i => aig[i].p !== 'A');
+    const lo = travail[0], hi = travail[travail.length - 1];
+    const tiers = Math.floor((hi - lo + 1) / 3);
+    talon.n++;
+    if (talon.phase === 'serre') {
+      // côté du chariot qui arrive : on met en attente l'aiguille suivante
+      const k = Math.ceil(talon.n / 2);
+      if (k > tiers) { talon.phase = 'reprend'; talon.n = 0; }
+      else { const i = dir > 0 ? hi - k + 1 : lo + k - 1; aig[i].p = 'E'; }
+    }
+    if (talon.phase === 'reprend') {
+      const held = aig.map((a, i) => i).filter(i => aig[i].p === 'E');
+      if (!held.length) { talon = null; $('txt').innerHTML = "<b>Voilà le talon.</b> Les colonnes du milieu ont plus de rangs que celles des bords : le tricot s'est creusé. En vrai, on ajoute des poids pour bien tendre les mailles en attente."; return; }
+      // on reprend l'aiguille en attente la plus proche du travail, du côté où l'on va
+      const cand = dir > 0 ? held.filter(i => i > (lo + hi) / 2) : held.filter(i => i < (lo + hi) / 2);
+      const liste = cand.length ? cand : held;
+      const i = dir > 0 ? Math.min(...liste) : Math.max(...liste);
+      aig[i].p = 'B';
+    }
+    setTimeout(passe, reduce ? 0 : 350);
+  }
+
+  // glisser le chariot
+  let drag = null;
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    // clic sur un talon ?
+    const i = Math.floor((x - geo.x0) / geo.sw);
+    if (i >= 0 && i < N && Math.abs(y - (geo.yB + aig[i].y * geo.unit)) < 14 && Math.abs(x - (geo.x0 + cx * geo.sw * N)) > geo.cw / 2) {
+      const a = aig[i]; a.p = NOMS[(NOMS.indexOf(a.p) + 1) % 4]; a.y = POS[a.p];
+      $('txt').innerHTML = { A: "<b>A, hors travail.</b> Cette aiguille ne tricotera plus : sa colonne va rester en arrière, et une échelle apparaîtra.", B: '<b>B, en travail.</b> Position normale : elle tricote à chaque passage.', D: '<b>D, sélectionnée.</b> Elle tricote aussi, en suivant les cames depuis un peu plus loin.', E: levierH ? "<b>E, en attente.</b> Le levier est sur H : le chariot ne la touchera pas, sa maille attend." : "<b>E, en attente.</b> Mais le levier de maintien est sur N : le chariot la fera tricoter et la ramènera en B. Mets le levier sur H pour qu'elle attende." }[a.p];
+      return;
+    }
+    if (Math.abs(x - (geo.x0 + cx * geo.sw * N)) < geo.cw / 2 && y < geo.gate) {
+      anim = null; drag = { dx: x - (geo.x0 + cx * geo.sw * N) }; cv.setPointerCapture(e.pointerId);
+    }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left - drag.dx;
+    const nx = Math.max(-bord(), Math.min(1 + bord(), (x - geo.x0) / (geo.sw * N)));
+    if (nx !== cx) dir = nx > cx ? 1 : -1;
+    cx = nx;
+  });
+  cv.addEventListener('pointerup', () => { if (drag) { drag = null; if (cx <= -bord() + 0.001 || cx >= 1 + bord() - 0.001) dir = cx > 0.5 ? -1 : 1; } });
+  cv.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); passe(); } });
+
+  $('passe').onclick = passe;
+  $('levier').onclick = () => {
+    levierH = !levierH; $('levier').setAttribute('aria-pressed', levierH);
+    $('levier').textContent = 'Levier de maintien : ' + (levierH ? 'H' : 'N');
+    $('txt').innerHTML = levierH ? "<b>Levier sur H.</b> Les aiguilles en E restent en attente : le chariot passe sans les toucher." : "<b>Levier sur N.</b> Toutes les aiguilles en B, D ou E tricotent, et reviennent en B.";
+  };
+  $('tension').oninput = e => { tension = +e.target.value; $('tensionOut').textContent = tension; };
+  $('raz').onclick = () => { anim = null; raz(); $('txt').innerHTML = '<b>Fonture remise à zéro.</b> Quatre rangs déjà tricotés pendent sous les dents.'; };
+  $('talon').onclick = () => {
+    if (talon || anim) return;
+    if (!levierH) $('levier').click();
+    aig.forEach(a => { if (a.p !== 'A') a.p = 'B'; });
+    talon = { phase: 'serre', n: 0 };
+    $('txt').innerHTML = "<b>Un talon en rangs raccourcis.</b> À chaque passage, une aiguille de plus passe en attente (talon jaune), d'un côté puis de l'autre. Ensuite, on les reprend une à une.";
+    passe();
+  };
+  geo = geometrie();
+  boucle(cv, tick);
+  onResize(() => { geo = geometrie(); dessine(); });
+  dessine();
+}
+</script>
+</body>
+</html>
