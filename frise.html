@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La frise du temps · Maille après maille</title>
+<meta name="claude:search" content="Chapitre 8 d'un livre interactif sur les machines à tricoter : une frise chronologique animée, du tricot égyptien du XIe siècle aux machines électroniques. Un fil se tricote au fil des dates : Troyes 1505, William Lee 1589, Strutt 1759, Jacquard 1804, Brunel 1816, Townsend 1849, Lamb 1863, Dubied 1867, Stoll 1873, Passap 1939, Brother 1954, Superba 1955.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.temps{background:#2b1513;border-radius:16px;padding:0;overflow:hidden}
+.temps canvas{display:block;width:100%;cursor:pointer;touch-action:pan-y}
+.carte{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;background:var(--panneau);border-radius:16px;padding:22px 24px;margin-top:16px;min-height:210px}
+.carte .an{font:800 clamp(38px,6vw,64px)/1 var(--sans);color:var(--rouge);grid-row:span 3}
+.carte h3{font-size:24px;margin:2px 0 0}
+.carte p{margin:0}
+.tag{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#fff;margin-right:8px}
+.carte .va{font:600 15px/1.3 var(--sans)}
+@media (max-width:560px){.carte{grid-template-columns:1fr}.carte .an{grid-row:auto}}
+.filtres .btn{min-height:38px;font-size:14px}
+.filtres .btn i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+ol.liste{list-style:none;padding:0;margin:26px 0 0;position:relative}
+ol.liste::before{content:"";position:absolute;left:84px;top:6px;bottom:6px;width:3px;background:repeating-linear-gradient(var(--rouge) 0 7px,transparent 7px 11px);opacity:.55}
+ol.liste li{display:grid;grid-template-columns:72px 1fr;gap:0 34px;padding:10px 0;position:relative}
+ol.liste li::before{content:"";position:absolute;left:78px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--c,var(--rouge));border:3px solid var(--papier)}
+ol.liste li[hidden]{display:none}
+ol.liste .a{font:800 17px/1.3 var(--sans);color:var(--rouge);text-align:right;padding-top:6px}
+ol.liste h3{font-size:19px;margin:4px 0 .2em}
+ol.liste p{font-size:17px;margin:0 0 .3em}
+ol.liste .va{font:600 14px/1.3 var(--sans)}
+ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
+@media (max-width:560px){ol.liste::before{left:62px}ol.liste li{grid-template-columns:52px 1fr;gap:0 30px}ol.liste li::before{left:56px}ol.liste .a{font-size:14px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 8</p>
+    <h1>La frise du temps</h1>
+    <p class="lede">Mille ans de mailles sur un seul fil. Avancez de date en date : à chaque étape, le fil se tricote un peu plus loin, des chaussettes d'Égypte jusqu'aux machines qui lisent des dessins à la lumière.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="temps">
+      <canvas id="cv" tabindex="0" aria-label="Frise chronologique. Flèches gauche et droite pour changer de date, ou clic sur un point."></canvas>
+    </div>
+    <div class="ctl" style="margin-top:14px">
+      <div class="row">
+        <button class="btn" id="prec" aria-label="Date précédente">◀</button>
+        <button class="btn main" id="lire">▶ Dérouler le fil</button>
+        <button class="btn" id="suiv" aria-label="Date suivante">▶</button>
+        <span class="soft note" id="compte" style="margin-left:6px"></span>
+      </div>
+    </div>
+    <article class="carte" id="carte" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap narrow">
+    <h2>Toutes les dates</h2>
+    <p>La même histoire, d'un seul coup d'œil. Les boutons ne gardent qu'un fil de l'histoire, sur la frise comme dans la liste.</p>
+    <div class="row filtres" id="filtres"></div>
+    <ol class="liste" id="liste"></ol>
+  </div>
+</section>
+
+<section class="band sombre-band">
+  <div class="wrap narrow">
+    <h2>Lire la frise</h2>
+    <p>Trois choses reviennent sans cesse dans cette histoire. D'abord, <strong>l'aiguille</strong> : celle à bec de Lee a régné deux siècles et demi, puis celle à clapet l'a remplacée sur presque toutes les machines de la maison. Ensuite, <strong>la mémoire du motif</strong> : rubans perforés, cartes de Jacquard, cartes de 24 mailles, feuilles de Mylar lues à la lumière, puis l'ordinateur. Enfin, <strong>les villes de la maille</strong> : Nottingham, Troyes, Couvet, Reutlingen, Mulhouse, Nagoya.</p>
+    <p>Et une constante : chaque fois qu'une machine a tricoté plus vite, les tricoteuses et tricoteurs à la main ont continué. Les deux histoires avancent côte à côte.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <p class="note soft">Les dates déjà sourcées dans les chapitres précédents y renvoient. Voici les nouvelles.</p>
+    <ul class="src">
+      <li>Marc Isambard Brunel et son « tricoteur » circulaire, breveté en 1816 : <a href="https://collection.sciencemuseumgroup.org.uk/objects/co44618">Science Museum Group, la machine circulaire de Brunel</a> ; <a href="https://en.wikipedia.org/wiki/Marc_Isambard_Brunel">Wikipedia, Marc Isambard Brunel</a>.</li>
+      <li>Heinrich Stoll, 1873 et la machine links-links : <a href="https://stoll.com/zh/关于我们/about-stoll">Stoll, « About Stoll »</a> ; <a href="https://bawue.museum-digital.de/pdf/object/1930.pdf?lang=de">museum-digital Baden-Württemberg</a>. Un musée donne 1878 pour la fondation ; l'entreprise, 1873.</li>
+      <li>Singer 2310, lecteur de feuilles Mylar de 60 mailles sur 88 rangs, fabriquée par S.I.T. à Mulhouse : <a href="https://machineknitting.fandom.com/wiki/Superba_main?oldid=4271">Machine Knitting Wiki, Superba</a>.</li>
+      <li>Superba rachetée par Van de Wiele en 2015 : <a href="https://www.cfnews.net/L-actualite/M-A-Corporate/Operations/100/Superba-file-vers-la-Belgique-199257">CFNews, « Superba file vers la Belgique »</a> ; <a href="https://www.floordaily.net/flooring-news/van-de-wiele-to-purchase-superba-and-american-supe">Floor Daily</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, shade, vee, onResize, boucle, couleur } = window.Livre;
+  const $ = id => document.getElementById(id);
+
+  const FILS = {
+    main:  { n: 'À la main',          c: '#2f7a5c' },
+    usine: { n: 'Métiers et usines',  c: '#d9302b' },
+    idee:  { n: 'Inventions',         c: '#d59a22' },
+    maison:{ n: 'À la maison',        c: '#7b6bd0' },
+  };
+
+  // a : libellé de date, y : année pour la frise, f : fil, ch : chapitre lié
+  const DATES = [
+    { a: 'XIᵉ s.', y: 1050, f: 'main', t: 'Des chaussettes en Égypte',
+      x: "Les plus anciens vrais tricots connus sont des chaussettes et des fragments de coton bleu et blanc trouvés en Égypte, aux motifs géométriques très fins. Les « chaussettes coptes », plus anciennes, sont en nålbinding : une seule aiguille, une autre façon de faire.", ch: 'maille.html' },
+    { a: 'v. 1400', y: 1400, f: 'main', t: 'La Madone qui tricote',
+      x: "À Hambourg, maître Bertram peint pour le retable de Buxtehude une Vierge qui tricote, sur plusieurs aiguilles, une petite tunique pour l'Enfant. On peut encore la voir à la Hamburger Kunsthalle.", ch: 'maille.html' },
+    { a: '1505', y: 1505, f: 'main', t: 'Les bonnetiers de Troyes',
+      x: "Troyes compte une corporation de bonnetiers, qui tricotent à la main bonnets et bas. La ville restera la capitale française de la maille pendant des siècles.", ch: 'maille.html' },
+    { a: '1589', y: 1589, f: 'idee', t: 'Le métier à bas de William Lee',
+      x: "À Calverton, près de Nottingham, le pasteur William Lee construit un métier qui forme toute une rangée de mailles à la fois, avec des aiguilles à bec. Élisabeth I<sup>re</sup> lui refuse un brevet.", ch: 'lee.html' },
+    { a: 'v. 1598', y: 1598, f: 'idee', t: 'Des bas de soie',
+      x: "Lee affine son métier : de 8 à 20 aiguilles au pouce. Assez fin pour la soie. Jacques I<sup>er</sup> refuse à son tour le brevet, et Lee part pour Rouen.", ch: 'lee.html' },
+    { a: '1656', y: 1656, f: 'usine', t: 'Le métier passe en France',
+      x: "Selon les récits, Jean Hindret rapporte d'Angleterre un métier à bas, sur lequel les métiers français seront copiés. L'histoire tient de l'espionnage industriel, et les détails varient.", ch: 'lee.html' },
+    { a: '1657', y: 1657, f: 'usine', t: 'Une compagnie pour les tricoteurs au métier',
+      x: "Cromwell accorde une charte à la Company of Framework Knitters, renouvelée par Charles II en 1663. Elle existe toujours à Londres.", ch: 'lee.html' },
+    { a: '1725', y: 1725, f: 'idee', t: 'Un ruban de papier troué',
+      x: "À Lyon, Basile Bouchon commande les fils d'un métier à tisser avec un ruban de papier perforé. En 1728, Jean-Baptiste Falcon le remplace par des cartes reliées en chaîne.", ch: 'cartes.html' },
+    { a: '1746', y: 1746, f: 'usine', t: 'Troyes se met au métier',
+      x: "Une première manufacture de bonneterie au métier ouvre à Troyes. Les bonnetiers à la main et les métiers vont cohabiter longtemps.", ch: 'lee.html' },
+    { a: '1759', y: 1759, f: 'idee', t: 'La côte de Derby',
+      x: "Jedediah Strutt et William Woollatt ajoutent au métier de Lee une seconde rangée d'aiguilles : le métier tricote enfin des côtes. Le brevet est confirmé en justice en 1766.", ch: 'fontures.html' },
+    { a: '1804', y: 1804, f: 'idee', t: 'Le métier Jacquard',
+      x: "Joseph Marie Jacquard réunit les idées de Bouchon, Falcon et Vaucanson : une chaîne de cartes perforées commande chaque fil. Les cartes de nos machines à tricoter en descendent.", ch: 'cartes.html' },
+    { a: '1806', y: 1806, f: 'idee', t: 'Un clapet en France ?',
+      x: "Pierre Jeandeau dépose en France un brevet pour une aiguille à clapet. On ne connaît aucune trace de son usage : l'idée attendra encore quarante ans.", ch: 'clapet.html' },
+    { a: '1811', y: 1811, f: 'usine', t: 'Les luddites',
+      x: "Dans les Midlands, des tricoteurs au métier ruinés brisent des métiers, au nom d'un « Ned Ludd » imaginaire. En 1812, le bris de métier devient passible de mort.", ch: 'lee.html' },
+    { a: '1816', y: 1816, f: 'idee', t: 'Le tricoteur de Brunel',
+      x: "L'ingénieur français Marc Isambard Brunel, installé en Angleterre après avoir fui la Révolution et père du célèbre Isambard Kingdom Brunel, fait breveter un métier circulaire, qu'il appelle « tricoteur ». Trop lent, il ne se répand pas, mais il annonce les machines circulaires.", ch: null },
+    { a: '1849', y: 1849, f: 'idee', t: "L'aiguille à clapet",
+      x: "Matthew Townsend, de Leicester, fait breveter l'aiguille à clapet : plus besoin de presse, chaque aiguille s'ouvre et se ferme toute seule. C'est l'aiguille de presque toutes nos machines.", ch: 'clapet.html' },
+    { a: 'v. 1857', y: 1857, f: 'main', t: 'La rose de Selbu',
+      x: "En Norvège, à Selbu, Marit Emstad tricote des moufles à étoiles en noir et blanc. La « rose de Selbu » devient le motif norvégien par excellence.", ch: 'cartes.html' },
+    { a: '1863', y: 1863, f: 'idee', t: 'La machine de Lamb',
+      x: "Aux États-Unis, le pasteur Isaac W. Lamb fait breveter une machine à deux fontures en V, à aiguilles à clapet, qui tricote à plat comme en rond. C'est l'ancêtre de la machine domestique.", ch: 'fontures.html' },
+    { a: '1867', y: 1867, f: 'usine', t: 'Dubied à Couvet',
+      x: "Le Neuchâtelois Édouard Dubied achète les droits européens de Lamb à l'Exposition universelle de Paris. Ses machines sortent de Couvet dès 1868, jusqu'en 1987.", ch: 'fontures.html' },
+    { a: '1873', y: 1873, f: 'usine', t: 'Stoll à Reutlingen',
+      x: "Heinrich Stoll fonde son entreprise dans le Wurtemberg. En 1892, il fait breveter sa machine rectiligne « links-links », qui tricote le point mousse. Stoll fait aujourd'hui partie du groupe Karl Mayer.", ch: null },
+    { a: '1921', y: 1921, f: 'main', t: 'Le prince en Fair Isle',
+      x: "Au début des années 1920, le prince de Galles porte des pulls jacquard des îles Shetland, au golf et en photo. Le Fair Isle devient à la mode dans le monde entier.", ch: 'cartes.html' },
+    { a: '1939', y: 1939, f: 'maison', t: 'Passap à Dietikon',
+      x: "Près de Zurich, Passap AG voit le jour. Ses machines à deux fontures, et surtout la Duomatic, feront le bonheur des tricoteuses pendant des décennies.", ch: 'fontures.html' },
+    { a: '1954', y: 1954, f: 'maison', t: 'Brother se met à la maille',
+      x: "Le fabricant japonais de machines à coudre lance sa première machine à tricoter familiale. Les Brother à cartes puis électroniques seront partout dans les années 1970 et 1980.", ch: 'chariot.html' },
+    { a: '1955', y: 1955, f: 'maison', t: 'Superba à Mulhouse',
+      x: "À Mulhouse naissent les machines Superba, fabriquées par S.I.T. et vendues aussi sous d'autres noms, dont Singer.", ch: 'chariot.html' },
+    { a: '1963', y: 1963, f: 'maison', t: 'Cent ans tout rond', vous: true,
+      x: "Le brevet de Lamb a cent ans. À Dole, dans le Jura, naît une petite fille qui aura un jour des dizaines et des dizaines de machines à tricoter.", ch: 'index.html#dedicace' },
+    { a: '1960s', y: 1966, f: 'maison', t: 'La Duomatic',
+      x: "Passap lance sa Duomatic, à deux fontures et à poussoirs. Plus tard, le lecteur Deco y ajoutera les cartes perforées.", ch: 'fontures.html', lib: 'Années 1960' },
+    { a: '1970s', y: 1975, f: 'maison', t: "L'âge d'or des cartes",
+      x: "Les cartes perforées de 24 mailles tournent dans les salons. Les magasins organisent des démonstrations, les revues publient des grilles à perforer.", ch: 'cartes.html', lib: 'Années 1970' },
+    { a: '1980s', y: 1984, f: 'maison', t: 'Le dessin lu à la lumière',
+      x: "Les machines deviennent électroniques. Sur la Singer 2310, fabriquée à Mulhouse, un lecteur optique suit le dessin tracé sur une feuille de Mylar, jusqu'à 60 mailles sur 88 rangs.", ch: 'musee.html', lib: 'Années 1980' },
+    { a: '1999', y: 1999, f: 'maison', t: 'La fin des grandes séries',
+      x: "À la fin des années 1990, Passap cesse de fabriquer des machines à tricoter, et le marché des machines familiales se replie. Les machines, elles, continuent de tricoter dans les ateliers.", ch: 'fontures.html', lib: 'Fin des années 1990' },
+    { a: '2015', y: 2015, f: 'usine', t: 'Superba devient belge',
+      x: "Le groupe belge Van de Wiele rachète Superba. À Mulhouse, on n'y fait plus de machines à tricoter depuis longtemps, mais des machines qui fixent les fils de moquette à la vapeur.", ch: null },
+    { a: '2026', y: 2026, f: 'maison', t: 'Un livre animé', vous: true,
+      x: "Pour Noël, un livre où l'on tricote avec la souris. Lulu, lui, est déjà sur l'écharpe et sur le bonnet.", ch: 'index.html' },
+  ];
+
+  let actifs = new Set(Object.keys(FILS));
+  let vue = DATES.map((_, i) => i);      // indices visibles
+  let cur = 0;                            // position dans vue
+  let anim = 0;                           // position animée (float)
+  let lecture = false, attente = 0;
+
+  // filtres
+  const filtres = $('filtres');
+  for (const [k, f] of Object.entries(FILS)) {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.setAttribute('aria-pressed', 'true'); b.dataset.f = k;
+    b.innerHTML = `<i style="background:${f.c}"></i>${f.n}`;
+    b.onclick = () => {
+      if (actifs.has(k) && actifs.size === 1) actifs = new Set(Object.keys(FILS));
+      else if (actifs.size === Object.keys(FILS).length) actifs = new Set([k]);
+      else actifs.has(k) ? actifs.delete(k) : actifs.add(k);
+      filtres.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', actifs.has(x.dataset.f)));
+      const garde = vue[cur];
+      vue = DATES.map((_, i) => i).filter(i => actifs.has(DATES[i].f));
+      cur = Math.max(0, vue.findIndex(i => i >= garde)); if (cur < 0) cur = vue.length - 1;
+      anim = cur;
+      liste.querySelectorAll('li').forEach(li => (li.hidden = !actifs.has(li.dataset.f)));
+      montre();
+    };
+    filtres.appendChild(b);
+  }
+
+  // liste complète
+  const liste = $('liste');
+  for (const d of DATES) {
+    const li = document.createElement('li');
+    li.dataset.f = d.f; li.style.setProperty('--c', FILS[d.f].c);
+    if (d.vous) li.classList.add('vous');
+    li.innerHTML = `<span class="a">${d.lib ? d.lib.replace('Fin des années', 'Fin ann.').replace('Années ', 'ann. ') : d.a}</span>
+      <div><h3>${d.t}</h3><p>${d.x}</p>${d.ch && !d.vous ? `<a class="va" href="${d.ch}">Voir le chapitre →</a>` : ''}</div>`;
+    liste.appendChild(li);
+  }
+
+  function montre() {
+    const d = DATES[vue[cur]], f = FILS[d.f];
+    $('carte').innerHTML = `<span class="an">${d.lib || d.a}</span>
+      <p><span class="tag" style="background:${f.c}">${f.n}</span></p>
+      <h3>${d.t}</h3>
+      <div><p>${d.x}</p>${d.ch && !d.vous ? `<p style="margin-top:.6em"><a class="va" href="${d.ch}">Voir le chapitre →</a></p>` : ''}</div>`;
+    $('compte').textContent = `${cur + 1} / ${vue.length}`;
+    $('prec').disabled = cur === 0; $('suiv').disabled = cur === vue.length - 1;
+  }
+  function va(i) { cur = Math.max(0, Math.min(vue.length - 1, i)); montre(); }
+
+  $('prec').onclick = () => { arret(); va(cur - 1); };
+  $('suiv').onclick = () => { arret(); va(cur + 1); };
+  function arret() { lecture = false; $('lire').textContent = '▶ Dérouler le fil'; }
+  $('lire').onclick = () => {
+    if (lecture) return arret();
+    lecture = true; attente = 0; $('lire').textContent = '❚❚ Pause';
+    if (cur === vue.length - 1) { va(0); anim = 0; }
+  };
+
+  const cv = $('cv');
+  let geo = null;
+  // position x d'un point de la vue : régulière, pour que les dates serrées restent lisibles
+  const px = (k, W) => 40 + k * (W - 80) / Math.max(1, vue.length - 1);
+
+  function dessine() {
+    const W = cv.clientWidth || 800, etroit = W < 560, H = etroit ? 250 : 240;
+    const { ctx } = fit(cv, H, W);
+    geo = { W, H };
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+    const yFil = etroit ? 112 : H * 0.56, n = vue.length;
+
+    // époques en fond
+    const EPOQUES = etroit ? [[0, 1589, 'Main'], [1589, 1849, 'Bec'], [1849, 1939, 'Clapet'], [1939, 3000, 'Maison']] : [[0, 1589, 'À la main'], [1589, 1849, 'Aiguille à bec'], [1849, 1939, 'Aiguille à clapet'], [1939, 3000, 'Machines de la maison']];
+    ctx.font = `700 ${W < 560 ? 10 : 12}px system-ui, sans-serif`; ctx.textAlign = 'left';
+    EPOQUES.forEach(([a, b, nom], e) => {
+      const ks = vue.map((i, k) => [DATES[i].y, k]).filter(([y]) => y >= a && y < b).map(([, k]) => k);
+      if (!ks.length) return;
+      const x1 = ks[0] === 0 ? 0 : (px(ks[0] - 1, W) + px(ks[0], W)) / 2;
+      const x2 = ks[ks.length - 1] === n - 1 ? W : (px(ks[ks.length - 1], W) + px(ks[ks.length - 1] + 1, W)) / 2;
+      ctx.fillStyle = e % 2 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.12)';
+      ctx.fillRect(x1, 0, x2 - x1, H);
+      ctx.fillStyle = 'rgba(243,233,225,.55)';
+      if (x2 - x1 > ctx.measureText(nom).width + 14) ctx.fillText(nom.toUpperCase(), x1 + 8, 20);
+    });
+
+    // le fil non tricoté, tendu jusqu'à la pelote
+    const xc = 40 + anim * (W - 80) / Math.max(1, n - 1);
+    ctx.strokeStyle = '#f3e9e1'; ctx.globalAlpha = .45; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(xc, yFil);
+    for (let x = xc; x <= W - 18; x += 6) ctx.lineTo(x, yFil + Math.sin(x * 0.09) * 1.6);
+    ctx.stroke(); ctx.globalAlpha = 1;
+    // pelote
+    ctx.fillStyle = '#b3202a'; ctx.beginPath(); ctx.arc(W - 14, yFil, 12, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#7e141c'; ctx.lineWidth = 1.5;
+    for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.ellipse(W - 14, yFil, 12, 4 + Math.abs(k) * 2, k * 0.6, 0, 7); ctx.stroke(); }
+
+    // la bande tricotée : 3 rangs de V jusqu'au curseur, colorée par fil
+    const sw = 11, sh = 9;
+    for (let x = 0, col = 0; x < xc - sw * 0.2; x += sw, col++) {
+      // couleur de la date la plus proche à gauche
+      let k = Math.min(n - 1, Math.max(0, Math.floor((x + sw / 2 - 40) / ((W - 80) / Math.max(1, n - 1)) + 0.5)));
+      const c = FILS[DATES[vue[k]].f].c;
+      for (let r = 0; r < 3; r++) vee(ctx, x, yFil - sh * 1.5 + r * sh - 2, sw, sh, r === 1 ? shade(c, 0.05) : shade(c, -0.12));
+    }
+
+    // points des dates
+    vue.forEach((i, k) => {
+      const d = DATES[i], x = px(k, W), on = k === cur, passe = k <= anim + 0.01;
+      const yP = yFil + (etroit ? 32 : 38) + (k % 2) * (etroit ? 14 : 16);
+      ctx.strokeStyle = 'rgba(243,233,225,.25)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, yFil + 16); ctx.lineTo(x, yP - 6); ctx.stroke();
+      ctx.fillStyle = passe ? FILS[d.f].c : '#4a3430';
+      ctx.beginPath(); ctx.arc(x, yP, on ? 8 : 5, 0, 7); ctx.fill();
+      if (on) { ctx.strokeStyle = '#f3e9e1'; ctx.lineWidth = 2.5; ctx.stroke(); }
+      if (d.vous) { ctx.fillStyle = '#f3e9e1'; ctx.font = '700 11px system-ui'; ctx.textAlign = 'center'; ctx.fillText('♥', x, yP + 4); }
+    });
+
+    // l'aiguille qui tricote, et l'étiquette de la date courante
+    ctx.save(); ctx.translate(xc, yFil - 30);
+    ctx.strokeStyle = '#c9ced8'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(0, 34); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-3, 34, 3, 0, Math.PI); ctx.stroke();
+    ctx.restore();
+    const d = DATES[vue[cur]];
+    const lab = d.lib || d.a;
+    ctx.font = `800 ${W < 560 ? 20 : 26}px system-ui, sans-serif`;
+    const tw = ctx.measureText(lab).width;
+    let lx = Math.max(6, Math.min(W - tw - 6, px(cur, W) - tw / 2));
+    ctx.fillStyle = '#f3e9e1'; ctx.textAlign = 'left'; ctx.fillText(lab, lx, H - 14);
+  }
+
+  cv.addEventListener('pointerdown', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left;
+    let best = 0, bd = 1e9;
+    vue.forEach((_, k) => { const dd = Math.abs(px(k, geo.W) - x); if (dd < bd) { bd = dd; best = k; } });
+    arret(); va(best);
+  });
+  cv.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { arret(); va(cur + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { arret(); va(cur - 1); e.preventDefault(); }
+  });
+
+  boucle(cv, dt => {
+    if (lecture) {
+      attente += dt;
+      if (Math.abs(anim - cur) < 0.02 && attente > 3200) {
+        attente = 0;
+        if (cur < vue.length - 1) va(cur + 1); else arret();
+      }
+    }
+    const v = window.Livre.reduce ? 1 : Math.min(1, dt / 260);
+    anim += (cur - anim) * v;
+    if (Math.abs(cur - anim) < 0.002) anim = cur;
+    dessine();
+  });
+  onResize(dessine);
+  montre(); dessine();
+}
+</script>
+</body>
+</html>
