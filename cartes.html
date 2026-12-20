@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du trou à la maille</title>
+<meta name="claude:search" content="Chapitre interactif d'un livre sur les machines à tricoter : on perce une carte perforée de 24 mailles et l'on regarde une machine tricoter le motif jacquard en deux couleurs, à l'endroit ou à l'envers avec ses flottés. Motifs de flocons, sapins, rennes, hiboux et d'un petit dragon, reproductions d'un pull et d'une écharpe, anecdotes historiques sourcées sur les cartes perforées et le jacquard.">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#12182b,#eef1f8);--soft:light-dark(#4a5470,#aab4cc);
+  --blue:#2453a6;--navy:#0f2153;--green:#2f9a49;--red:#d63a2f;--cream:#f6f1e4;
+  --panel:light-dark(#f2f4f9,#131d3d);--line:light-dark(#d9deea,#26325a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--blue);color:#fff}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);color:#dfe8fb;max-width:60ch}
+.atelier{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:22px;align-items:start}
+@media(max-width:760px){.atelier{grid-template-columns:minmax(0,1fr)}}
+.carte{background:#173f86;border-radius:14px;padding:12px}
+.carte canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:6px}
+.cap{font-size:14px;color:#cfdcf7;margin:8px 2px 0}
+.machine{background:#0d1c42;border-radius:14px;padding:12px}
+.machine canvas{display:block;width:100%;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl{margin-top:14px;display:grid;gap:10px}
+button,.seg label{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+button:hover{background:rgba(255,255,255,.16)}
+button:focus-visible,.seg input:focus-visible+label,canvas:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+button.main{background:#fff;color:var(--navy);border-color:#fff}
+button[aria-pressed=true]{background:#fff;color:var(--navy);border-color:#fff}
+.seg{display:inline-flex;gap:0;border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.35)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:0;border-radius:0;display:inline-flex;align-items:center}
+.seg input:checked+label{background:#fff;color:var(--navy)}
+.lbl{font-size:14px;color:#cfdcf7;margin-right:4px}
+input[type=color]{width:44px;height:44px;border:2px solid rgba(255,255,255,.35);border-radius:50%;padding:2px;background:none;cursor:pointer}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#dfe8fb;margin-top:10px}
+.stats b{color:#fff;font-variant-numeric:tabular-nums}
+.warn b{color:#ffd24a}
+.lulu{display:flex;gap:12px;align-items:center;background:var(--cream);color:#2b2418;border-radius:14px;padding:10px 14px;margin-top:14px}
+.lulu canvas{width:52px;height:auto;flex:none;image-rendering:pixelated}
+.lulu p{margin:0;font-size:15px;line-height:1.45}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:20px}
+.step{border-top:4px solid var(--blue);padding-top:12px}
+.step b{display:block;font-size:30px;color:var(--blue);line-height:1}
+.dark-band{background:var(--navy);color:#eef1f8}
+.dark-band .soft{color:#b9c6e6}
+.soft{color:var(--soft)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px);margin-top:22px}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.piece img,.piece canvas{width:100%;display:block;border-radius:10px}
+.piece figcaption{grid-column:1/-1;font-size:15px}
+.duo{align-items:start}
+figure{margin:0}
+.anec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:22px}
+.anec article{background:var(--panel);border-radius:14px;padding:18px 20px}
+.year{font-size:40px;font-weight:800;color:var(--red);line-height:1;display:block;margin-bottom:6px}
+.green-band{background:var(--green);color:#fff}
+.green-band .soft{color:#e3f5e7}
+.src{font-size:14px;color:var(--soft)}
+.src li{margin-bottom:4px}
+.src a{overflow-wrap:anywhere}
+.note{font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Du trou à la maille</h1>
+    <p class="lede">Sur une machine à cartes perforées, chaque trou dit à une aiguille : « prends l'autre fil ». Perce la carte, lance le chariot et regarde le jacquard pousser sous la fonture, rang après rang.</p>
+
+    <div class="atelier">
+      <div>
+        <div class="carte">
+          <canvas id="card" tabindex="0" aria-label="Carte perforée : clique ou glisse pour percer ou boucher des trous"></canvas>
+        </div>
+        <p class="cap">Clique ou glisse pour percer. La carte se lit de bas en haut ; la ligne éclairée est celle que lit la machine.</p>
+        <div class="lulu" id="luluBox">
+          <canvas id="luluSprite" width="24" height="39" aria-hidden="true"></canvas>
+          <p id="luluTxt">Coucou, c'est Lulu ! Choisis un motif, puis appuie sur « Tricoter ».</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="machine"><canvas id="mach" aria-label="La machine : fonture, chariot et tricot qui pend dessous"></canvas></div>
+        <div class="stats" id="stats"></div>
+        <div class="ctl">
+          <div class="row">
+            <button class="main" id="play">Tricoter</button>
+            <button id="step">Un rang</button>
+            <button id="reset">Recommencer</button>
+            <div class="seg" role="radiogroup" aria-label="Côté du tricot">
+              <input type="radio" name="vue" id="vEnd" value="endroit" checked><label for="vEnd">Endroit</label>
+              <input type="radio" name="vue" id="vEnv" value="envers"><label for="vEnv">Envers</label>
+            </div>
+          </div>
+          <div class="row" id="presets"><span class="lbl">Motif :</span></div>
+          <div class="row">
+            <span class="lbl">Fils :</span>
+            <button id="palPull">Pull bleu</button>
+            <button id="palEch">Écharpe verte</button>
+            <button id="palLulu">Lulu</button>
+            <input type="color" id="colA" aria-label="Fil de fond" value="#2b5fb4">
+            <input type="color" id="colB" aria-label="Fil de contraste" value="#f4f4ef">
+          </div>
+          <div class="row">
+            <span class="lbl">Carte :</span>
+            <button id="mirror">Miroir</button>
+            <button id="invert">Inverser</button>
+            <button id="addRow">+ 1 ligne</button>
+            <button id="delRow">− 1 ligne</button>
+            <button id="clear">Carte vierge</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Un passage de chariot, quatre gestes</h2>
+    <p class="soft">Sur les machines japonaises à cartes (Brother, Silver Reed–Knitmaster, et bien d'autres), la carte fait 24 mailles de large et se répète tout le long de la fonture. C'est pour cela que ton tricot, plus large que la carte, montre le motif plusieurs fois.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>La carte avance d'une ligne</h3><p>Le chariot fait tourner la carte à chaque rang. Des palpeurs tâtent la ligne : trou ou pas trou, pour chacune des 24 colonnes.</p></div>
+      <div class="step"><b>2</b><h3>Les aiguilles se rangent</h3><p>Là où il y a un trou, l'aiguille est sélectionnée et avance un peu plus que ses voisines. Ailleurs, elle reste en place.</p></div>
+      <div class="step"><b>3</b><h3>Deux fils, un seul rang</h3><p>Le chariot porte les deux fils. Les aiguilles sélectionnées prennent le fil de contraste, les autres le fil de fond.</p></div>
+      <div class="step"><b>4</b><h3>Le fil inutile passe derrière</h3><p>Le fil qui ne tricote pas file à l'envers du tricot : c'est le <em>flotté</em>. Bascule sur « Envers » pour le voir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark-band">
+  <div class="wrap">
+    <h2>Les flottés, ou pourquoi un motif peut « tirer »</h2>
+    <p class="soft">Un flotté trop long accroche les doigts et fronce le tricot. Il n'y a pas de règle unique : tout dépend du fil, de la jauge et de ce que l'on tricote. Pour le raccourcir, on ajoute un petit point isolé dans le vide, ou l'on accroche le fil en cours de route. Le compteur sous la machine mesure le plus long flotté de ta carte ; Lulu tire la sonnette d'alarme au-delà de 12 mailles. Dessine un grand aplat pour voir.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Les tricots de la maison, maille pour maille</h2>
+    <p class="soft">Les mêmes motifs, empilés bande après bande et en changeant le fil de contraste, comme sur la machine : à gauche l'original, à droite sa reproduction.</p>
+    <div class="duo">
+      <figure class="piece">
+        <img src="img/pull.jpg" alt="Le pull bleu jacquard : sapins verts, flocons marine et rennes blancs">
+        <canvas id="cvPull" aria-label="Reproduction tricotée du pull bleu"></canvas>
+        <figcaption><b>Le pull bleu.</b> Du bas vers le haut : sapins, losanges, rennes, flocons, treillis, et ainsi de suite. Fond bleu roi, et trois fils de contraste qui se relaient : vert pour les sapins, marine pour les flocons et les petites frises, blanc pour les rennes et les rayures. Chaque rang n'utilise jamais que deux couleurs à la fois.</figcaption>
+      </figure>
+      <figure class="piece">
+        <img src="img/echarpe.jpg" alt="Gros plan sur l'écharpe verte jacquard : hiboux, flocons et sapins écrus">
+        <canvas id="cvEch" aria-label="Reproduction tricotée de l'écharpe verte"></canvas>
+        <figcaption><b>L'écharpe verte.</b> Vert sapin et écru du début à la fin : grandes étoiles, frise, sapins, losanges et hiboux. Sa bande d'étoiles fait 47 mailles, deux étoiles de 21 et un petit motif entre elles : plus large qu'une carte de 24.</figcaption>
+      </figure>
+      <figure class="piece">
+        <img src="img/lulu.jpg" alt="Lulu, la peluche dragon">
+        <canvas id="cvLulu" aria-label="Lulu en mailles"></canvas>
+        <figcaption><b>Lulu, en peluche puis en mailles.</b> 24 mailles sur 39 rangs, en sept couleurs : fourrure, museau, crème, brun, noir, reflet et fond. Il faut plus de rangs que de mailles pour qu'une tête ronde reste ronde, car une maille est plus large que haute. Avec autant de couleurs dans un même rang, on quitte le jacquard à deux fils pour l'intarsia, où chaque zone a sa propre pelote. Dans la machine du haut, Lulu est réduite à deux fils.</figcaption>
+      </figure>
+    </div>
+    <p class="note soft">Les grands motifs (flocons, sapins et rennes du pull, hiboux, sapins et étoiles de l'écharpe) sont relevés maille par maille sur les photos. Les petites frises, trop petites sur les photos, sont reconstituées d'après leur dessin d'ensemble. Une maille ou deux peut différer de l'original.</p>
+  </div>
+</section>
+
+<section class="band green-band">
+  <div class="wrap">
+    <h2>D'où viennent ces motifs et ces cartes</h2>
+    <div class="anec" style="color:var(--ink)">
+      <article>
+        <span class="year">1725</span>
+        <h3>Lyon invente la carte perforée</h3>
+        <p>Basile Bouchon, ouvrier de la soie lyonnaise, commande les fils d'un métier à tisser avec une bande de papier percée. Son assistant Jean-Baptiste Falcon la remplace vers 1728 par une chaîne de cartes. À partir de 1804, Joseph Marie Jacquard en tire le métier qui porte son nom. Voilà pourquoi on dit « un jacquard », même en tricot.</p>
+      </article>
+      <article>
+        <span class="year">1857</span>
+        <h3>L'étoile de Selbu</h3>
+        <p>Dans la vallée de Selbu, en Norvège, la jeune Marit Gulsetbrudal (plus tard Emstad) tricote pour l'église des moufles noir et blanc ornées d'une étoile à huit branches. Les voisines les adorent, et l'étoile fait le tour du monde. C'est la cousine des grands flocons du pull et de l'écharpe. Le motif existait sans doute déjà ailleurs en Norvège : Marit l'a rendu célèbre.</p>
+      </article>
+      <article>
+        <span class="year">1921</span>
+        <h3>Un prince lance la mode</h3>
+        <p>Le prince de Galles, futur Édouard VIII, joue au golf à St Andrews en pull Fair Isle, du nom d'une petite île des Shetland. Pour le musée Victoria and Albert, c'est le départ d'une vraie folie du pull tricoté ; pour la spécialiste Alice Starmore, l'événement le plus important de l'histoire commerciale du Fair Isle.</p>
+      </article>
+      <article>
+        <span class="year">1955</span>
+        <h3>Des machines à tricoter made in Mulhouse</h3>
+        <p>Alfred Gloeckler fonde Superba à Mulhouse, sur le site d'une ancienne filature. L'usine produit des machines à tricoter pour Singer et Phildar. Les Singer de la série 2310 sortaient de cette filière mulhousienne : elles lisaient le motif sur une feuille, avec de la lumière, au lieu d'une carte percée.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ul class="src">
+      <li>Basile Bouchon, Jean-Baptiste Falcon et Joseph Marie Jacquard : <a href="https://fr.wikipedia.org/wiki/Basile_Bouchon">Wikipédia, Basile Bouchon</a> ; <a href="https://fr.wikipedia.org/wiki/Joseph_Marie_Jacquard">Wikipédia, Joseph Marie Jacquard</a>. Les sources donnent 1804 pour le début de la mise au point, 1805 pour la production.</li>
+      <li>Marit Emstad et la rose de Selbu : <a href="https://en.wikipedia.org/wiki/Marit_Emstad">Wikipedia, Marit Emstad</a> ; <a href="https://en.wikipedia.org/wiki/Selbuvott">Wikipedia, Selbuvott</a>. Selon les récits, 1855 à 1857.</li>
+      <li>Le prince de Galles et le Fair Isle : <a href="https://www.vam.ac.uk/articles/the-fashionable-sweater">Victoria and Albert Museum, « The fashionable sweater »</a>.</li>
+      <li>Superba et S.I.T. à Mulhouse : <a href="https://www.alsace-histoire.org/netdba/gloeckler-alfred-marcel/">Fédération des sociétés d'histoire et d'archéologie d'Alsace, notice Alfred Gloeckler</a> ; <a href="https://mightyknittymachines.com/km-encyclopedia/by-manufacturer/singer/">Mighty Knitty Machines, machines Singer</a>.</li>
+      <li>Cartes de 24 mailles sur les machines Brother : <a href="https://alessandrina.com/2015/09/03/brother-kms-punchcards-and-their-use/">alessandrina.com, « Brother KMs: punchcards and their use »</a>.</li>
+    </ul>
+    <p class="note soft">Chapitre d'essai d'un livre interactif sur les machines à tricoter.</p>
+  </div>
+</footer>
+
+<script src="js/motifs.js"></script>
+<script>
+{
+const { MOTIFS, PROJETS, LULU, LULU_COULEURS } = window.TRICOT;
+const W = 48;               // aiguilles visibles sur la fonture
+const CW = 24;              // largeur de la carte
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+
+const PALS = {
+  pull: ['#2b5fb4', '#f4f4ef'],
+  ech: ['#1e3c35', '#ece6d6'],
+  lulu: ['#34433b', '#c49a6c'],
+};
+const TIPS = {
+  flocons: "Le grand flocon du pull, relevé sur la photo : 17 mailles, plus un petit flocon de 7, pile les 24 de la carte. C'est un cousin de l'étoile de Selbu, en Norvège.",
+  sapins: 'Les sapins verts du pull : trois étages, 11 mailles à la base et un petit tronc. Deux tiennent sur la carte.',
+  rennes: 'Les rennes du pull : deux par carte, face à face, sous une neige de petits points blancs.',
+  hiboux: "Le hibou de l'écharpe, relevé maille par maille sur la photo : deux yeux en pavé avec leur pupille en V, le bec entre deux barres, et le plumage en petits V.",
+  lulu: "C'est moi ! 24 mailles sur 39 rangs : plus de rangs que de mailles, car une maille est plus large que haute. Attention, au niveau de ma corne, le fil clair flotte sur 22 mailles !",
+};
+
+let state = { motif: 'flocons', card: null, pal: PALS.pull.slice(), vue: 'endroit' };
+let fabric = [];            // rangs tricotés, du premier au dernier
+let knitted = 0;            // nombre de rangs terminés
+let pass = null;            // { row, dir, t } passage en cours
+let playing = false;
+
+const clone = g => g.map(r => r.slice());
+const cardRow = k => state.card[state.card.length - 1 - (k % state.card.length)]; // lue de bas en haut
+
+/* ---------- couleurs ---------- */
+function shade(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const t = a < 0 ? 0 : 255, p = Math.abs(a);
+  r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
+  return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+}
+
+/* ---------- dessin des mailles ---------- */
+function vee(ctx, x, y, w, h, col) {
+  ctx.fillStyle = col;
+  ctx.strokeStyle = shade(col, -0.35);
+  ctx.lineWidth = Math.max(0.6, w * 0.06);
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    ctx.ellipse(x + w * (0.5 + s * 0.2), y + h * 0.56, w * 0.25, h * 0.7, s * 0.52, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+  }
+  if (w > 7) {
+    ctx.fillStyle = shade(col, 0.28);
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(x + w * (0.5 + s * 0.24), y + h * 0.42, w * 0.07, h * 0.3, s * 0.52, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
+function bump(ctx, x, y, w, h, col) {
+  ctx.fillStyle = col;
+  ctx.strokeStyle = shade(col, -0.35);
+  ctx.lineWidth = Math.max(0.6, w * 0.06);
+  ctx.beginPath();
+  ctx.ellipse(x + w / 2, y + h * 0.5, w * 0.52, h * 0.36, 0, 0, Math.PI * 2);
+  ctx.fill(); ctx.stroke();
+}
+// rows : [{ bits, c }] du haut vers le bas de l'affichage ; n = mailles visibles par rang (pour le rang en cours)
+function drawRows(ctx, rows, x0, y0, sw, sh, main, vue, partial) {
+  const n = rows[0] ? rows[0].bits.length : 0;
+  rows.forEach((row, ri) => {
+    const y = y0 + ri * sh;
+    const col = (v, i) => (row.cols ? row.cols[i] : v ? row.c : main);
+    const shown = i => !(ri === 0 && partial && !partial(i));
+    if (vue === 'endroit') {
+      for (let i = 0; i < n; i++) if (shown(i)) vee(ctx, x0 + i * sw, y - sh * 0.15, sw, sh, col(row.bits[i], i));
+    } else {
+      const X = i => x0 + (n - 1 - i) * sw; // vu de dos : miroir
+      for (let i = 0; i < n; i++) if (shown(i)) bump(ctx, X(i), y, sw, sh, col(row.bits[i]));
+      ctx.lineCap = 'round';
+      for (const v of [0, 1]) {
+        if (!row.bits.includes(v) || !row.bits.includes(1 - v)) continue;
+        ctx.strokeStyle = col(v);
+        ctx.lineWidth = sh * 0.24;
+        let last = -1;
+        for (let i = 0; i < n; i++) {
+          if (!shown(i)) break;
+          if (row.bits[i] === v) {
+            if (last >= 0 && i - last > 1) {
+              ctx.beginPath();
+              ctx.moveTo(X(last) + sw / 2, y + sh * (v ? 0.3 : 0.7));
+              ctx.lineTo(X(i) + sw / 2, y + sh * (v ? 0.3 : 0.7));
+              ctx.stroke();
+            }
+            last = i;
+          }
+        }
+      }
+    }
+  });
+}
+
+/* ---------- la carte ---------- */
+const cv = $('card'), cx = cv.getContext('2d');
+let cardGeo = null;
+function drawCard() {
+  const rows = state.card.length;
+  const w = cv.clientWidth || 280;
+  const dpr = devicePixelRatio || 1;
+  const side = w * 0.09;                 // bandes latérales avec trous d'entraînement
+  const cell = (w - side * 2) / CW;
+  const h = rows * cell + cell * 1.2;
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cardGeo = { side, cell, top: cell * 0.6 };
+  cx.fillStyle = '#eceee8'; cx.fillRect(0, 0, w, h);
+  // trous d'entraînement
+  cx.fillStyle = '#173f86';
+  for (let y = cardGeo.top + cell; y < h - cell * 0.5; y += cell * 2) for (const x of [side * 0.5, w - side * 0.5]) {
+    cx.beginPath(); cx.arc(x, y, cell * 0.32, 0, 7); cx.fill();
+  }
+  // ligne lue
+  const cur = pass ? pass.row : knitted;
+  const ry = rows - 1 - (cur % rows);
+  cx.fillStyle = 'rgba(255,210,74,.55)';
+  cx.fillRect(side - 2, cardGeo.top + ry * cell, CW * cell + 4, cell);
+  // grille légère
+  cx.strokeStyle = 'rgba(23,63,134,.13)'; cx.lineWidth = 1;
+  for (let i = 0; i <= CW; i++) { cx.beginPath(); cx.moveTo(side + i * cell, cardGeo.top); cx.lineTo(side + i * cell, cardGeo.top + rows * cell); cx.stroke(); }
+  for (let j = 0; j <= rows; j++) { cx.beginPath(); cx.moveTo(side, cardGeo.top + j * cell); cx.lineTo(side + CW * cell, cardGeo.top + j * cell); cx.stroke(); }
+  // trous
+  cx.fillStyle = '#16203a';
+  state.card.forEach((r, j) => r.forEach((v, i) => {
+    if (!v) return;
+    cx.beginPath(); cx.arc(side + (i + 0.5) * cell, cardGeo.top + (j + 0.5) * cell, cell * 0.36, 0, 7); cx.fill();
+  }));
+  // numéros de ligne (tous les 4, depuis le bas)
+  cx.fillStyle = '#5a6687'; cx.font = `${Math.max(9, cell * 0.62)}px system-ui,sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  for (let k = 0; k < rows; k += 4) cx.fillText(k + 1, side * 0.5, cardGeo.top + (rows - 1 - k + 0.5) * cell);
+}
+let paint = null;
+function cellAt(e) {
+  const r = cv.getBoundingClientRect();
+  const i = Math.floor((e.clientX - r.left - cardGeo.side) / cardGeo.cell);
+  const j = Math.floor((e.clientY - r.top - cardGeo.top) / cardGeo.cell);
+  return i >= 0 && i < CW && j >= 0 && j < state.card.length ? [i, j] : null;
+}
+cv.addEventListener('pointerdown', e => {
+  const c = cellAt(e); if (!c) return;
+  cv.setPointerCapture(e.pointerId);
+  paint = 1 - state.card[c[1]][c[0]];
+  state.card[c[1]][c[0]] = paint; state.motif = null; changed();
+});
+cv.addEventListener('pointermove', e => {
+  if (paint === null) return;
+  const c = cellAt(e); if (!c || state.card[c[1]][c[0]] === paint) return;
+  state.card[c[1]][c[0]] = paint; changed();
+});
+addEventListener('pointerup', () => { paint = null; });
+
+/* ---------- la machine ---------- */
+const mv = $('mach'), mx = mv.getContext('2d');
+function drawMachine() {
+  const w = mv.clientWidth || 600, dpr = devicePixelRatio || 1;
+  const sw = w / (W + 2), sh = sw * 0.78;
+  const bedH = sw * 3.4;
+  const h = Math.round(Math.min(bedH + sh * 30, 560));
+  mv.width = w * dpr; mv.height = h * dpr; mv.style.height = h + 'px';
+  mx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const [A, B] = state.pal;
+  // fond
+  mx.fillStyle = '#0d1c42'; mx.fillRect(0, 0, w, h);
+  const x0 = sw;
+  // tricot qui pend sous la fonture : le dernier rang en haut
+  const visible = Math.ceil((h - bedH) / sh) + 1;
+  const rows = [];
+  if (pass) rows.push({ bits: rowBits(pass.row), c: B });
+  for (let k = fabric.length - 1; k >= 0 && rows.length < visible; k--) rows.push(fabric[k]);
+  mx.save();
+  mx.beginPath(); mx.rect(0, bedH, w, h - bedH); mx.clip();
+  mx.fillStyle = shade(A, -0.45);
+  if (rows.length) mx.fillRect(x0 - sw * 0.1, bedH, W * sw + sw * 0.2, Math.min(rows.length * sh, h - bedH));
+  const done = pass ? (i => passed(i, w, sw)) : null;
+  drawRows(mx, rows, x0, bedH + sh * 0.1, sw, sh, A, state.vue, done);
+  mx.restore();
+  // fonture
+  const g = mx.createLinearGradient(0, 0, 0, bedH);
+  g.addColorStop(0, '#9aa3b3'); g.addColorStop(1, '#d6dbe3');
+  mx.fillStyle = g; mx.fillRect(0, 0, w, bedH * 0.62);
+  mx.fillStyle = '#5d6678'; mx.fillRect(0, bedH * 0.62, w, 2);
+  // aiguilles
+  const sel = rowBits(pass ? pass.row : knitted);
+  for (let i = 0; i < W; i++) {
+    const xi = x0 + (state.vue === 'envers' ? W - 1 - i : i) * sw + sw / 2;
+    const out = sel[i] && !(pass && passed(i, w, sw));
+    const len = bedH * (out ? 0.98 : 0.8);
+    mx.strokeStyle = '#4b5366'; mx.lineWidth = Math.max(1, sw * 0.16);
+    mx.beginPath(); mx.moveTo(xi, bedH * 0.15); mx.lineTo(xi, len); mx.stroke();
+    mx.fillStyle = out ? B : '#4b5366';
+    mx.beginPath(); mx.arc(xi, len, Math.max(1.3, sw * 0.2), 0, 7); mx.fill();
+  }
+  // repères de répétition de la carte
+  mx.fillStyle = '#ffd24a';
+  for (let i = 0; i <= W; i += CW) mx.fillRect(x0 + i * sw - 1, 0, 2, bedH * 0.2);
+  // chariot
+  const cwid = Math.max(sw * 11, 90), chH = bedH * 0.7;
+  const dir = pass ? pass.dir : (knitted % 2 ? -1 : 1);
+  const from = dir > 0 ? -cwid * 0.15 : w - cwid * 0.85, to = dir > 0 ? w - cwid * 0.85 : -cwid * 0.15;
+  const cxp = pass ? from + (to - from) * pass.t : from;
+  mx.fillStyle = 'rgba(0,0,0,.25)'; roundRect(cxp + 4, 6, cwid, chH, 10); mx.fill();
+  mx.fillStyle = '#f3efe6'; roundRect(cxp, 2, cwid, chH, 10); mx.fill();
+  mx.fillStyle = '#d63a2f'; roundRect(cxp + cwid * 0.08, chH * 0.25, cwid * 0.18, chH * 0.42, 5); mx.fill();
+  mx.fillStyle = '#c9c2b2';
+  mx.beginPath(); mx.arc(cxp + cwid * 0.6, chH * 0.48, chH * 0.24, 0, 7); mx.fill();
+  mx.fillStyle = '#7a7262'; mx.fillRect(cxp + cwid * 0.6 - 1, chH * 0.28, 2, chH * 0.2);
+  // fils au guide-fil
+  for (const [k, c] of [[0.86, A], [0.93, B]]) { mx.fillStyle = c; mx.beginPath(); mx.arc(cxp + cwid * k, chH * 0.5, chH * 0.1, 0, 7); mx.fill(); }
+}
+function roundRect(x, y, w, h, r) { mx.beginPath(); mx.roundRect ? mx.roundRect(x, y, w, h, r) : mx.rect(x, y, w, h); }
+function rowBits(k) { const r = cardRow(k); return Array.from({ length: W }, (_, i) => r[i % CW]); }
+function passed(i, w, sw) {
+  const cwid = Math.max(sw * 11, 90);
+  const from = pass.dir > 0 ? -cwid * 0.15 : w - cwid * 0.85, to = pass.dir > 0 ? w - cwid * 0.85 : -cwid * 0.15;
+  const head = from + (to - from) * pass.t + (pass.dir > 0 ? cwid * 0.5 : cwid * 0.5);
+  const xi = sw + (state.vue === 'envers' ? W - 1 - i : i) * sw + sw / 2;
+  return pass.dir > 0 ? xi < head : xi > head;
+}
+
+/* ---------- animation ---------- */
+let last = 0, raf = 0;
+function startPass() {
+  pass = { row: knitted, dir: knitted % 2 ? -1 : 1, t: 0 };
+}
+function finishPass() {
+  fabric.push({ bits: rowBits(pass.row), c: state.pal[1] });
+  knitted++; pass = null;
+  if (fabric.length > 400) fabric.shift();
+}
+function tick(ts) {
+  const dt = last ? Math.min(64, ts - last) : 16; last = ts;
+  if (!pass) startPass();
+  pass.t += dt / (reduce ? 1 : 900);
+  if (pass.t >= 1) { finishPass(); if (!playing) { stop(); render(); return; } }
+  render();
+  raf = requestAnimationFrame(tick);
+}
+function run() { if (raf) return; last = 0; raf = requestAnimationFrame(tick); }
+function stop() { cancelAnimationFrame(raf); raf = 0; }
+$('play').onclick = () => {
+  playing = !playing;
+  $('play').textContent = playing ? 'Pause' : 'Tricoter';
+  if (playing) run(); else if (!pass) stop();
+};
+$('step').onclick = () => { if (playing) return; run(); };
+$('reset').onclick = () => { playing = false; stop(); pass = null; fabric = []; knitted = 0; $('play').textContent = 'Tricoter'; render(); };
+
+/* ---------- flottés ---------- */
+function longestFloat() {
+  let best = 0;
+  for (let k = 0; k < state.card.length; k++) {
+    const b = rowBits(k);
+    if (!b.includes(0) || !b.includes(1)) continue;
+    let run = 1;
+    for (let i = 1; i < W; i++) { run = b[i] === b[i - 1] ? run + 1 : 1; best = Math.max(best, run); }
+  }
+  return best;
+}
+
+/* ---------- interface ---------- */
+let tipTimer;
+function say(t) { $('luluTxt').textContent = t; }
+function render() {
+  drawCard(); drawMachine();
+  const f = longestFloat();
+  const cur = (pass ? pass.row : knitted) % state.card.length + 1;
+  $('stats').innerHTML =
+    `<span>Rangs tricotés : <b>${knitted}</b></span>` +
+    `<span>Ligne lue : <b>${cur} / ${state.card.length}</b></span>` +
+    `<span class="${f > 12 ? 'warn' : ''}">Plus long flotté : <b>${f} maille${f > 1 ? 's' : ''}</b></span>`;
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === state.motif));
+}
+let warned = false;
+function changed() {
+  render(); save();
+  const f = longestFloat();
+  if (f > 12 && !warned) { warned = true; say(`Oh là, un flotté de ${f} mailles ! Derrière, le fil va pendre. Ajoute un trou isolé au milieu pour le couper.`); }
+  if (f <= 12) warned = false;
+}
+function loadMotif(k) {
+  state.motif = k; state.card = clone(MOTIFS[k].grid);
+  // on repart d'un tricot neuf, avec une carte entière déjà tricotée
+  playing = false; stop(); pass = null; fabric = []; knitted = 0; $('play').textContent = 'Tricoter';
+  if (k === 'lulu') { state.pal = PALS.lulu.slice(); $('colA').value = state.pal[0]; $('colB').value = state.pal[1]; }
+  for (let i = 0; i < state.card.length; i++) { startPass(); finishPass(); }
+  warned = longestFloat() > 12;
+  say(TIPS[k]); changed();
+}
+$('presets').insertAdjacentHTML('beforeend', Object.entries(MOTIFS).map(([k, m]) => `<button data-k="${k}" aria-pressed="false">${m.nom}</button>`).join(''));
+$('presets').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.k; if (k) loadMotif(k); });
+
+function setPal(p) { state.pal = p.slice(); $('colA').value = p[0]; $('colB').value = p[1]; fabric.forEach(r => (r.c = p[1])); changed(); }
+$('palPull').onclick = () => setPal(PALS.pull);
+$('palEch').onclick = () => setPal(PALS.ech);
+$('palLulu').onclick = () => setPal(PALS.lulu);
+$('colA').oninput = e => { state.pal[0] = e.target.value; changed(); };
+$('colB').oninput = e => { state.pal[1] = e.target.value; fabric.forEach(r => (r.c = e.target.value)); changed(); };
+document.querySelectorAll('input[name=vue]').forEach(r => r.onchange = () => {
+  state.vue = r.value;
+  if (r.value === 'envers') say("Voilà ce que voit la tricoteuse pendant qu'elle travaille : l'envers ! Le motif est à l'envers, gauche et droite échangées, et les flottés filent derrière.");
+  render(); save();
+});
+$('mirror').onclick = () => { state.card = state.card.map(r => r.slice().reverse()); state.motif = null; changed(); };
+$('invert').onclick = () => { state.card = state.card.map(r => r.map(v => 1 - v)); state.motif = null; changed(); };
+$('addRow').onclick = () => { if (state.card.length < 60) { state.card.unshift(Array(CW).fill(0)); state.motif = null; changed(); } };
+$('delRow').onclick = () => { if (state.card.length > 1) { state.card.shift(); state.motif = null; changed(); } };
+$('clear').onclick = () => { state.card = Array.from({ length: 24 }, () => Array(CW).fill(0)); state.motif = null; say('Une carte toute neuve. À toi de percer !'); changed(); };
+
+/* ---------- Lulu en sprite ---------- */
+{
+  const s = $('luluSprite').getContext('2d');
+  LULU.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') { s.fillStyle = LULU_COULEURS[ch]; s.fillRect(x, y, 1, 1); } }));
+}
+
+/* ---------- les pièces reproduites ---------- */
+function drawProject(id, rows, main, nW) {
+  const c = $(id), w = c.clientWidth || 300, dpr = devicePixelRatio || 1;
+  const sw = w / nW, sh = sw * 0.78, h = rows.length * sh + sh * 0.3;
+  c.width = w * dpr; c.height = h * dpr; c.style.height = h + 'px';
+  const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.fillStyle = shade(main, -0.45); x.fillRect(0, 0, w, h);
+  const disp = rows.slice().reverse().map(r => ({ bits: Array.from({ length: nW }, (_, i) => r.r[i % r.r.length]), c: r.c, cols: r.cols }));
+  drawRows(x, disp, 0, sh * 0.15, sw, sh, main, 'endroit');
+}
+function drawProjects() {
+  drawProject('cvPull', PROJETS.pull.rangs, PROJETS.pull.fond, PROJETS.pull.largeur);
+  drawProject('cvEch', PROJETS.echarpe.rangs, PROJETS.echarpe.fond, PROJETS.echarpe.largeur);
+  drawProject('cvLulu', LULU.slice().reverse().map(r => ({ r: [...r], cols: [...r].map(ch => LULU_COULEURS[ch]) })), LULU_COULEURS['.'], 24);
+}
+
+/* ---------- sauvegarde et rechargement ---------- */
+function save() { window.claude?.hot?.snapshot?.(() => state); }
+function start(d) {
+  if (d && d.card) state = Object.assign(state, d);
+  else state.card = clone(MOTIFS[state.motif].grid);
+  $('colA').value = state.pal[0]; $('colB').value = state.pal[1];
+  (state.vue === 'envers' ? $('vEnv') : $('vEnd')).checked = true;
+  render(); drawProjects();
+  // ouverture en plein travail : quelques rangs déjà tricotés
+  for (let k = 0; k < Math.min(40, state.card.length * 2); k++) { startPass(); finishPass(); }
+  render();
+}
+const ro = new ResizeObserver(() => { render(); drawProjects(); });
+ro.observe(document.body);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
