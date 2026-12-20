@@ -98,3 +98,15 @@ input[type=range]{accent-color:var(--rouge);width:100%;min-height:32px}
 .chapnav .suiv{text-align:right}
 .fin{border-top:1px solid var(--trait)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* planches d'époque */
+.planche{margin:1.6em 0;background:#f4eee2;border:1px solid var(--trait);border-radius:10px;padding:12px;color:#3b2c25}
+.planche img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
+.planche figcaption{font:14.5px/1.5 var(--sans);margin-top:10px;color:#5e4c45}
+.planche figcaption b{color:#2b1d1a}
+.planche.etroite{max-width:420px}
+.planche.moyenne{max-width:620px}
+.planche .zoom{float:right;margin-left:10px;font:600 13px var(--sans);color:#9c1d26}
+.legende{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font:14.5px/1.45 var(--sans);margin:.6em 0 0}
+.legende dt{font-weight:700;color:var(--rouge)}
+.legende dd{margin:0}
