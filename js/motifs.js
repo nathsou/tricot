@@ -65,8 +65,10 @@
     '.#.....#.......#.....###',
   ];
 
-  // Le hibou de l'écharpe, relevé maille par maille sur la photo (19 mailles, répété toutes les 24).
-  const hiboux = pad([
+  // Lulu, la peluche dragon, telle qu'elle est tricotée sur l'écharpe : relevée maille par maille sur la photo
+  // (19 mailles sur 26 rangs, répétée toutes les 24). Cornes, oreilles en cœur, grands yeux, museau et ventre.
+  // Sur le bonnet rouge, c'est le même dessin, chaque maille tricotée deux fois côte à côte.
+  const lulu = pad([
     '........###........',
     '..#.....###.....#..',
     '.###..#######..###.',
@@ -154,61 +156,11 @@
   ];
   const rayure = ['#'.repeat(24), '#'.repeat(24)];
   const vide = n => Array(n).fill('.'.repeat(24));
-
-  // Lulu, la peluche dragon, d'après sa photo. t fourrure, s museau, c crème (cornes, yeux, ventre, crocs),
-  // b brun (contours, coutures), k noir (pupilles, narines), w reflet, . fond.
-  // 39 rangs pour 24 mailles : une maille est plus large que haute, il faut plus de rangs pour faire un rond.
-  const LULU = [
-    '........................',
-    '..........cc............',
-    '..t.......cc.........t..',
-    '.tttt.....cc.c.....tttt.',
-    '.tttt....ccccc.....tttt.',
-    '..ttt....tttcct....ttt..',
-    '..ttt..tttttccctt..ttt..',
-    '..ttt.tttttttttttt.ttt..',
-    '..ttt.tttttttttttt.ttt..',
-    '...tttttttttttttttttt...',
-    '.....tttttttttttttt.....',
-    '....ttbbbttttttbbbtt....',
-    '....tbcccbttttbcccbt....',
-    '....tbcccbbttbbcccbt....',
-    '....bcckwcbttbcwkccb....',
-    '....bcckkcbttbckkccb....',
-    '....bbkkkcbttbckkkbb....',
-    '....tbckkbttttbkkcbt....',
-    '....tbbcbbssssbbcbbt....',
-    '....tttbssssssssbttt....',
-    '.....tttssksskssttt.....',
-    '.....ttsssssssssstt.....',
-    '......ttsssssssstt......',
-    '.......tsssssssst.......',
-    '........tcssssct........',
-    '.....tt.tttttttt.tt.....',
-    '....tttttttttttttttt....',
-    '....ttttttcccctttttt....',
-    '....tttttbbbbbbttttt....',
-    '....tttttccccccttttt....',
-    '....ttttcccccccctttt....',
-    '....ttttcccccccctttt....',
-    '......ttcccccccctt......',
-    '......ttbbbbbbbbtt......',
-    '.......ttcccccctt.......',
-    '.......tttccccttt.......',
-    '......tttttccttttt......',
-    '......tttttttttttt......',
-    '.......ttt....ttt.......',
-  ];
-  const LULU_COULEURS = { '.': '#34433b', t: '#b8916b', s: '#cba57f', c: '#efe6d2', b: '#6b4a2f', k: '#1b1714', w: '#ffffff' };
-  // Sur la carte, deux fils seulement : tout ce qui est clair devient un trou.
-  const lulu = () => LULU.map(r => [...r].map(ch => ('tscw'.includes(ch) ? '#' : '.')).join(''));
-
   const MOTIFS = {
     flocons: { nom: 'Flocons', rows: flocons },
     sapins: { nom: 'Sapins', rows: sapins },
     rennes: { nom: 'Rennes', rows: rennes },
-    hiboux: { nom: 'Hiboux', rows: hiboux },
-    lulu: { nom: 'Lulu', rows: lulu() },
+    lulu: { nom: 'Lulu', rows: lulu },
   };
   for (const k in MOTIFS) MOTIFS[k].grid = parse(MOTIFS[k].rows);
 
@@ -229,10 +181,17 @@
       fond: '#1e3c35', largeur: 47,
       bandes: [
         band(etoiles, '#ece6d6'), band(rayure, '#ece6d6'), band(frise, '#ece6d6'), band(rayure, '#ece6d6'), band(sapinsEch, '#ece6d6'),
-        band(rayure, '#ece6d6'), band(losanges, '#ece6d6'), band(rayure, '#ece6d6'), band(vide(1), '#ece6d6'), band(hiboux, '#ece6d6'),
+        band(rayure, '#ece6d6'), band(losanges, '#ece6d6'), band(rayure, '#ece6d6'), band(vide(1), '#ece6d6'), band(lulu, '#ece6d6'),
         band(vide(1), '#ece6d6'), band(rayure, '#ece6d6'), band(etoiles, '#ece6d6'),
       ],
     },
+  };
+  // Le bonnet gris : Lulu en rouge, en largeur doublée, au-dessus d'un bord rouge.
+  const double = rows => rows.map(r => [...r].map(c => c + c).join(''));
+  const plein = n => Array(n).fill('#'.repeat(24));
+  PROJETS.bonnet = {
+    fond: '#bdb8ae', largeur: 48,
+    bandes: [band(plein(4), '#d9302b'), band(vide(5), '#d9302b'), band(double(lulu), '#d9302b'), band(vide(6), '#d9302b')],
   };
   for (const p of Object.values(PROJETS)) {
     // Liste des rangs du bas vers le haut : chaque bande est lue de son dernier rang dessiné au premier.
@@ -240,6 +199,6 @@
     for (const b of p.bandes) parse(b.rows).reverse().forEach(r => p.rangs.push({ r, c: b.c }));
   }
 
-  const out = { MOTIFS, PROJETS, LULU, LULU_COULEURS };
+  const out = { MOTIFS, PROJETS };
   if (typeof window !== 'undefined') window.TRICOT = out; else module.exports = out;
 })();

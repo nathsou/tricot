@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Du trou à la maille</title>
-<meta name="claude:search" content="Chapitre interactif d'un livre sur les machines à tricoter : on perce une carte perforée de 24 mailles et l'on regarde une machine tricoter le motif jacquard en deux couleurs, à l'endroit ou à l'envers avec ses flottés. Motifs de flocons, sapins, rennes, hiboux et d'un petit dragon, reproductions d'un pull et d'une écharpe, anecdotes historiques sourcées sur les cartes perforées et le jacquard.">
+<meta name="claude:search" content="Chapitre interactif d'un livre sur les machines à tricoter : on perce une carte perforée de 24 mailles et l'on regarde une machine tricoter le motif jacquard en deux couleurs, à l'endroit ou à l'envers avec ses flottés. Motifs de flocons, sapins, rennes et de Lulu, la peluche dragon, reproductions d'un pull, d'une écharpe et d'un bonnet, anecdotes historiques sourcées sur les cartes perforées et le jacquard.">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#12182b,#eef1f8);--soft:light-dark(#4a5470,#aab4cc);
@@ -88,7 +88,7 @@ figure{margin:0}
         </div>
         <p class="cap">Clique ou glisse pour percer. La carte se lit de bas en haut ; la ligne éclairée est celle que lit la machine.</p>
         <div class="lulu" id="luluBox">
-          <canvas id="luluSprite" width="24" height="39" aria-hidden="true"></canvas>
+          <canvas id="luluSprite" width="24" height="26" aria-hidden="true"></canvas>
           <p id="luluTxt">Coucou, c'est Lulu ! Choisis un motif, puis appuie sur « Tricoter ».</p>
         </div>
       </div>
@@ -111,7 +111,7 @@ figure{margin:0}
             <span class="lbl">Fils :</span>
             <button id="palPull">Pull bleu</button>
             <button id="palEch">Écharpe verte</button>
-            <button id="palLulu">Lulu</button>
+            <button id="palLulu">Bonnet rouge</button>
             <input type="color" id="colA" aria-label="Fil de fond" value="#2b5fb4">
             <input type="color" id="colB" aria-label="Fil de contraste" value="#f4f4ef">
           </div>
@@ -160,17 +160,22 @@ figure{margin:0}
         <figcaption><b>Le pull bleu.</b> Du bas vers le haut : sapins, losanges, rennes, flocons, treillis, et ainsi de suite. Fond bleu roi, et trois fils de contraste qui se relaient : vert pour les sapins, marine pour les flocons et les petites frises, blanc pour les rennes et les rayures. Chaque rang n'utilise jamais que deux couleurs à la fois.</figcaption>
       </figure>
       <figure class="piece">
-        <img src="img/echarpe.jpg" alt="Gros plan sur l'écharpe verte jacquard : hiboux, flocons et sapins écrus">
+        <img src="img/echarpe.jpg" alt="Gros plan sur l'écharpe verte jacquard : deux Lulu, des sapins et des flocons écrus">
         <canvas id="cvEch" aria-label="Reproduction tricotée de l'écharpe verte"></canvas>
-        <figcaption><b>L'écharpe verte.</b> Vert sapin et écru du début à la fin : grandes étoiles, frise, sapins, losanges et hiboux. Sa bande d'étoiles fait 47 mailles, deux étoiles de 21 et un petit motif entre elles : plus large qu'une carte de 24.</figcaption>
+        <figcaption><b>L'écharpe verte.</b> Vert sapin et écru du début à la fin : grandes étoiles, frise, sapins, losanges et deux Lulu. Sa bande d'étoiles fait 47 mailles, deux étoiles de 21 et un petit motif entre elles : plus large qu'une carte de 24.</figcaption>
+      </figure>
+      <figure class="piece">
+        <img src="img/bonnet.jpg" alt="Le bonnet gris tricoté avec Lulu en rouge">
+        <canvas id="cvBonnet" aria-label="Reproduction tricotée du bonnet"></canvas>
+        <figcaption><b>Le bonnet de Lulu.</b> Le même dessin que sur l'écharpe, en rouge sur gris, mais deux fois plus large : chaque maille du dessin est tricotée deux fois, côte à côte. Lulu passe de 19 à 38 mailles de large sans changer de hauteur, d'où son air un peu écrasé. Le bord est tricoté en rouge.</figcaption>
       </figure>
       <figure class="piece">
         <img src="img/lulu.jpg" alt="Lulu, la peluche dragon">
-        <canvas id="cvLulu" aria-label="Lulu en mailles"></canvas>
-        <figcaption><b>Lulu, en peluche puis en mailles.</b> 24 mailles sur 39 rangs, en sept couleurs : fourrure, museau, crème, brun, noir, reflet et fond. Il faut plus de rangs que de mailles pour qu'une tête ronde reste ronde, car une maille est plus large que haute. Avec autant de couleurs dans un même rang, on quitte le jacquard à deux fils pour l'intarsia, où chaque zone a sa propre pelote. Dans la machine du haut, Lulu est réduite à deux fils.</figcaption>
+        <canvas id="cvLulu" aria-label="Le motif de Lulu, en grand"></canvas>
+        <figcaption><b>Et voici le modèle.</b> La vraie Lulu, et son portrait en mailles tel qu'il est tricoté sur l'écharpe : les cornes, les oreilles, les grands yeux et le museau. 19 mailles sur 26 rangs, deux fils seulement.</figcaption>
       </figure>
     </div>
-    <p class="note soft">Les grands motifs (flocons, sapins et rennes du pull, hiboux, sapins et étoiles de l'écharpe) sont relevés maille par maille sur les photos. Les petites frises, trop petites sur les photos, sont reconstituées d'après leur dessin d'ensemble. Une maille ou deux peut différer de l'original.</p>
+    <p class="note soft">Les grands motifs (flocons, sapins et rennes du pull, Lulu, sapins et étoiles de l'écharpe) sont relevés maille par maille sur les photos. Les petites frises, trop petites sur les photos, sont reconstituées d'après leur dessin d'ensemble. Une maille ou deux peut différer de l'original.</p>
   </div>
 </section>
 
@@ -219,7 +224,7 @@ figure{margin:0}
 <script src="js/motifs.js"></script>
 <script>
 {
-const { MOTIFS, PROJETS, LULU, LULU_COULEURS } = window.TRICOT;
+const { MOTIFS, PROJETS } = window.TRICOT;
 const W = 48;               // aiguilles visibles sur la fonture
 const CW = 24;              // largeur de la carte
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -228,14 +233,13 @@ const $ = id => document.getElementById(id);
 const PALS = {
   pull: ['#2b5fb4', '#f4f4ef'],
   ech: ['#1e3c35', '#ece6d6'],
-  lulu: ['#34433b', '#c49a6c'],
+  lulu: ['#bdb8ae', '#d9302b'],
 };
 const TIPS = {
   flocons: "Le grand flocon du pull, relevé sur la photo : 17 mailles, plus un petit flocon de 7, pile les 24 de la carte. C'est un cousin de l'étoile de Selbu, en Norvège.",
   sapins: 'Les sapins verts du pull : trois étages, 11 mailles à la base et un petit tronc. Deux tiennent sur la carte.',
   rennes: 'Les rennes du pull : deux par carte, face à face, sous une neige de petits points blancs.',
-  hiboux: "Le hibou de l'écharpe, relevé maille par maille sur la photo : deux yeux en pavé avec leur pupille en V, le bec entre deux barres, et le plumage en petits V.",
-  lulu: "C'est moi ! 24 mailles sur 39 rangs : plus de rangs que de mailles, car une maille est plus large que haute. Attention, au niveau de ma corne, le fil clair flotte sur 22 mailles !",
+  lulu: "C'est moi, Lulu ! Relevée maille par maille sur l'écharpe : mes cornes, mes oreilles en cœur, mes grands yeux et mon ventre rayé. Attention, au-dessus de ma corne, le fil clair flotte sur 21 mailles derrière le fond !",
 };
 
 let state = { motif: 'flocons', card: null, pal: PALS.pull.slice(), vue: 'endroit' };
@@ -536,7 +540,9 @@ $('clear').onclick = () => { state.card = Array.from({ length: 24 }, () => Array
 /* ---------- Lulu en sprite ---------- */
 {
   const s = $('luluSprite').getContext('2d');
-  LULU.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') { s.fillStyle = LULU_COULEURS[ch]; s.fillRect(x, y, 1, 1); } }));
+  s.fillStyle = '#1e3c35'; s.fillRect(0, 0, 24, 26);
+  s.fillStyle = '#ece6d6';
+  MOTIFS.lulu.grid.forEach((r, y) => r.forEach((v, x) => { if (v) s.fillRect(x, y, 1, 1); }));
 }
 
 /* ---------- les pièces reproduites ---------- */
@@ -552,7 +558,8 @@ function drawProject(id, rows, main, nW) {
 function drawProjects() {
   drawProject('cvPull', PROJETS.pull.rangs, PROJETS.pull.fond, PROJETS.pull.largeur);
   drawProject('cvEch', PROJETS.echarpe.rangs, PROJETS.echarpe.fond, PROJETS.echarpe.largeur);
-  drawProject('cvLulu', LULU.slice().reverse().map(r => ({ r: [...r], cols: [...r].map(ch => LULU_COULEURS[ch]) })), LULU_COULEURS['.'], 24);
+  drawProject('cvBonnet', PROJETS.bonnet.rangs, PROJETS.bonnet.fond, PROJETS.bonnet.largeur);
+  drawProject('cvLulu', [[0], [0], ...MOTIFS.lulu.grid.slice().reverse().map(r => r.slice(2, 21)), [0], [0]].map(r => ({ r: r.length > 1 ? r : Array(19).fill(0), c: '#ece6d6' })), '#1e3c35', 19);
 }
 
 /* ---------- sauvegarde et rechargement ---------- */
