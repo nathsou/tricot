@@ -65,7 +65,7 @@
     '.#.....#.......#.....###',
   ];
 
-  // Lulu, la peluche dragon, telle qu'elle est tricotée sur l'écharpe : relevée maille par maille sur la photo
+  // Lulu, le dragon en peluche, tel qu'il est tricoté sur l'écharpe : relevé maille par maille sur la photo
   // (19 mailles sur 26 rangs, répétée toutes les 24). Cornes, oreilles en cœur, grands yeux, museau et ventre.
   // Sur le bonnet rouge, c'est le même dessin, chaque maille tricotée deux fois côte à côte.
   const lulu = pad([
@@ -199,6 +199,14 @@
     for (const b of p.bandes) parse(b.rows).reverse().forEach(r => p.rangs.push({ r, c: b.c }));
   }
 
-  const out = { MOTIFS, PROJETS };
+  // Toutes les bandes, pour la bibliothèque de l'atelier de motifs.
+  const BANDES = {
+    flocons: { nom: 'Flocons du pull', rows: flocons }, sapins: { nom: 'Sapins du pull', rows: sapins },
+    rennes: { nom: 'Rennes du pull', rows: rennes }, lulu: { nom: "Lulu de l'écharpe", rows: lulu },
+    etoiles: { nom: "Étoiles de l'écharpe", rows: etoiles }, sapinsEch: { nom: "Sapins de l'écharpe", rows: sapinsEch },
+    frise: { nom: "Frise de l'écharpe", rows: frise }, losanges: { nom: 'Petits losanges', rows: losanges },
+    treillis: { nom: 'Treillis', rows: treillis },
+  };
+  const out = { MOTIFS, PROJETS, BANDES };
   if (typeof window !== 'undefined') window.TRICOT = out; else module.exports = out;
 })();
