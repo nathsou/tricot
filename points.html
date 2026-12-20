@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailles chargées, glissées, ajourées · Maille après maille</title>
+<meta name="claude:search" content="Chapitre 6 d'un livre interactif sur les machines à tricoter : les points qu'une carte peut commander en plus du jacquard. Simulation avec une petite carte à percer : maille glissée (en deux couleurs, effet mosaïque), maille chargée (nid d'abeille) et dentelle par transfert de mailles (jours). Noms français et allemands des points.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.atelier{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:start}
+@media(max-width:700px){.atelier{grid-template-columns:minmax(0,1fr)}}
+.carte{background:var(--rouge-f);border-radius:12px;padding:10px}
+.carte canvas{display:block;width:100%;cursor:crosshair;border-radius:6px;touch-action:none}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:22px}
+.modes article{background:var(--papier);border:1px solid var(--trait);border-radius:14px;padding:16px 18px}
+.modes .de{font:600 13px/1.3 var(--sans);color:var(--rouge);letter-spacing:.04em;margin:-.2em 0 .6em}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 6</p>
+    <h1>Mailles chargées, glissées, ajourées</h1>
+    <p class="lede">La carte perforée ne sert pas qu'au jacquard. En appuyant sur un bouton du chariot, on change ce que font les aiguilles choisies : elles peuvent garder leur maille sans tricoter, la charger d'une boucle de plus, ou la céder à leur voisine pour ouvrir un jour.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <div class="sim">
+      <div class="atelier">
+        <div>
+          <div class="carte"><canvas id="carte" aria-label="Petite carte de 12 mailles sur 8 rangs : clique pour percer"></canvas></div>
+          <p class="cap">La carte se lit de bas en haut et se répète. Un trou, c'est une aiguille choisie.</p>
+        </div>
+        <div>
+          <canvas id="tricot" aria-label="Le tricot obtenu, vu à l'endroit"></canvas>
+          <div class="ctl">
+            <div class="row" id="modes" role="radiogroup" aria-label="Ce que font les aiguilles choisies">
+              <span class="lbl">Les aiguilles choisies :</span>
+              <button class="btn" data-m="glisse">glissent</button>
+              <button class="btn" data-m="charge">chargent</button>
+              <button class="btn" data-m="jour">font un jour</button>
+            </div>
+            <div class="row">
+              <button class="btn" id="vierge">Carte vierge</button>
+              <button class="btn" id="modele">Carte d'exemple</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="etape" id="txt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Trois gestes, trois noms</h2>
+    <p class="soft">Pour la professeure : le nom allemand de chaque point, tel qu'il figure dans les manuels des machines.</p>
+    <div class="modes">
+      <article>
+        <h3>La maille glissée</h3>
+        <p class="de">die Hebemasche</p>
+        <p>L'aiguille ne bouge pas : elle garde sa maille et ne prend pas le fil, qui passe derrière. La maille s'allonge sur deux rangs ou plus. En changeant de couleur tous les deux rangs, une seule couleur par rang suffit pour dessiner des motifs : c'est le principe du tricot « mosaïque ».</p>
+      </article>
+      <article>
+        <h3>La maille chargée</h3>
+        <p class="de">die Fangmasche</p>
+        <p>L'aiguille avance juste assez pour attraper le fil, mais pas assez pour que l'ancienne maille passe par-dessus. Elle garde sa maille et reçoit une boucle de plus. Au rang tricoté suivant, tout passe ensemble : le tricot gonfle en relief, comme un nid d'abeille.</p>
+      </article>
+      <article>
+        <h3>Le jour</h3>
+        <p class="de">das Lochmuster, durch Umhängen</p>
+        <p>On décroche une maille et on la pose sur l'aiguille voisine. L'aiguille vide reprend du fil au rang suivant, sans maille à traverser : il reste un petit trou. Sur les machines, un chariot spécial ou un outil à transférer fait ce travail, et la carte dit où.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Les boutons du chariot</h2>
+      <p>Sur une machine à cartes, la carte ne fait que <em>choisir</em> des aiguilles. Ce qu'elles font ensuite dépend des boutons ou des leviers du chariot. Sur les Brother, des boutons marqués pour la maille chargée et la maille glissée changent le chemin des cames. Selon les marques, ce sont les trous de la carte ou les parties pleines qui commandent ce geste : les manuels ont chacun leur convention.</p>
+      <p>Pour les jours, il faut déplacer les mailles d'une aiguille à l'autre. On le fait à la main avec un petit outil à crochet, ou avec un chariot dentelle, qui passe avant le chariot principal.</p>
+    </div>
+    <div class="aside">
+      <h3>Un point pour chaque usage</h3>
+      <p>La maille glissée rend le tricot plus dense et moins extensible : idéale pour des motifs en couleurs sans flottés trop longs. La maille chargée élargit et épaissit le tricot : douce pour les vêtements d'enfant. Les jours allègent tout : écharpes d'été, cols, layette.</p>
+      <p>Et sur deux fontures, la maille chargée donne les célèbres <em>côtes anglaises</em>, épaisses et moelleuses. Elles ont leur place au chapitre suivant.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, shade, vee, onResize } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const CW = 12, CR = 8, LARG = 30, RANGS = 26;
+  const MODELES = {
+    glisse: ['............', '............', '..#...#...#.', '..#...#...#.', '............', '............', '#...#...#...', '#...#...#...'],
+    charge: ['#...#...#...', '#...#...#...', '#...#...#...', '............', '..#...#...#.', '..#...#...#.', '..#...#...#.', '............'].reverse(),
+    jour: ['............', '.....#......', '............', '....#.#.....', '............', '...#...#....', '............', '....#.#.....'].reverse(),
+  };
+  const TEXTES = {
+    glisse: "<b>Maille glissée.</b> Le fil change de couleur tous les deux rangs. Là où la carte est percée, l'aiguille garde sa maille du rang d'avant, qui s'allonge sur deux rangs de plus : des briques rouges remontent dans les bandes blanches.",
+    charge: "<b>Maille chargée.</b> Les aiguilles choisies gardent leur maille pendant trois rangs et accumulent des boucles. Au rang suivant, tout passe d'un coup : les mailles voisines sont écartées, le tricot se creuse en alvéoles.",
+    jour: "<b>Jours.</b> À chaque trou de la carte, la maille est transférée sur sa voisine de droite. L'aiguille vide repart à zéro au rang suivant : un petit trou s'ouvre. Ici, les jours dessinent un losange.",
+  };
+  let mode = 'glisse';
+  let carte = MODELES[mode].map(r => [...r].map(c => (c === '#' ? 1 : 0)));
+
+  /* ---------- calcul du tricot ---------- */
+  // Rend la liste des mailles à dessiner : { i, r0, n, col, trou, penche, charges }
+  function tricoter() {
+    const A = '#b3202a', B = '#f6eee2';
+    const mailles = [], ouvertes = [];
+    for (let i = 0; i < LARG; i++) ouvertes.push({ r0: 0, col: mode === 'charge' ? B : A, trou: false, charges: 0 });
+    const ferme = (i, r) => { const o = ouvertes[i]; mailles.push({ i, r0: o.r0, n: r - o.r0, col: o.col, trou: o.trou, penche: o.penche || 0, charges: o.charges }); };
+    for (let r = 1; r < RANGS; r++) {
+      const col = mode === 'glisse' ? (Math.floor((r - 1) / 2) % 2 ? B : A) : mode === 'charge' ? B : A;
+      const sel = carte[(r - 1) % CR];
+      const choisi = i => sel[i % CW] === 1;
+      if (mode === 'jour') {
+        // transferts avant de tricoter le rang
+        const vide = [];
+        for (let i = 0; i < LARG - 1; i++) if (choisi(i)) { const o = ouvertes[i]; o.penche = 1; ferme(i, r); vide[i] = true; }
+        for (let i = 0; i < LARG; i++) {
+          if (vide[i]) { ouvertes[i] = { r0: r, col, trou: true, charges: 0 }; continue; }
+          ferme(i, r); ouvertes[i] = { r0: r, col, trou: false, charges: 0, penche: vide[i - 1] ? -1 : 0 };
+        }
+        continue;
+      }
+      for (let i = 0; i < LARG; i++) {
+        if (choisi(i)) { if (mode === 'charge') ouvertes[i].charges++; continue; }
+        ferme(i, r); ouvertes[i] = { r0: r, col, trou: false, charges: 0 };
+      }
+    }
+    for (let i = 0; i < LARG; i++) ferme(i, RANGS);
+    return mailles;
+  }
+
+  /* ---------- dessin ---------- */
+  const tv = $('tricot');
+  function dessineTricot() {
+    const W = tv.clientWidth || 600, sw = W / LARG, sh = sw * 0.8, H = Math.round(RANGS * sh + sh * 0.4);
+    const { ctx } = fit(tv, H, W);
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+    const m = tricoter();
+    // largeur : les mailles chargées écartent leurs voisines
+    m.sort((a, b) => a.n - b.n);
+    for (const s of m) {
+      const yb = H - sh * 0.2 - (s.r0 + s.n) * sh;       // haut de la maille
+      const hh = s.n * sh;
+      let x = s.i * sw, w = sw;
+      if (s.charges) { x -= sw * 0.14 * Math.min(3, s.charges); w += sw * 0.28 * Math.min(3, s.charges); }
+      if (s.trou) {
+        ctx.fillStyle = '#120807';
+        ctx.beginPath(); ctx.ellipse(x + w / 2, yb + hh * 0.5, w * 0.5, hh * 0.62, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = shade(s.col, 0.1); ctx.lineWidth = sw * 0.12;
+        ctx.beginPath(); ctx.ellipse(x + w / 2, yb + hh * 0.5, w * 0.54, hh * 0.66, 0, 0, 7); ctx.stroke();
+        continue;
+      }
+      ctx.save();
+      if (s.penche) { ctx.translate(x + w / 2, yb + hh); ctx.transform(1, 0, s.penche * -0.35, 1, 0, 0); ctx.translate(-(x + w / 2), -(yb + hh)); }
+      vee(ctx, x, yb - sh * 0.15, w, hh, s.penche ? shade(s.col, -0.08) : s.col, s.n);
+      ctx.restore();
+      if (s.charges) {
+        // les boucles chargées dépassent un peu en haut de la maille
+        ctx.strokeStyle = shade(s.col, -0.2); ctx.lineWidth = sw * 0.1;
+        for (let k = 0; k < Math.min(3, s.charges); k++) {
+          ctx.beginPath(); ctx.ellipse(x + w / 2, yb + sh * (0.15 + k * 0.32), w * 0.3, sh * 0.14, 0, Math.PI, 0); ctx.stroke();
+        }
+      }
+    }
+  }
+  const cc = $('carte');
+  let geoC = null;
+  function dessineCarte() {
+    const W = cc.clientWidth || 200, cell = W / CW, H = CR * cell;
+    const { ctx } = fit(cc, H, W);
+    geoC = { cell };
+    ctx.fillStyle = '#eceee8'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(126,20,28,.15)'; ctx.lineWidth = 1;
+    for (let i = 0; i <= CW; i++) { ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, H); ctx.stroke(); }
+    for (let j = 0; j <= CR; j++) { ctx.beginPath(); ctx.moveTo(0, j * cell); ctx.lineTo(W, j * cell); ctx.stroke(); }
+    ctx.fillStyle = '#16203a';
+    carte.forEach((r, j) => r.forEach((v, i) => { if (v) { ctx.beginPath(); ctx.arc((i + 0.5) * cell, (CR - 1 - j + 0.5) * cell, cell * 0.34, 0, 7); ctx.fill(); } }));
+  }
+  function tout() { dessineCarte(); dessineTricot(); }
+  let peint = null;
+  const cellule = e => {
+    const r = cc.getBoundingClientRect();
+    const i = Math.floor((e.clientX - r.left) / geoC.cell), j = CR - 1 - Math.floor((e.clientY - r.top) / geoC.cell);
+    return i >= 0 && i < CW && j >= 0 && j < CR ? [i, j] : null;
+  };
+  cc.addEventListener('pointerdown', e => { const c = cellule(e); if (!c) return; cc.setPointerCapture(e.pointerId); peint = 1 - carte[c[1]][c[0]]; carte[c[1]][c[0]] = peint; tout(); });
+  cc.addEventListener('pointermove', e => { if (peint === null) return; const c = cellule(e); if (c && carte[c[1]][c[0]] !== peint) { carte[c[1]][c[0]] = peint; tout(); } });
+  addEventListener('pointerup', () => (peint = null));
+  function choisir(m, avecModele) {
+    mode = m;
+    if (avecModele) carte = MODELES[m].map(r => [...r].map(c => (c === '#' ? 1 : 0)));
+    document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    $('txt').innerHTML = TEXTES[m];
+    tout();
+  }
+  $('modes').addEventListener('click', e => { if (e.target.dataset.m) choisir(e.target.dataset.m, true); });
+  $('vierge').onclick = () => { carte = carte.map(r => r.map(() => 0)); tout(); };
+  $('modele').onclick = () => choisir(mode, true);
+  onResize(tout);
+  choisir('glisse', true);
+}
+</script>
+</body>
+</html>

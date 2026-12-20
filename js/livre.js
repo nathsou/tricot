@@ -48,21 +48,24 @@
     r = Math.round((t - r) * p + r); g = Math.round((t - g) * p + g); b = Math.round((t - b) * p + b);
     return '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
   }
-  // Une maille endroit : deux jambes en V.
-  function vee(ctx, x, y, w, h, col) {
+  // Une maille endroit : deux jambes en V. n > 1 : maille étirée sur n rangs (maille glissée ou chargée).
+  function vee(ctx, x, y, w, h, col, n) {
+    n = n || 1;
+    const hr = h / n, rot = 0.52 / Math.pow(n, 0.9);
+    const cy = y + hr * 0.56 + (h - hr) * 0.5, ry = hr * 0.7 + (h - hr) * 0.5;
     ctx.fillStyle = col;
     ctx.strokeStyle = shade(col, -0.35);
     ctx.lineWidth = Math.max(0.6, w * 0.06);
     for (const s of [-1, 1]) {
       ctx.beginPath();
-      ctx.ellipse(x + w * (0.5 + s * 0.2), y + h * 0.56, w * 0.25, h * 0.7, s * 0.52, 0, Math.PI * 2);
+      ctx.ellipse(x + w * (0.5 + s * 0.2), cy, w * 0.25, ry, s * rot, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
     }
     if (w > 7) {
       ctx.fillStyle = shade(col, 0.28);
       for (const s of [-1, 1]) {
         ctx.beginPath();
-        ctx.ellipse(x + w * (0.5 + s * 0.24), y + h * 0.42, w * 0.07, h * 0.3, s * 0.52, 0, Math.PI * 2);
+        ctx.ellipse(x + w * (0.5 + s * 0.24), cy - ry * 0.2, w * 0.07, ry * 0.43, s * rot, 0, Math.PI * 2);
         ctx.fill();
       }
     }
