@@ -20,8 +20,10 @@ Il suffit d'ouvrir `index.html` dans un navigateur, ou de publier le dossier tel
 | `fontures.html` | 7. Deux fontures |
 | `frise.html` | 8. La frise du temps |
 | `musee.html` | 9. Le musée de la maison |
-| `lexique.html` | 10. Petit lexique français-allemand |
-| `sources.html` | 11. Sources |
+| `machine3d.html` | 10. La machine en 3D (WebGL) |
+| `atelier.html` | 11. L'atelier de motifs |
+| `lexique.html` | 12. Petit lexique français-allemand |
+| `sources.html` | 13. Sources |
 
 Fichiers communs : `css/livre.css` (thème rouge), `js/livre.js` (navigation et outils de dessin),
 `js/motifs.js` (les motifs relevés sur les tricots).

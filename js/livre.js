@@ -10,6 +10,8 @@
     { f: 'fontures.html', t: 'Deux fontures', s: 'Côtes, Lamb, Dubied et Passap' },
     { f: 'frise.html', t: 'La frise du temps', s: "Mille ans de mailles, de l'Égypte à Mulhouse" },
     { f: 'musee.html', t: 'Le musée de la maison', s: 'Les machines de la collection' },
+    { f: 'machine3d.html', t: 'La machine en 3D', s: "Une machine de la maison tricote l'écharpe de Lulu" },
+    { f: 'atelier.html', t: "L'atelier de motifs", s: 'Dessiner, vérifier, imprimer, calculer' },
     { f: 'lexique.html', t: 'Petit lexique', s: 'Les mots de la maille, en français et en allemand' },
     { f: 'sources.html', t: 'Sources', s: "D'où viennent les faits de ce livre" },
   ];

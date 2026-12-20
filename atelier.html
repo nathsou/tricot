@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'atelier de motifs · Maille après maille</title>
+<meta name="claude:search" content="Atelier de motifs pour machine à tricoter : dessiner un motif jacquard deux couleurs sur une grille de 24 mailles (carte perforée) ou de 60 mailles (feuille Mylar), voir le tricot à l'endroit et à l'envers, repérer les flottés trop longs, importer une image, imprimer une carte à perforer, calculer un échantillon et répartir des augmentations. Les motifs se tricotent ensuite sur la machine en 3D.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.etabli{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start}
+@media (max-width:900px){.etabli{grid-template-columns:1fr}}
+.panneau{background:var(--panneau);border-radius:16px;padding:16px}
+.panneau h3{font:700 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--doux);margin:0 0 10px}
+.outils{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.outils .btn{min-height:38px;padding:0 12px;font-size:14px}
+.outils .sep{width:1px;background:var(--trait);margin:4px 4px}
+.grille{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:8px;background:#fff}
+.champ{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.2 var(--sans);color:var(--doux)}
+.champ input[type=number],.champ select,.champ input[type=text]{font:16px var(--sans);padding:7px 9px;border-radius:9px;border:2px solid var(--trait);background:var(--papier);color:var(--encre);max-width:100%}
+.champ input[type=number]{width:76px}
+.champ input[type=color]{width:40px;height:34px;border:2px solid var(--trait);border-radius:9px;padding:2px;background:var(--papier)}
+.stat{font:600 15px/1.4 var(--sans);margin:10px 0 0}
+.stat.alerte{color:var(--lien)}
+.apercu{display:block;width:100%;border-radius:10px;background:#2b1513}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px}
+.calc .panneau p{font-size:17px}
+.calc .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.calc .champ{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.res{background:var(--papier);border-radius:10px;padding:12px 14px;font:600 17px/1.45 var(--sans);margin:0}
+.res b{color:var(--rouge);font-size:22px}
+.code{width:100%;min-height:120px;font:13px/1.3 ui-monospace,Menlo,Consolas,monospace;border-radius:10px;border:2px solid var(--trait);background:var(--papier);color:var(--encre);padding:10px}
+#impression{display:none}
+@media print{
+  body>*:not(#impression){display:none!important}
+  #impression{display:block;color:#000;font:12px/1.3 system-ui,sans-serif}
+  #impression h1{font-size:20px;margin:0 0 4px}
+  #impression svg{width:100%;height:auto;max-height:24cm}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre 11</p>
+    <h1>L'atelier de motifs</h1>
+    <p class="lede">Assez lu, à l'ouvrage ! Un établi pour dessiner ses propres motifs jacquard, vérifier les flottés avant de perforer, imprimer sa carte, et faire les calculs d'échantillon. Les dessins se gardent dans ce navigateur, et se tricotent ensuite sur la machine en 3D.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap etabli">
+    <div>
+      <div class="panneau">
+        <h3>Le format</h3>
+        <div class="row" style="margin-bottom:12px">
+          <label class="champ">Format
+            <select id="format">
+              <option value="24x40">Carte perforée, 24 mailles</option>
+              <option value="60x88">Feuille Mylar, 60 × 88</option>
+              <option value="libre">Libre</option>
+            </select>
+          </label>
+          <label class="champ">Largeur <input type="number" id="larg" min="2" max="200" value="24"></label>
+          <label class="champ">Rangs <input type="number" id="haut" min="2" max="300" value="40"></label>
+        </div>
+        <h3>Dessiner</h3>
+        <div class="outils" role="toolbar" aria-label="Outils de dessin">
+          <button class="btn" id="tCrayon" aria-pressed="true" title="Toucher une case la colore, ou la vide si elle est déjà colorée">✎ Crayon</button>
+          <button class="btn" id="tGomme" aria-pressed="false">⌫ Gomme</button>
+          <button class="btn" id="tSym" aria-pressed="false" title="Ce qui est dessiné à gauche apparaît en miroir à droite">⟷ Symétrie</button>
+          <span class="sep"></span>
+          <button class="btn" id="annuler" title="Annuler">↶</button>
+          <button class="btn" id="refaire" title="Rétablir">↷</button>
+        </div>
+        <canvas class="grille" id="grille" aria-label="Grille du motif : chaque case est une maille. Toucher ou glisser pour dessiner."></canvas>
+        <div class="outils" style="margin-top:10px" role="toolbar" aria-label="Transformer le motif">
+          <button class="btn" id="mirH" title="Miroir gauche-droite">⇋ Miroir</button>
+          <button class="btn" id="mirV" title="Retourner haut-bas">⇅ Retourner</button>
+          <button class="btn" id="inv" title="Échanger fond et motif">Inverser</button>
+          <button class="btn" data-dec="-1,0" title="Décaler à gauche">←</button>
+          <button class="btn" data-dec="1,0" title="Décaler à droite">→</button>
+          <button class="btn" data-dec="0,-1" title="Décaler vers le haut">↑</button>
+          <button class="btn" data-dec="0,1" title="Décaler vers le bas">↓</button>
+          <button class="btn" id="vider">Tout effacer</button>
+        </div>
+        <p class="note soft" style="margin:8px 0 0">Les rangs sont numérotés de bas en haut, dans l'ordre où la machine les tricote.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="panneau">
+        <h3>Le tricot</h3>
+        <div class="row" style="margin-bottom:10px">
+          <button class="btn" id="vEndroit" aria-pressed="true">Endroit</button>
+          <button class="btn" id="vEnvers" aria-pressed="false">Envers et flottés</button>
+          <label class="champ">Fond <input type="color" id="cFond" value="#1e3c35"></label>
+          <label class="champ">Motif <input type="color" id="cMotif" value="#ece6d6"></label>
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <span class="lbl">Couleurs :</span>
+          <button class="btn" data-pal="#1e3c35,#ece6d6" style="min-height:34px;font-size:13px">Écharpe</button>
+          <button class="btn" data-pal="#2b5fb4,#f4f4ef" style="min-height:34px;font-size:13px">Pull</button>
+          <button class="btn" data-pal="#bdb8ae,#d9302b" style="min-height:34px;font-size:13px">Bonnet</button>
+          <button class="btn" data-pal="#b3202a,#fbf6ee" style="min-height:34px;font-size:13px">Noël</button>
+        </div>
+        <canvas class="apercu" id="apercu" aria-label="Aperçu du tricot, motif répété"></canvas>
+        <div class="row" style="margin-top:10px">
+          <label class="slider" style="flex:1">Flotté maximum <input type="range" id="seuil" min="3" max="15" value="7" aria-label="Longueur de flotté à signaler"><output id="seuilOut">7</output></label>
+        </div>
+        <p class="stat" id="stat" aria-live="polite"></p>
+      </div>
+      <div class="panneau" style="margin-top:16px">
+        <h3>Mes motifs</h3>
+        <div class="row" style="margin-bottom:10px">
+          <label class="champ" style="flex:1">Ouvrir <select id="biblio" style="flex:1"></select></label>
+        </div>
+        <div class="row">
+          <label class="champ" style="flex:1">Nom <input type="text" id="nom" placeholder="Mon motif" style="flex:1"></label>
+          <button class="btn main" id="garder">Enregistrer</button>
+          <button class="btn" id="jeter" title="Supprimer ce motif enregistré">Supprimer</button>
+        </div>
+        <p class="note soft" id="msgBiblio" style="margin:8px 0 0" aria-live="polite"></p>
+        <div class="row" style="margin-top:14px">
+          <a class="btn main" id="vers3d" href="machine3d.html?motif=atelier" style="display:inline-flex;align-items:center;text-decoration:none">Tricoter ce motif en 3D →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="calc">
+      <div class="panneau">
+        <h3>Importer une image</h3>
+        <p>Un dessin, un logo, une photo bien contrastée : l'image est réduite à la largeur de la grille, puis chaque case devient fond ou motif. Les mailles étant plus larges que hautes, l'image est un peu tassée en hauteur pour garder ses proportions une fois tricotée.</p>
+        <div class="row">
+          <label class="btn" style="display:inline-flex;align-items:center">Choisir une image<input type="file" id="fichier" accept="image/*" hidden></label>
+          <label class="slider" style="flex:1">Seuil <input type="range" id="seuilImg" min="10" max="245" value="128" aria-label="Seuil clair-foncé"></label>
+          <button class="btn" id="invImg" aria-pressed="false">Foncé = fond</button>
+        </div>
+      </div>
+      <div class="panneau">
+        <h3>Imprimer et partager</h3>
+        <p>La carte s'imprime en grand, rangs numérotés, avec un rond là où il faut percer. Sur les Brother en jacquard, un trou fait tricoter le fil de contraste ; vérifiez la convention dans le manuel de chaque machine.</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn main" id="imprimer">Imprimer la carte</button>
+          <button class="btn" id="png">Télécharger l'image</button>
+        </div>
+        <details>
+          <summary class="lbl" style="cursor:pointer">Le motif en texte, pour le copier ou le coller</summary>
+          <textarea class="code" id="code" spellcheck="false" aria-label="Motif en texte : # pour le motif, point pour le fond"></textarea>
+          <div class="row"><button class="btn" id="lireCode">Charger ce texte</button><button class="btn" id="copier">Copier</button></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Les calculs de la tricoteuse</h2>
+    <div class="calc">
+      <div class="panneau" style="background:var(--papier)">
+        <h3>L'échantillon</h3>
+        <p>On tricote un carré d'essai, on le mesure, et on en déduit le nombre de mailles et de rangs pour la pièce voulue.</p>
+        <div class="grid2">
+          <label class="champ">Mailles pour 10 cm<input type="number" id="eM" value="30" min="1" step="0.5"></label>
+          <label class="champ">Rangs pour 10 cm<input type="number" id="eR" value="40" min="1" step="0.5"></label>
+          <label class="champ">Largeur voulue (cm)<input type="number" id="eL" value="25" min="1" step="0.5"></label>
+          <label class="champ">Hauteur voulue (cm)<input type="number" id="eH" value="160" min="1" step="0.5"></label>
+        </div>
+        <p class="res" id="eRes" aria-live="polite"></p>
+      </div>
+      <div class="panneau" style="background:var(--papier)">
+        <h3>Augmenter ou diminuer régulièrement</h3>
+        <p>Pour passer d'une largeur à une autre sur un nombre de rangs donné, en travaillant des deux côtés à la fois, comme pour une manche.</p>
+        <div class="grid2">
+          <label class="champ">Mailles au départ<input type="number" id="aD" value="60" min="1"></label>
+          <label class="champ">Mailles à l'arrivée<input type="number" id="aA" value="90" min="1"></label>
+          <label class="champ">Sur combien de rangs<input type="number" id="aR" value="120" min="1"></label>
+        </div>
+        <p class="res" id="aRes" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Et pour aller plus loin</h2>
+    <p>Sur les machines électroniques, le motif peut venir directement d'un ordinateur. Pour les Brother électroniques de la série KH-9xx, le projet libre <strong>AYAB</strong> (« All Yarns Are Beautiful ») remplace la carte de commande de la machine par une petite carte Arduino : on envoie alors une image depuis l'ordinateur, sans carte perforée ni feuille de Mylar. Le montage demande d'ouvrir la machine, et il ne concerne que certaines Brother.</p>
+    <p>Pour les machines à cartes, comme pour la Passap et sa Deco, le bon vieux crayon et la pince à perforer restent les meilleurs amis : cet atelier sert à préparer, vérifier et imprimer le dessin avant de percer.</p>
+    <h2 style="margin-top:1.2em">Sources</h2>
+    <ul class="src">
+      <li>AYAB et les machines Brother KH-9xx : <a href="https://allyarnsarebeautiful.github.io/features">AYAB, « What is AYAB? »</a> ; <a href="https://github.com/AllYarnsAreBeautiful/ayab-desktop">ayab-desktop sur GitHub</a>.</li>
+      <li>Trou = fil de contraste en jacquard sur les Brother, cartes de 24 mailles : <a href="https://alessandrina.com/2015/09/03/brother-kms-punchcards-and-their-use/">alessandrina.com, « Brother KMs: punchcards and their use »</a>.</li>
+      <li>Feuilles Mylar de 60 mailles sur 88 rangs : <a href="https://machineknitting.fandom.com/wiki/Superba_main?oldid=4271">Machine Knitting Wiki, Superba</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div id="impression" aria-hidden="true"></div>
+
+<script src="js/motifs.js"></script>
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, vee, bump, shade, onResize } = window.Livre;
+  const { BANDES } = window.TRICOT;
+  const $ = id => document.getElementById(id);
+  const CLE = 'tricot.atelier', CLE_BIBLIO = 'tricot.motifs';
+
+  // ---------- état ----------
+  // g : tableau de rangs, du haut (index 0) vers le bas, comme dans motifs.js
+  let W = 24, H = 40, g = [], outil = 'crayon', sym = false, vue = 'endroit';
+  let fond = '#1e3c35', motif = '#ece6d6', nomCourant = '';
+  const hist = [], futur = [];
+  const vide = (w, h) => Array.from({ length: h }, () => Array(w).fill(0));
+  const versTexte = () => g.map(r => r.map(c => (c ? '#' : '.')).join('')).join('\n');
+  const depuisLignes = rows => rows.map(r => [...r].map(c => (c === '#' || c === 'X' || c === 'x' || c === '1' ? 1 : 0)));
+
+  function memo() { hist.push(JSON.stringify({ W, H, g })); if (hist.length > 150) hist.shift(); futur.length = 0; }
+  function restaure(s) { const o = JSON.parse(s); W = o.W; H = o.H; g = o.g; majChamps(); tout(); }
+  $('annuler').onclick = () => { if (!hist.length) return; futur.push(JSON.stringify({ W, H, g })); restaure(hist.pop()); };
+  $('refaire').onclick = () => { if (!futur.length) return; hist.push(JSON.stringify({ W, H, g })); restaure(futur.pop()); };
+
+  function redimensionne(w, h) {
+    w = Math.max(2, Math.min(200, w | 0)); h = Math.max(2, Math.min(300, h | 0));
+    // on garde le dessin calé en bas à gauche : c'est là que la machine commence
+    const n = vide(w, h);
+    for (let y = 0; y < Math.min(h, H); y++) for (let x = 0; x < Math.min(w, W); x++) n[h - 1 - y][x] = g[H - 1 - y][x];
+    W = w; H = h; g = n;
+  }
+  function charge(rows, w) {
+    const m = depuisLignes(rows);
+    W = Math.max(2, Math.min(200, w || Math.max(...m.map(r => r.length)))); H = Math.max(2, Math.min(300, m.length));
+    g = vide(W, H);
+    m.forEach((r, y) => r.forEach((c, x) => { if (y < H && x < W) g[y][x] = c; }));
+    majChamps(); tout();
+  }
+  function majChamps() {
+    $('larg').value = W; $('haut').value = H;
+    $('format').value = W === 24 ? '24x40' : W === 60 && H === 88 ? '60x88' : 'libre';
+    if (W === 24 && $('format').value === '24x40') $('format').value = '24x40';
+  }
+
+  // ---------- la grille ----------
+  const cvG = $('grille');
+  let geoG = null;
+  function dessineGrille() {
+    const Wc = cvG.clientWidth || 500;
+    const marge = 30, cell = Math.max(4, Math.min(26, (Wc - marge - 4) / W));
+    const Hc = Math.ceil(cell * H + 22);
+    const { ctx } = fit(cvG, Hc, Wc);
+    geoG = { cell, x0: 2, y0: 2 };
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, Wc, Hc);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      ctx.fillStyle = g[y][x] ? motif : fond;
+      ctx.fillRect(2 + x * cell, 2 + y * cell, cell, cell);
+    }
+    // lignes : fines, et plus marquées toutes les 6 mailles / 5 rangs
+    for (let x = 0; x <= W; x++) {
+      ctx.strokeStyle = x % 6 === 0 ? 'rgba(140,140,140,.95)' : 'rgba(140,140,140,.38)'; ctx.lineWidth = x % 6 === 0 ? 1.2 : 1;
+      ctx.beginPath(); ctx.moveTo(2 + x * cell + .5, 2); ctx.lineTo(2 + x * cell + .5, 2 + H * cell); ctx.stroke();
+    }
+    for (let y = 0; y <= H; y++) {
+      const n = H - y; // numéro depuis le bas
+      ctx.strokeStyle = n % 5 === 0 ? 'rgba(140,140,140,.95)' : 'rgba(140,140,140,.38)'; ctx.lineWidth = n % 5 === 0 ? 1.2 : 1;
+      ctx.beginPath(); ctx.moveTo(2, 2 + y * cell + .5); ctx.lineTo(2 + W * cell, 2 + y * cell + .5); ctx.stroke();
+    }
+    if (sym) { ctx.strokeStyle = '#d9302b'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(2 + W * cell / 2, 2); ctx.lineTo(2 + W * cell / 2, 2 + H * cell); ctx.stroke(); ctx.setLineDash([]); }
+    // numéros de rangs (à droite) et de mailles (en bas)
+    ctx.fillStyle = '#6d5853'; ctx.font = `600 ${Math.min(11, Math.max(8, cell * 0.8))}px system-ui, sans-serif`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const pasR = cell < 9 ? 10 : 5;
+    for (let n = 1; n <= H; n++) if (n === 1 || n % pasR === 0) ctx.fillText(n, 6 + W * cell, 2 + (H - n + 0.5) * cell);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const pasM = cell < 9 ? 12 : 6;
+    for (let m = 1; m <= W; m++) if (m === 1 || m % pasM === 0) ctx.fillText(m, 2 + (m - 0.5) * cell, 6 + H * cell);
+  }
+  let peint = null;
+  function caseSous(e) {
+    const r = cvG.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left - geoG.x0) / geoG.cell), y = Math.floor((e.clientY - r.top - geoG.y0) / geoG.cell);
+    return x >= 0 && x < W && y >= 0 && y < H ? [x, y] : null;
+  }
+  function pose(x, y, v) {
+    g[y][x] = v;
+    if (sym) g[y][W - 1 - x] = v;
+  }
+  cvG.addEventListener('pointerdown', e => {
+    const c = caseSous(e); if (!c) return;
+    cvG.setPointerCapture(e.pointerId);
+    memo();
+    peint = outil === 'gomme' ? 0 : g[c[1]][c[0]] ? 0 : 1;
+    pose(c[0], c[1], peint); dessineGrille(); planifie();
+  });
+  cvG.addEventListener('pointermove', e => {
+    if (peint === null) return;
+    const c = caseSous(e); if (!c || g[c[1]][c[0]] === peint) return;
+    pose(c[0], c[1], peint); dessineGrille(); planifie();
+  });
+  const fin = () => { if (peint !== null) { peint = null; tout(); } };
+  cvG.addEventListener('pointerup', fin); cvG.addEventListener('pointercancel', fin);
+
+  // ---------- les flottés ----------
+  // Pour chaque rang, le motif se répète sur la fonture : on compte les suites de même couleur en bouclant.
+  function flottes() {
+    const seuil = +$('seuil').value;
+    const long = vide(W, H); let max = 0, rangMax = 0;
+    for (let y = 0; y < H; y++) {
+      const r = g[y];
+      if (r.every(c => c === r[0])) { // rang d'une seule couleur : l'autre fil flotte tout du long (ou on ne le tricote pas)
+        continue;
+      }
+      // départ sur un changement de couleur pour ne pas couper une suite
+      let s = 0; while (r[s] === r[(s + W - 1) % W]) s++;
+      let i = 0;
+      while (i < W) {
+        let j = i; while (j < W && r[(s + j) % W] === r[(s + i) % W]) j++;
+        const L = j - i;
+        if (L > max) { max = L; rangMax = H - y; }
+        if (L > seuil) for (let k = i; k < j; k++) long[y][(s + k) % W] = 1;
+        i = j;
+      }
+    }
+    return { long, max, rangMax, seuil };
+  }
+
+  // ---------- l'aperçu ----------
+  const cvA = $('apercu');
+  function dessineApercu() {
+    const Wc = cvA.clientWidth || 420;
+    const f = flottes();
+    const rep = W <= 30 ? 2 : 1;
+    const cols = Math.min(W * rep + (rep > 1 ? 0 : 0), 90), rows = Math.min(H * (H <= 30 ? 2 : 1), 110);
+    const sw = Math.min(22, (Wc - 16) / cols), sh = sw * 0.78;
+    const Hc = Math.ceil(rows * sh + 16);
+    const { ctx } = fit(cvA, Hc, Wc);
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, Wc, Hc);
+    const x0 = (Wc - cols * sw) / 2, y0 = 8;
+    for (let r = 0; r < rows; r++) {
+      const y = (H - 1) - ((rows - 1 - r) % H); // rang du motif : le bas de l'aperçu = rang 1
+      const ligne = g[y];
+      for (let c = 0; c < cols; c++) {
+        const x = vue === 'endroit' ? c % W : (cols - 1 - c) % W; // l'envers est vu en miroir
+        const col = ligne[x] ? motif : fond;
+        if (vue === 'endroit') vee(ctx, x0 + c * sw, y0 + r * sh, sw, sh * 1.12, col);
+        else bump(ctx, x0 + c * sw, y0 + r * sh, sw, sh, shade(col, -0.12));
+      }
+      if (vue === 'envers' && !ligne.every(v => v === ligne[0])) {
+        // les flottés : le fil qui ne tricote pas passe derrière
+        let c = 0;
+        while (c < cols) {
+          const x = (cols - 1 - c) % W, v = ligne[x];
+          let d = c; while (d < cols && ligne[(cols - 1 - d) % W] === v) d++;
+          const trop = f.long[y][x];
+          ctx.strokeStyle = v ? fond : motif; ctx.lineWidth = Math.max(1.2, sh * 0.18); ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x0 + c * sw + sw * 0.2, y0 + r * sh + sh * 0.55); ctx.lineTo(x0 + d * sw - sw * 0.2, y0 + r * sh + sh * 0.55); ctx.stroke();
+          if (trop) { ctx.strokeStyle = '#ff3b30'; ctx.lineWidth = 2; ctx.strokeRect(x0 + c * sw + 1, y0 + r * sh + 1, (d - c) * sw - 2, sh - 2); }
+          c = d;
+        }
+      }
+    }
+    // statistique
+    const st = $('stat');
+    if (f.max <= 1) { st.textContent = 'Pas encore de motif : dessinez sur la grille.'; st.className = 'stat'; return; }
+    const n = f.long.flat().filter(Boolean).length;
+    if (f.max > f.seuil) {
+      st.textContent = `Flotté le plus long : ${f.max} mailles, au rang ${f.rangMax}. ${vue === 'envers' ? 'Les flottés trop longs sont encadrés en rouge.' : 'Passez sur l\'envers pour les voir.'}`;
+      st.className = 'stat alerte';
+    } else {
+      st.textContent = `Flotté le plus long : ${f.max} mailles. Tout va bien, rien ne dépasse ${f.seuil}.`;
+      st.className = 'stat';
+    }
+  }
+
+  // ---------- rendu groupé ----------
+  let attente = 0;
+  function planifie() { if (!attente) attente = requestAnimationFrame(() => { attente = 0; dessineApercu(); }); }
+  function tout() { dessineGrille(); dessineApercu(); $('code').value = versTexte(); sauve(); }
+  function sauve() { try { localStorage.setItem(CLE, JSON.stringify({ W, H, rows: versTexte().split('\n'), fond, motif, nom: nomCourant })); } catch (e) {} }
+
+  // ---------- boutons ----------
+  const choisit = (ids, id) => ids.forEach(i => $(i).setAttribute('aria-pressed', i === id));
+  $('tCrayon').onclick = () => { outil = 'crayon'; choisit(['tCrayon', 'tGomme'], 'tCrayon'); };
+  $('tGomme').onclick = () => { outil = 'gomme'; choisit(['tCrayon', 'tGomme'], 'tGomme'); };
+  $('tSym').onclick = () => { sym = !sym; $('tSym').setAttribute('aria-pressed', sym); dessineGrille(); };
+  $('mirH').onclick = () => { memo(); g = g.map(r => r.slice().reverse()); tout(); };
+  $('mirV').onclick = () => { memo(); g = g.slice().reverse(); tout(); };
+  $('inv').onclick = () => { memo(); g = g.map(r => r.map(c => 1 - c)); tout(); };
+  $('vider').onclick = () => { memo(); g = vide(W, H); tout(); };
+  document.querySelectorAll('[data-dec]').forEach(b => (b.onclick = () => {
+    const [dx, dy] = b.dataset.dec.split(',').map(Number);
+    memo();
+    g = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => g[(y - dy + H) % H][(x - dx + W) % W]));
+    tout();
+  }));
+  $('format').onchange = () => {
+    const v = $('format').value;
+    memo();
+    if (v === '24x40') redimensionne(24, Math.max(H, 24));
+    else if (v === '60x88') redimensionne(60, 88);
+    majChamps(); $('format').value = v; tout();
+  };
+  $('larg').onchange = () => { memo(); redimensionne(+$('larg').value, H); majChamps(); tout(); };
+  $('haut').onchange = () => { memo(); redimensionne(W, +$('haut').value); majChamps(); tout(); };
+  $('vEndroit').onclick = () => { vue = 'endroit'; choisit(['vEndroit', 'vEnvers'], 'vEndroit'); dessineApercu(); };
+  $('vEnvers').onclick = () => { vue = 'envers'; choisit(['vEndroit', 'vEnvers'], 'vEnvers'); dessineApercu(); };
+  $('cFond').oninput = e => { fond = e.target.value; tout(); };
+  $('cMotif').oninput = e => { motif = e.target.value; tout(); };
+  document.querySelectorAll('[data-pal]').forEach(b => (b.onclick = () => {
+    [fond, motif] = b.dataset.pal.split(','); $('cFond').value = fond; $('cMotif').value = motif; tout();
+  }));
+  $('seuil').oninput = e => { $('seuilOut').textContent = e.target.value; dessineApercu(); };
+
+  // ---------- bibliothèque ----------
+  const lireBiblio = () => { try { return JSON.parse(localStorage.getItem(CLE_BIBLIO)) || {}; } catch (e) { return {}; } };
+  function remplitBiblio(sel) {
+    const b = lireBiblio(), s = $('biblio');
+    s.innerHTML = '<option value="">Choisir…</option>' +
+      `<optgroup label="Les tricots de la maison">${Object.entries(BANDES).map(([k, v]) => `<option value="m:${k}">${v.nom}</option>`).join('')}</optgroup>` +
+      (Object.keys(b).length ? `<optgroup label="Mes motifs">${Object.keys(b).sort().map(n => `<option value="u:${n.replace(/"/g, '&quot;')}">${n}</option>`).join('')}</optgroup>` : '');
+    if (sel) s.value = sel;
+  }
+  $('biblio').onchange = e => {
+    const v = e.target.value; if (!v) return;
+    memo();
+    if (v.startsWith('m:')) { const m = BANDES[v.slice(2)]; nomCourant = ''; $('nom').value = ''; charge(m.rows); msg(`« ${m.nom} » chargé. Enregistrez-le sous un autre nom pour le modifier tranquillement.`); }
+    else { const n = v.slice(2), m = lireBiblio()[n]; if (!m) return; nomCourant = n; $('nom').value = n; if (m.fond) { fond = m.fond; motif = m.motif; $('cFond').value = fond; $('cMotif').value = motif; } charge(m.rows, m.W); msg(`« ${n} » ouvert.`); }
+  };
+  const msg = t => ($('msgBiblio').textContent = t);
+  $('garder').onclick = () => {
+    const n = $('nom').value.trim() || 'Mon motif';
+    const b = lireBiblio(); b[n] = { W, H, rows: versTexte().split('\n'), fond, motif, date: Date.now() };
+    try { localStorage.setItem(CLE_BIBLIO, JSON.stringify(b)); nomCourant = n; $('nom').value = n; remplitBiblio('u:' + n); msg(`« ${n} » est enregistré dans ce navigateur.`); sauve(); }
+    catch (e) { msg("Impossible d'enregistrer : le navigateur refuse le stockage."); }
+  };
+  $('jeter').onclick = () => {
+    const n = $('nom').value.trim(), b = lireBiblio();
+    if (!b[n]) { msg("Ce nom ne correspond à aucun motif enregistré."); return; }
+    if (!confirm(`Supprimer « ${n} » ?`)) return;
+    delete b[n]; localStorage.setItem(CLE_BIBLIO, JSON.stringify(b)); remplitBiblio(); msg(`« ${n} » est supprimé.`);
+  };
+  $('vers3d').onclick = () => sauve();
+
+  // ---------- image ----------
+  let image = null, imgInv = false;
+  $('fichier').onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => { image = img; memo(); depuisImage(); URL.revokeObjectURL(img.src); };
+    img.src = URL.createObjectURL(f);
+  };
+  function depuisImage() {
+    if (!image) return;
+    // une maille est environ 1,33 fois plus large que haute : on tasse la hauteur d'autant
+    const h = Math.max(2, Math.min(300, Math.round(W * image.height / image.width * 1.33)));
+    const c = document.createElement('canvas'); c.width = W; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, h); x.drawImage(image, 0, 0, W, h);
+    const d = x.getImageData(0, 0, W, h).data, s = +$('seuilImg').value;
+    H = h; g = vide(W, h);
+    for (let y = 0; y < h; y++) for (let i = 0; i < W; i++) {
+      const k = (y * W + i) * 4, l = 0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2];
+      g[y][i] = (l < s) !== imgInv ? 1 : 0;
+    }
+    majChamps(); tout();
+  }
+  $('seuilImg').onchange = () => { if (image) { memo(); depuisImage(); } };
+  $('invImg').onclick = () => { imgInv = !imgInv; $('invImg').setAttribute('aria-pressed', imgInv); if (image) { memo(); depuisImage(); } };
+
+  // ---------- texte ----------
+  $('lireCode').onclick = () => {
+    const rows = $('code').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!rows.length) return;
+    memo(); charge(rows);
+  };
+  $('copier').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('code').value); $('copier').textContent = 'Copié !'; setTimeout(() => ($('copier').textContent = 'Copier'), 1500); };
+
+  // ---------- impression ----------
+  function svgCarte() {
+    const c = 10, mx = 30, my = 26, w = W * c + mx * 2, h = H * c + my * 2;
+    let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" font-family="system-ui,sans-serif" font-size="6">`;
+    s += `<rect x="${mx}" y="${my}" width="${W * c}" height="${H * c}" fill="#fff" stroke="#000" stroke-width=".6"/>`;
+    for (let x = 1; x < W; x++) s += `<line x1="${mx + x * c}" y1="${my}" x2="${mx + x * c}" y2="${my + H * c}" stroke="#000" stroke-width="${x % 6 ? .15 : .45}"/>`;
+    for (let y = 1; y < H; y++) s += `<line x1="${mx}" y1="${my + y * c}" x2="${mx + W * c}" y2="${my + y * c}" stroke="#000" stroke-width="${(H - y) % 5 ? .15 : .45}"/>`;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (g[y][x]) s += `<circle cx="${mx + (x + .5) * c}" cy="${my + (y + .5) * c}" r="${c * .32}" fill="#000"/>`;
+    for (let n = 1; n <= H; n++) s += `<text x="${mx + W * c + 4}" y="${my + (H - n + .5) * c + 2}">${n}</text><text x="${mx - 4}" y="${my + (H - n + .5) * c + 2}" text-anchor="end">${n}</text>`;
+    for (let m = 1; m <= W; m++) if (m === 1 || m % 6 === 0) s += `<text x="${mx + (m - .5) * c}" y="${my + H * c + 9}" text-anchor="middle">${m}</text>`;
+    return s + '</svg>';
+  }
+  $('imprimer').onclick = () => {
+    $('impression').innerHTML = `<h1>${(nomCourant || 'Mon motif').replace(/</g, '&lt;')}</h1><p>${W} mailles × ${H} rangs · rangs numérotés de bas en haut · un rond noir = une case à percer (fil de contraste sur les Brother, à vérifier selon la machine).</p>${svgCarte()}`;
+    window.print();
+  };
+  $('png').onclick = () => {
+    const c = 12, cv = document.createElement('canvas'); cv.width = W * c; cv.height = H * c;
+    const x = cv.getContext('2d');
+    for (let y = 0; y < H; y++) for (let i = 0; i < W; i++) { x.fillStyle = g[y][i] ? motif : fond; x.fillRect(i * c, y * c, c, c); }
+    x.strokeStyle = 'rgba(0,0,0,.2)';
+    for (let i = 0; i <= W; i++) { x.beginPath(); x.moveTo(i * c + .5, 0); x.lineTo(i * c + .5, H * c); x.stroke(); }
+    for (let y = 0; y <= H; y++) { x.beginPath(); x.moveTo(0, y * c + .5); x.lineTo(W * c, y * c + .5); x.stroke(); }
+    const a = document.createElement('a'); a.download = (nomCourant || 'motif') + '.png'; a.href = cv.toDataURL('image/png'); a.click();
+  };
+
+  // ---------- calculs ----------
+  const fr = (n, d = 1) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
+  function echantillon() {
+    const m = +$('eM').value, r = +$('eR').value, l = +$('eL').value, h = +$('eH').value;
+    if (!(m > 0 && r > 0 && l > 0 && h > 0)) { $('eRes').textContent = 'Remplissez les quatre cases.'; return; }
+    const M = Math.round(l * m / 10), R = Math.round(h * r / 10);
+    $('eRes').innerHTML = `Monter <b>${M}</b> mailles et tricoter <b>${R}</b> rangs.<br><span style="font-weight:400">Une maille mesure ${fr(100 / m, 2)} mm de large, un rang ${fr(100 / r, 2)} mm de haut.</span>`;
+  }
+  function repartit() {
+    const a = Math.round(+$('aD').value), b = Math.round(+$('aA').value), R = Math.round(+$('aR').value);
+    const el = $('aRes');
+    if (!(a > 0 && b > 0 && R > 0)) { el.textContent = 'Remplissez les trois cases.'; return; }
+    if (a === b) { el.textContent = 'Même largeur au départ et à l\'arrivée : rien à faire !'; return; }
+    const verbe = b > a ? 'augmenter' : 'diminuer', d = Math.abs(b - a);
+    const paires = Math.floor(d / 2), reste = d % 2;
+    if (paires === 0) { el.innerHTML = `Une seule maille d'écart : ${verbe} 1 maille d'un côté, n'importe où sur les ${R} rangs.`; return; }
+    if (paires > R) { el.textContent = `Trop de mailles pour si peu de rangs : il faudrait ${verbe} plus d'une maille de chaque côté à chaque rang.`; return; }
+    const x = Math.floor(R / paires), nGrand = R - paires * x, nPetit = paires - nGrand;
+    let t = `${verbe[0].toUpperCase() + verbe.slice(1)} <b>1</b> maille de chaque côté `;
+    if (nGrand === 0) t += `tous les <b>${x}</b> rangs, <b>${paires}</b> fois.`;
+    else t += `<b>${nPetit}</b> fois tous les <b>${x}</b> rangs, puis <b>${nGrand}</b> fois tous les <b>${x + 1}</b> rangs.`;
+    if (reste) t += `<br><span style="font-weight:400">Le nombre de mailles d'écart est impair : ${verbe} encore 1 maille d'un seul côté.</span>`;
+    el.innerHTML = t;
+  }
+  ['eM', 'eR', 'eL', 'eH'].forEach(i => ($(i).oninput = echantillon));
+  ['aD', 'aA', 'aR'].forEach(i => ($(i).oninput = repartit));
+  echantillon(); repartit();
+
+  // ---------- démarrage ----------
+  let ok = false;
+  try {
+    const s = JSON.parse(localStorage.getItem(CLE));
+    if (s && s.rows) { fond = s.fond || fond; motif = s.motif || motif; nomCourant = s.nom || ''; $('nom').value = nomCourant; $('cFond').value = fond; $('cMotif').value = motif; charge(s.rows, s.W); ok = true; }
+  } catch (e) {}
+  if (!ok) charge(BANDES.lulu.rows.concat(Array(14).fill('.'.repeat(24))).slice(0, 40));
+  remplitBiblio();
+  onResize(() => { dessineGrille(); dessineApercu(); });
+}
+</script>
+</body>
+</html>
