@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le chariot et ses cames · Maille après maille</title>
-<meta name="claude:search" content="Chapitre 4 d'un livre interactif sur les machines à tricoter : le chariot et son chemin de cames. Simulation où l'on fait glisser le chariot sur la fonture : les talons des aiguilles suivent les cames, les aiguilles tricotent ou restent en attente selon leur position A, B, D ou E, le cadran de tension change la taille des mailles, et les rangs raccourcis donnent un talon de chaussette.">
+<meta name="claude:search" content="Chapitre 4 d'un livre interactif sur les machines à tricoter : le chariot et son chemin de cames. Simulation où l'on fait glisser le chariot sur la fonture : les talons des aiguilles suivent les cames, les aiguilles tricotent ou restent en attente selon leur position A, B, D ou E, le cadran de tension change la taille des mailles, et les rangs raccourcis donnent un talon de chaussette. Le dessous du chariot : came de montée, came de maille, chemins pour tricoter, charger et glisser ; la came en V du brevet d'Isaac Lamb (1863).">
 <link rel="stylesheet" href="css/livre.css">
 </head>
 <body>
@@ -51,6 +51,55 @@
 </section>
 
 <section class="band">
+  <div class="wrap">
+    <p class="kicker">Sous le chariot</p>
+    <h2>Le chemin des cames, en détail</h2>
+    <p>Retournez un chariot : dessous, une plaque d'acier porte des pièces en relief, les <em>cames</em>. Entre elles reste un couloir en forme de chevron. Quand le chariot glisse, le talon de chaque aiguille entre dans ce couloir et doit en suivre la forme : l'aiguille avance, puis recule. Les boutons du chariot ne font qu'ouvrir ou fermer des portions de ce couloir.</p>
+    <div class="cols inv" style="margin-top:18px">
+      <div class="sim" style="background:var(--papier)">
+        <canvas id="cames" aria-label="Le dessous du chariot : les talons des aiguilles suivent le couloir des cames ; à côté, la tête d'une aiguille montre ce qui arrive à la maille"></canvas>
+        <div class="ctl">
+          <div class="row" id="camModes" role="radiogroup" aria-label="Chemin suivi par les talons">
+            <button class="btn" data-m="tricot">Tricoter</button>
+            <button class="btn" data-m="charge">Charger</button>
+            <button class="btn" data-m="glisse">Glisser</button>
+            <button class="btn" data-m="horsA">Position A</button>
+          </div>
+          <div class="row">
+            <button class="btn main" id="camPlay">Pause</button>
+            <label class="slider">Tension <input type="range" id="camT" min="0" max="10" step="1" value="6" aria-label="Profondeur de la came de maille"><output id="camTOut">6</output></label>
+          </div>
+        </div>
+        <p class="etape" id="camTxt"></p>
+      </div>
+      <div>
+        <h3>Trois hauteurs qui comptent</h3>
+        <p><b>La hauteur de dégagement.</b> Pour tricoter, l'aiguille doit avancer assez pour que sa vieille maille glisse sur la tige, au-delà du clapet. Les <em>cames de montée</em>, une de chaque côté, la poussent jusque-là.</p>
+        <p><b>La hauteur de prise.</b> Au sommet, le guide-fil du chariot pose le fil devant le crochet ouvert. Si l'aiguille ne monte qu'à mi-hauteur, elle prend le fil sans dégager sa vieille maille : c'est la maille chargée.</p>
+        <p><b>La profondeur de maille.</b> La <em>came de maille</em>, au centre, ramène l'aiguille plus loin que sa place de départ. C'est elle que règle le cadran de tension : plus elle descend, plus le crochet tire de fil sous la barre d'abattage, et plus la maille est longue.</p>
+        <p>Une aiguille en A a son talon trop bas : il passe sous les cames sans les toucher. Une aiguille qu'on laisse « glisser » n'est pas soulevée : elle garde sa maille, et le fil passe devant elle sans être pris.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap cols">
+    <figure class="planche etroite" style="justify-self:center">
+      <img src="img/lamb-1863-cames.png" width="420" height="700" loading="lazy" alt="Dessin de brevet : deux cames en V, ouvertes puis fermées">
+      <figcaption><b>Brevet d'Isaac W. Lamb, n° 39 934, 15 septembre 1863, fig. 4 et 5.</b> La came en V, en deux pièces F et G. Ouverte (fig. 4), elle laisse aux talons un couloir en V, e. Fermée (fig. 5), elle ne présente plus qu'un bord droit : les talons passent sans que l'aiguille bouge. Brevet américain, domaine public.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">1863</p>
+      <h2>Le V d'Isaac Lamb</h2>
+      <p>Ce couloir en chevron n'a presque pas changé depuis le brevet d'Isaac W. Lamb, un jeune homme de Detroit, dans le Michigan, futur pasteur baptiste. Il le décrit ainsi : chaque came est faite de deux pièces, l'une en angle saillant, l'autre en angle creux, et l'espace entre elles forme « un passage en V » pour les talons des aiguilles, qui les fait d'abord avancer, puis reculer.</p>
+      <p>Surtout, Lamb rend la came débrayable : on fait glisser la pièce intérieure pour fermer le V, et les aiguilles ne bougent plus. Sa machine en a deux, une par fonture. Quand le chariot va dans un sens, une seule came travaille, puis l'autre au retour : les deux fontures tricotent ensemble un tube, pour les jambes et les pieds des bas.</p>
+      <p>Cent ans plus tard, les boutons de maille chargée, de maille glissée ou de maintien des machines familiales font la même chose : ils ouvrent, ferment ou abaissent une partie du couloir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap cols">
     <div>
       <h2>Le cadran de tension</h2>
@@ -92,6 +141,8 @@
   <div class="wrap narrow">
     <h2>Sources du chapitre</h2>
     <ul class="src">
+      <li>Les cames en V d'Isaac W. Lamb (« V-shaped passage », came débrayable, une came par fonture) : <a href="https://patents.google.com/patent/US39934A/en">brevet américain n° 39 934 du 15 septembre 1863, Google Patents</a>.</li>
+      <li>Came de montée, came de maille, hauteurs de dégagement et de maille chargée : <a href="https://patents.google.com/patent/US4040274">brevet américain n° 4 040 274, « Knit, tuck and welt cams »</a>, qui décrit les hauteurs de dégagement (« latch clearing »), de maille chargée et de repos ; <a href="https://en.wikipedia.org/wiki/Knitting_machine">Wikipedia, Knitting machine</a>.</li>
       <li>Brother et la machine à tricoter familiale de 1954 : <a href="https://museum.global.brother/guide/zone/2/55?lang=en">Brother Museum, History Zone</a>.</li>
       <li>Positions A, B, D et E des aiguilles sur les machines Brother : <a href="https://alessandrina.com/2015/09/03/brother-kms-punchcards-and-their-use/">alessandrina.com, « Brother KMs: punchcards and their use »</a>.</li>
       <li>Superba et S.I.T. à Mulhouse : <a href="https://www.alsace-histoire.org/netdba/gloeckler-alfred-marcel/">Fédération des sociétés d'histoire et d'archéologie d'Alsace, notice Alfred Gloeckler</a> ; <a href="https://machineknitting.fandom.com/wiki/Superba_main?oldid=4271">Machine Knitting Wiki, Superba</a>.</li>
@@ -307,6 +358,159 @@
   boucle(cv, tick);
   onResize(() => { geo = geometrie(); dessine(); });
   dessine();
+}
+</script>
+<script>
+{
+  const { fit, onResize, boucle, reduce, couleur } = window.Livre;
+  const $ = id => document.getElementById(id);
+  const cv = $('cames');
+  let mode = 'tricot', tens = 6, play = !reduce, off = 0;
+  const TXT = {
+    tricot: "<b>Tricoter.</b> La came de montée pousse l'aiguille jusqu'à la hauteur de dégagement : la vieille maille passe derrière le clapet. Au sommet, le crochet prend le fil. La came de maille la ramène plus bas que le départ : la vieille maille ferme le clapet, passe par-dessus le crochet et tombe. Une maille neuve est faite.",
+    charge: "<b>Charger.</b> Le couloir est coupé à mi-hauteur : l'aiguille ne monte que jusqu'à la hauteur de prise. Le crochet attrape le fil, mais la vieille maille n'a pas dépassé le clapet. En redescendant, l'aiguille garde les deux : la vieille maille et la boucle neuve.",
+    glisse: "<b>Glisser.</b> La came de montée est effacée pour cette aiguille : elle reste en B. Le fil passe devant le crochet sans être pris. La maille reste sur l'aiguille et s'allongera d'un rang.",
+    horsA: "<b>Position A.</b> Le talon est tout au fond, sous les cames : il passe sans rien toucher. L'aiguille ne travaille pas, et sa colonne de mailles reste vide.",
+  };
+  const btns = $('camModes').querySelectorAll('button');
+  const choisir = m => { mode = m; btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.m === m))); btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m))); btns.forEach(b => b.setAttribute('role', 'radio')); $('camTxt').innerHTML = TXT[m]; };
+  btns.forEach(b => b.onclick = () => choisir(b.dataset.m));
+  $('camT').oninput = e => { tens = +e.target.value; $('camTOut').textContent = tens; };
+  $('camPlay').onclick = () => { play = !play; $('camPlay').textContent = play ? 'Pause' : 'Lancer'; };
+  $('camPlay').textContent = play ? 'Pause' : 'Lancer';
+  // hauteur de la tête d'aiguille selon la position u (0..1) dans le chariot ; 0 = B
+  const DEG = 2.0, PRISE = 0.7;
+  const prof = () => -0.4 - tens * 0.07;
+  const sm = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t));
+  function hauteur(u, m) {
+    if (m === 'horsA') return -1.6;
+    if (m === 'glisse') return 0;
+    const top = m === 'tricot' ? DEG : PRISE, d = prof();
+    if (u < 0.12) return 0;
+    if (u < 0.42) return top * sm((u - 0.12) / 0.3);
+    if (u < 0.5) return top;
+    if (u < 0.7) return top + (d - top) * sm((u - 0.5) / 0.2);
+    if (u < 0.8) return d;
+    if (u < 0.92) return d * (1 - sm((u - 0.8) / 0.12));
+    return 0;
+  }
+  // état de la maille pour une aiguille donnée (selon u)
+  function etat(u, m) {
+    const h = hauteur(u, m);
+    let deg = false, pris = false, abattu = false;
+    if (m === 'tricot') { deg = u > 0.3 && u < 0.64; pris = u > 0.46; abattu = u > 0.6; }
+    if (m === 'charge') { pris = u > 0.46; }
+    return { h, deg, pris, abattu };
+  }
+  function dessine() {
+    const W = cv.clientWidth || 560, H = Math.round(W * 0.66);
+    const { ctx } = fit(cv, H, W);
+    const k = W / 600; ctx.save(); ctx.scale(k, k);
+    const encre = couleur('--encre'), doux = couleur('--doux');
+    ctx.fillStyle = couleur('--papier'); ctx.fillRect(0, 0, 600, 396);
+    // —— plaque de cames (gauche) ——
+    const X0 = 20, X1 = 380, YB = 170, S = 42;   // S : pixels par unité de hauteur
+    const yOf = h => YB - h * S;
+    ctx.fillStyle = '#3a3330'; ctx.fillRect(X0, 40, X1 - X0, 214);
+    // couloir : on le dessine comme l'enveloppe des chemins possibles
+    const chemin = (m, w, col) => {
+      ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) { const u = i / 120, x = X0 + u * (X1 - X0); const y = yOf(hauteur(u, m)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    };
+    chemin('tricot', 20, '#6d625c');
+    chemin('charge', 20, '#6d625c');
+    chemin('glisse', 20, '#6d625c');
+    chemin(mode, 4, mode === 'horsA' ? '#8b817b' : '#ff9c92');
+    ctx.fillStyle = '#e8ddd6'; ctx.font = '600 11.5px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('came de montée', X0 + 0.3 * (X1 - X0), 214);
+    ctx.fillText('came de maille', X0 + 0.68 * (X1 - X0), 246);
+    ctx.fillText('guide-fil ▾', X0 + 0.46 * (X1 - X0), 54);
+    // niveaux
+    ctx.textAlign = 'left'; ctx.fillStyle = doux; ctx.font = '600 11px system-ui, sans-serif';
+    [['dégagement', DEG], ['prise', PRISE], ['B', 0], ['maille', prof()], ['A', -1.6]].forEach(([n, h]) => {
+      ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(X0, yOf(h)); ctx.lineTo(X1, yOf(h)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(232,221,214,.75)'; ctx.fillText(n, X0 + 6, yOf(h) - 5);
+    });
+    // talons qui défilent
+    const pas = 30, n = Math.ceil((X1 - X0) / pas) + 1;
+    let suivi = null;
+    for (let i = 0; i < n; i++) {
+      const x = X0 + ((i * pas + off) % (n * pas));
+      if (x > X1) continue;
+      const u = (x - X0) / (X1 - X0);
+      const y = yOf(hauteur(u, mode));
+      const lead = Math.abs(u - ((off / 60) % 1)) < 0.02;
+      ctx.fillStyle = '#d6dae1'; ctx.fillRect(x - 4, y - 6, 8, 12);
+      if (!suivi || Math.abs(u - 0.5) < Math.abs(suivi - 0.5)) {}
+    }
+    // aiguille suivie : celle qui traverse lentement le chariot
+    const us = (off / (X1 - X0) * 0.25) % 1;
+    const xs = X0 + us * (X1 - X0), ys = yOf(hauteur(us, mode));
+    ctx.fillStyle = '#d9302b'; ctx.beginPath(); ctx.arc(xs, ys, 8, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 10px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('1', xs, ys + 3.5);
+    ctx.fillStyle = encre; ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('Le dessous du chariot. Les talons défilent →', X0, 30);
+    ctx.fillText('L\u2019aiguille 1, de près', 440, 30);
+    // —— tête de l'aiguille 1 (droite) ——
+    const h = hauteur(us, mode);
+    const cx = 512, G = 250, SN = 46;            // G : barre d'abattage (repère fixe)
+    const tip = G - 12 - h * SN;                 // haut du crochet
+    const yFil = G - 30;
+    const montee = us < 0.5;
+    // état physique de la vieille maille
+    const deg = mode === 'tricot' && us > 0.3;            // a dépassé le clapet
+    const pris = (mode === 'tricot' || mode === 'charge') && us > 0.46;
+    const abattu = mode === 'tricot' && us > 0.5 && tip + 6 > G;
+    ctx.fillStyle = '#7a6a60'; ctx.fillRect(440, G, 140, 8);
+    ctx.fillStyle = doux; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText('barre', 436, G + 3); ctx.fillText('d\u2019abattage', 436, G + 16);
+    if (mode !== 'horsA' && !pris) {
+      ctx.strokeStyle = '#f0c419'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(444, yFil); ctx.lineTo(580, yFil); ctx.stroke();
+      ctx.fillStyle = '#c99a00'; ctx.fillText('fil', 446, yFil - 6);
+    }
+    // tige et crochet
+    ctx.fillStyle = '#9aa1ad'; ctx.fillRect(cx - 3, tip, 6, 396 - tip);
+    ctx.strokeStyle = '#9aa1ad'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx, tip + 4); ctx.arc(cx + 8, tip + 4, 8, Math.PI, Math.PI * 2.15, false); ctx.stroke();
+    // clapet
+    const yv0 = G - 2;
+    const fermee = mode !== 'glisse' && mode !== 'horsA' && !montee && tip + 30 > yv0 - 4 && !abattu && (deg || mode === 'charge');
+    ctx.strokeStyle = '#c7ccd6'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(cx + 3, tip + 30); fermee ? ctx.lineTo(cx + 15, tip + 8) : ctx.lineTo(cx + 8, tip + 56); ctx.stroke();
+    ctx.fillStyle = '#5b6170'; ctx.beginPath(); ctx.arc(cx + 3, tip + 30, 3, 0, 7); ctx.fill();
+    ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'right';
+    // vieille maille
+    if (mode !== 'horsA') {
+      let yv = Math.max(tip + 8, yv0);
+      if (abattu) yv = 360;
+      ctx.strokeStyle = abattu ? '#7e141c' : '#e04a3f'; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(cx + 2, yv, 14, 6, 0, 0, 7); ctx.stroke();
+      ctx.fillStyle = encre;
+      if (!(mode === 'charge' && tip + 7 > G)) ctx.fillText(abattu ? 'abattue' : 'vieille maille', cx - 18, yv + 4);
+      if (deg && !abattu && yv0 > tip + 56) { ctx.fillStyle = doux; ctx.fillText('derrière le clapet', cx - 18, yv - 12); }
+    }
+    // fil neuf, pris dans le crochet
+    if (pris) {
+      ctx.strokeStyle = '#f0c419'; ctx.lineWidth = 3.5;
+      const yh = tip + 7;
+      if (yh > G) {   // le crochet tire le fil sous la barre : c'est la longueur de la maille
+        ctx.beginPath(); ctx.moveTo(cx - 10, G - 2); ctx.quadraticCurveTo(cx - 6, yh + 6, cx + 4, yh + 4); ctx.quadraticCurveTo(cx + 14, yh + 6, cx + 18, G - 2); ctx.stroke();
+        ctx.fillStyle = '#c99a00'; ctx.textAlign = 'right'; ctx.fillText(mode === 'tricot' ? 'maille neuve' : 'deux boucles', cx - 18, G + 40);
+        if (mode === 'charge') { ctx.fillStyle = doux; ctx.fillText('dans le crochet', cx - 18, G + 54); }
+        if (mode === 'tricot') { ctx.fillStyle = doux; ctx.fillText('tension ' + tens, cx - 18, G + 54); }
+      } else {
+        ctx.beginPath(); ctx.ellipse(cx + 6, yh, 8, 4, 0, 0, 7); ctx.stroke();
+        ctx.fillStyle = '#c99a00'; ctx.textAlign = 'left'; ctx.fillText('fil neuf', cx + 24, yh + 4);
+      }
+    }
+    if (mode === 'horsA') { ctx.fillStyle = doux; ctx.textAlign = 'center'; ctx.fillText('rien ne bouge', cx, G - 40); }
+    ctx.restore();
+  }
+  cv._off = v => { off = v; };
+  choisir('tricot');
+  boucle(cv, dt => { if (play) off += dt * 0.03; dessine(); });
+  onResize(dessine);
 }
 </script>
 </body>
