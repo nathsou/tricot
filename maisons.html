@@ -323,7 +323,7 @@
     const TX = { 3.6: "<b>3,6 mm : le fil fin.</b> Layette, châles, mailles presque invisibles.", 4.5: "<b>4,5 mm : le standard japonais.</b> Celui de presque toutes les Brother à cartes.", 5: "<b>5 mm : l'européenne.</b> Passap, Superba, Singer de Mulhouse. À peine plus large, mais les aiguilles ne s'échangent pas.", 9: "<b>9 mm : la grosse laine.</b> Deux fois moins de mailles pour la même largeur, et un pull en un après-midi." };
     function d() {
       const { ctx, w, h } = fit(cv, 330), mm = w / 78, p = e * mm, n = Math.floor((w - 12) / p), x0 = (w - n * p) / 2;
-      ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, w, h);
       const g = ctx.createLinearGradient(0, 0, 0, 84); g.addColorStop(0, '#c9ced4'); g.addColorStop(1, '#8d949d'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, 84);
       const R = Math.ceil((h - 104) / (p * 0.8)) + 1; tricot(ctx, Array.from({ length: R }, (_, j) => Array.from({ length: n }, (_, i) => ((i + j) % 6 === 0 ? '#f6eee2' : '#d9302b'))), x0, 108, p, p * 0.8);
       for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * p, l = Math.max(2, p * 0.16); ctx.fillStyle = '#6c737c'; ctx.fillRect(x - l, 0, l * 2, 84); ctx.lineCap = 'round'; for (const [c, k] of [['#3c4249', 1.5], ['#eef1f4', 0.9]]) { ctx.strokeStyle = c; ctx.lineWidth = l * k; ctx.beginPath(); ctx.moveTo(x, 6); ctx.lineTo(x, 104); ctx.arc(x + l * 1.1, 104, l * 1.1, Math.PI, 0, true); ctx.stroke(); } }

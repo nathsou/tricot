@@ -267,7 +267,7 @@ void main(){
   /* ---------- caméra qui tourne autour d'un point, au doigt ou à la souris ---------- */
   function orbite(cv, c, lim = {}) {
     const doigts = new Map(), L = Object.assign({ dmin: 4, dmax: 600, pmin: -1.2, pmax: 1.45 }, lim), z = f => { c.d = Math.max(L.dmin, Math.min(L.dmax, c.d * f)); c.libre = true; };
-    cv.style.touchAction = lim.page ? 'pan-y' : 'none';
+    cv.style.touchAction = 'pan-y';
     cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (_) {} doigts.set(e.pointerId, [e.clientX, e.clientY]); });
     cv.addEventListener('pointermove', e => {
       const a = doigts.get(e.pointerId); if (!a) return; doigts.set(e.pointerId, [e.clientX, e.clientY]);

@@ -334,7 +334,7 @@ function drawMachine() {
   mx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const [A, B] = state.pal;
   // fond
-  mx.fillStyle = '#2b1513'; mx.fillRect(0, 0, w, h);
+  mx.fillStyle = '#2a0a10'; mx.fillRect(0, 0, w, h);
   const x0 = sw;
   // tricot qui pend sous la fonture : le dernier rang en haut
   const visible = Math.ceil((h - bedH) / sh) + 1;
@@ -512,7 +512,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
   function dessine() {
     const w0 = c.clientWidth, u = w0 / 26, NL = 7, yS = u * (NL + 1.1), yN = yS + u * 2.6, yT = yN + u * 3.1, H = yT + u * 0.89 * 7;
     const { ctx, w, h } = fit2(c, H);
-    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, w, h);
     const X = i => u * (1 + i), b = ligne(rang), lu = t / 0.38, av = lisse((t - 0.38) / 0.16), pas = (t - 0.56) / 0.36, glisse = lisse((t - 0.92) / 0.08);
     // le support, qui avance d'une ligne à la fin du cycle ; la ligne lue est la dernière visible
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, yS - u * 0.05); ctx.clip();

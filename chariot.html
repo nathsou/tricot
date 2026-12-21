@@ -186,7 +186,7 @@
     const { W, H, sw, x0, unit, yB, gate } = geo;
     const { ctx } = fit(cv, H, W);
     const Yp = p => yB + p * unit;                       // vers le bas = vers l'avant
-    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, W, H);
     // le tricot, sous les dents
     ctx.save(); ctx.beginPath(); ctx.rect(0, gate, W, H - gate); ctx.clip();
     for (let i = 0; i < N; i++) {

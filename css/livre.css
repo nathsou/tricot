@@ -96,7 +96,7 @@ figure{margin:0}
 
 /* les simulations : une platine de machine, l'écran en haut, les commandes dessous */
 .sim{background:#5f0a1c;color:#fff;padding:0}
-.sim canvas{display:block;width:100%;touch-action:none;background:var(--papier)}
+.sim canvas{display:block;width:100%;touch-action:pan-y;background:var(--papier)}
 .sim.nuit canvas{background:#5f0a1c}
 .sim .cap{font:16px/1.5 var(--sans);color:#ffe3e6;margin:0;padding:14px 20px 18px;max-width:none}
 .sim>.ctl{padding:16px 20px 18px;margin:0}

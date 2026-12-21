@@ -165,7 +165,7 @@
   function manche() {
     const p = plan(), { ctx, w, h } = fit($('manche'), 380), sw = Math.min((w - 20) / 152, 6), sh = Math.min((h - 26) / p.r, sw * 0.95), H = Math.floor(p.r * fait);
     $('m0o').textContent = p.a; $('m1o').textContent = p.b; $('mro').textContent = p.r;
-    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, w, h);
     const S = PROJETS.pull.rangs, B = PROJETS.pull.fond; let k = 0, larg = p.a;
     for (let j = 0; j < H; j++) {
       while (k < p.pas.length && p.pas[k] <= j) { k++; larg += 2; }
@@ -191,8 +191,8 @@
   const lis = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   function asm() {
     if (!tex.corps) { tex.corps = toile('c', 84, 100, 8); tex.manche = toile('m', 60, 76, 8); }
-    const p = +$('av').value, { ctx, w, h } = fit($('asm'), Math.max(300, Math.min(470, w0() * 0.46))), e = Math.min(w / 860, h / 430);
-    ctx.fillStyle = '#efe2d0'; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.translate(w / 2, h / 2 + 8 * e); ctx.scale(e, e);
+    const p = +$('av').value, { ctx, w, h } = fit($('asm'), Math.max(300, Math.min(470, w0() * 0.46))), e = Math.min(w / 910, h / 430);
+    ctx.fillStyle = '#fde3e6'; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.translate(w / 2, h / 2 + 8 * e); ctx.scale(e, e);
     const LC = 200, HC = 330, HE = 118, col = 34; // demi-largeurs et hauteurs du corps
     const corps = (dev) => { ctx.beginPath(); ctx.moveTo(-LC / 2, HC / 2); ctx.lineTo(-LC / 2, -HC / 2 + HE); ctx.quadraticCurveTo(-LC / 2 + 4, -HC / 2 + HE * 0.7, -LC / 2 + 16, -HC / 2 + 40); ctx.lineTo(-LC / 2 + 14, -HC / 2 + 22); ctx.lineTo(-col, -HC / 2); ctx.quadraticCurveTo(0, -HC / 2 + (dev ? 52 : 12), col, -HC / 2); ctx.lineTo(LC / 2 - 14, -HC / 2 + 22); ctx.lineTo(LC / 2 - 16, -HC / 2 + 40); ctx.quadraticCurveTo(LC / 2 - 4, -HC / 2 + HE * 0.7, LC / 2, -HC / 2 + HE); ctx.lineTo(LC / 2, HC / 2); ctx.closePath(); };
     const peint = (t, x, y, W, H, sombre) => { ctx.save(); ctx.shadowColor = 'rgba(60,30,10,.35)'; ctx.shadowBlur = 12 * e; ctx.shadowOffsetY = 4 * e; ctx.fillStyle = '#2b5fb4'; ctx.fill(); ctx.restore(); ctx.save(); ctx.clip(); ctx.drawImage(t, x, y, W, H); if (sombre) { ctx.fillStyle = `rgba(10,15,40,${sombre})`; ctx.fillRect(x, y, W, H); } ctx.restore(); ctx.strokeStyle = 'rgba(10,20,50,.55)'; ctx.lineWidth = 1.4; ctx.stroke(); };

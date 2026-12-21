@@ -21,7 +21,9 @@ de chapitre et la navigation s'en déduisent.
 | Annexes | `frise.html`, `sources.html` |
 
 Fichiers communs : `css/livre.css` (thème rouge), `js/livre.js` (navigation et outils de dessin),
-`js/motifs.js` (les motifs relevés sur les tricots).
+`js/motifs.js` (les motifs relevés sur les tricots), `js/tissu.js` (les nappes tricotées des titres, en WebGL),
+`js/lettres.js` et `css/maille.woff2` (l'alphabet en mailles, dessiné dans `outils/police.py`),
+`js/fil3d.js` (les tricots en 3D).
 
 ## Ajouter une machine à la visite guidée
 

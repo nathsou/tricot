@@ -239,7 +239,7 @@
       const c = l / KC, w = l / KW;                       // en mm
       const W = cvG.clientWidth || 420, H = 300;
       const { ctx } = window.Livre.fit(cvG, H, W);
-      ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, W, H);
       const px = Math.min(14, (W - 120) / (w * 5.2));    // pixels par mm, fixe pour la plupart des écrans
       const sw = w * px, sh = c * px, nx = 5, ny = Math.min(9, Math.floor((H - 70) / sh));
       const x0 = 70, y0 = 20;

@@ -118,7 +118,7 @@
           <label class="champ" style="flex:1">Ouvrir <select id="biblio" style="flex:1"></select></label>
         </div>
         <div class="row">
-          <label class="champ" style="flex:1">Nom <input type="text" id="nom" placeholder="Mon motif" style="flex:1"></label>
+          <label class="champ" style="flex:1 1 220px">Nom <input type="text" id="nom" placeholder="Mon motif" style="flex:1"></label>
           <button class="btn main" id="garder">Enregistrer</button>
           <button class="btn" id="jeter" title="Supprimer ce motif enregistré">Supprimer</button>
         </div>
@@ -344,7 +344,7 @@
     const sw = Math.min(22, (Wc - 16) / cols), sh = sw * 0.89;
     const Hc = Math.ceil(rows * sh + 16);
     const { ctx } = fit(cvA, Hc, Wc);
-    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, Wc, Hc);
+    ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, Wc, Hc);
     const x0 = (Wc - cols * sw) / 2, y0 = 8;
     for (let r = 0; r < rows; r++) {
       const y = (H - 1) - ((rows - 1 - r) % H); // rang du motif : le bas de l'aperçu = rang 1
