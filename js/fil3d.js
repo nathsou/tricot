@@ -280,5 +280,30 @@ void main(){
     return () => [c.t[0] + c.d * Math.cos(c.pitch) * Math.sin(c.yaw), c.t[1] + c.d * Math.sin(c.pitch), c.t[2] + c.d * Math.cos(c.pitch) * Math.cos(c.yaw)];
   }
 
-  window.Fil3D = { Scene, tricot3d, Geo, MAT, hex, courbe, orbite, place, mul, ID };
+  /* ---------- une petite vitrine : un objet qu'on tourne du doigt, avec des étiquettes ---------- */
+  function vitrine(cv, o = {}) {
+    const { boucle, reduce } = window.Livre; let S;
+    const boite = document.createElement('div'); boite.className = 'vitrine'; cv.replaceWith(boite); boite.appendChild(cv); cv.style.height = (o.H || 380) + 'px';
+    try { S = new Scene(cv, { ciel: [0.7, 0.64, 0.62], sol: [0.34, 0.2, 0.18], soleil: o.soleil || [-0.5, 0.75, 0.75], dpr: 2 }); }
+    catch (e) { console.warn(e); boite.innerHTML = '<p class="sans3d">Ce navigateur ne sait pas afficher la 3D (WebGL 2).</p>'; return null; }
+    cv.tabIndex = 0; const cam = { t: (o.t || [0, 0, 0]).slice(), yaw: o.yaw || 0, pitch: o.pitch || 0, d: o.d || 12 }, but = { yaw: cam.yaw, pitch: cam.pitch, d: cam.d };
+    const oeil = orbite(cv, cam, { page: true, dmin: 1, dmax: 400, pmin: -1.3, pmax: 1.3, bouge: () => { sale = 2; } }), etiq = []; let sale = 2, liste = [], larg = 0;
+    const V = { S, cam, oeil, montre(l) { liste = l; sale = 2; }, redessine() { sale = 2; }, vers(b) { Object.assign(but, b); cam.libre = false; if (reduce) Object.assign(cam, b); sale = 2; },
+      etiquette(texte, ou, dec) { const d = document.createElement('div'); d.className = dec ? 'etiq loin' : 'etiq'; const tr = dec && document.createElement('i'); if (dec) { tr.className = 'trait'; boite.appendChild(tr); } d.innerHTML = texte; boite.appendChild(d); const e = { d, ou, dec, tr, on: true }; etiq.push(e); return e; }, anime: null };
+    boucle(cv, dt => {
+      dt = Math.min(dt, 50); if (V.anime && V.anime(dt)) sale = 2;
+      if (cv.clientWidth !== larg) { larg = cv.clientWidth; sale = 2; }
+      if (cam.libre) Object.assign(but, { yaw: cam.yaw, pitch: cam.pitch, d: cam.d });
+      else { const k = Math.min(1, dt / 220); for (const q of ['yaw', 'pitch', 'd']) { const e = but[q] - cam[q]; if (Math.abs(e) > 0.002) { cam[q] += e * k; sale = 2; } } }
+      if (!sale) return; sale--;
+      const W = cv.clientWidth, H = cv.clientHeight, D = cam.d, f = Math.max(1, (o.ratio || 1.5) / (W / H)); cam.d *= f; const p = oeil(); cam.d = D;
+      { const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), l = o.soleil || [-0.5, 0.75, 0.75]; S.opt.soleil = [l[0] * c + l[2] * s, l[1], l[2] * c - l[0] * s]; }
+      S.rend(liste, { oeil: p, cible: cam.t, fov: o.fov || 0.5, n: D * 0.1, f: D * f * 4 }, { c: cam.t, r: o.r || D * 0.5 });
+      for (const e of etiq) { const q = e.on && e.ou && S.ecran(e.ou()); e.d.style.opacity = q ? 1 : 0; if (e.tr) e.tr.style.opacity = q ? 1 : 0; if (q && e.dec) { const lx = Math.max(e.d.offsetWidth / 2 + 4, Math.min(W - e.d.offsetWidth / 2 - 4, q[0] + e.dec[0] * W)), ly = Math.max(16, Math.min(H - 16, q[1] + e.dec[1] * H)); e.d.style.transform = `translate(${lx}px,${ly}px) translate(-50%,-50%)`; e.tr.style.width = Math.hypot(lx - q[0], ly - q[1]) + 'px'; e.tr.style.transform = `translate(${q[0]}px,${q[1]}px) rotate(${Math.atan2(ly - q[1], lx - q[0])}rad)`; }
+        else if (q) e.d.style.transform = `translate(${Math.max(e.d.offsetWidth / 2 + 4, Math.min(W - e.d.offsetWidth / 2 - 4, q[0]))}px,${q[1]}px) translate(-50%,-100%)`; }
+    });
+    return V;
+  }
+
+  window.Fil3D = { vitrine, Scene, tricot3d, Geo, MAT, hex, courbe, orbite, place, mul, ID };
 })();
