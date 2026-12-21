@@ -1,7 +1,7 @@
 /* Maille après maille : feuille de style commune. La police « Maille » est tricotée maison (css/maille.woff2). */
 @font-face{font-family:Maille;src:url(maille.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;
-  --rouge:light-dark(#c8102e,#e2304a);--rouge-f:#5f0a1c;--rouge-vif:#e2203c;--rose:#f7a8b4;
+  --rouge:light-dark(#c8102e,#f2505c);--rouge-f:#5f0a1c;--rouge-vif:#e2203c;--rose:#f7a8b4;
   --papier:light-dark(#fffafa,#22060d);--encre:light-dark(#2a0a10,#fdeaec);--doux:light-dark(#74444c,#d9a9b1);
   --panneau:light-dark(#fde3e6,#360b16);--trait:light-dark(#efb9c1,#6b2230);--lien:light-dark(#a80c25,#ff98a6);
   --sapin:#1e3c35;--or:#e2a93b;--bleu:#2453a6;--creme:#f6eee4;

@@ -39,7 +39,11 @@ figure{margin:0}
     <p class="kicker">Chapitre</p>
     <h1>Du trou à la maille</h1>
     <p class="lede">Sur une machine à cartes perforées, chaque trou dit à une aiguille : « prends l'autre fil ». Perce la carte, lance le chariot et regarde le jacquard pousser sous la fonture, rang après rang.</p>
+  </div>
+</header>
 
+<section class="band">
+  <div class="wrap">
     <div class="atelier">
       <div>
         <div class="carte">
@@ -57,9 +61,9 @@ figure{margin:0}
         <div class="stats" id="stats"></div>
         <div class="ctl">
           <div class="row">
-            <button class="main" id="play">Tricoter</button>
-            <button id="step">Un rang</button>
-            <button id="reset">Recommencer</button>
+            <button class="btn main" id="play">Tricoter</button>
+            <button class="btn" id="step">Un rang</button>
+            <button class="btn" id="reset">Recommencer</button>
             <div class="seg" role="radiogroup" aria-label="Côté du tricot">
               <input type="radio" name="vue" id="vEnd" value="endroit" checked><label for="vEnd">Endroit</label>
               <input type="radio" name="vue" id="vEnv" value="envers"><label for="vEnv">Envers</label>
@@ -68,25 +72,25 @@ figure{margin:0}
           <div class="row" id="presets"><span class="lbl">Motif :</span></div>
           <div class="row">
             <span class="lbl">Fils :</span>
-            <button id="palPull">Pull bleu</button>
-            <button id="palEch">Écharpe verte</button>
-            <button id="palLulu">Bonnet rouge</button>
+            <button class="btn" id="palPull">Pull bleu</button>
+            <button class="btn" id="palEch">Écharpe verte</button>
+            <button class="btn" id="palLulu">Bonnet rouge</button>
             <input type="color" id="colA" aria-label="Fil de fond" value="#2b5fb4">
             <input type="color" id="colB" aria-label="Fil de contraste" value="#f4f4ef">
           </div>
           <div class="row">
             <span class="lbl">Carte :</span>
-            <button id="mirror">Miroir</button>
-            <button id="invert">Inverser</button>
-            <button id="addRow">+ 1 ligne</button>
-            <button id="delRow">− 1 ligne</button>
-            <button id="clear">Carte vierge</button>
+            <button class="btn" id="mirror">Miroir</button>
+            <button class="btn" id="invert">Inverser</button>
+            <button class="btn" id="addRow">+ 1 ligne</button>
+            <button class="btn" id="delRow">− 1 ligne</button>
+            <button class="btn" id="clear">Carte vierge</button>
           </div>
         </div>
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <section class="band">
   <div class="wrap">
@@ -453,7 +457,7 @@ function loadMotif(k) {
   warned = longestFloat() > 12;
   say(TIPS[k]); changed();
 }
-$('presets').insertAdjacentHTML('beforeend', Object.entries(MOTIFS).map(([k, m]) => `<button data-k="${k}" aria-pressed="false">${m.nom}</button>`).join(''));
+$('presets').insertAdjacentHTML('beforeend', Object.entries(MOTIFS).map(([k, m]) => `<button class="btn" data-k="${k}" aria-pressed="false">${m.nom}</button>`).join(''));
 $('presets').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.k; if (k) loadMotif(k); });
 
 function setPal(p) { state.pal = p.slice(); $('colA').value = p[0]; $('colB').value = p[1]; fabric.forEach(r => (r.c = p[1])); changed(); }
