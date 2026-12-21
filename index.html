@@ -9,11 +9,10 @@
 <link rel="stylesheet" href="css/livre.css">
 <style>
 .couv{background:#8c0a20;color:#fff}
-.mot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);padding:clamp(26px,4vw,70px) var(--d) clamp(40px,6vw,90px) var(--g);align-items:center;max-width:1700px}
-.mot h2{font-size:clamp(38px,6vw,96px);color:#fff;margin-bottom:.35em}
+.mot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,90px);padding:clamp(26px,4vw,70px) var(--d) clamp(40px,6vw,90px) var(--g);align-items:center;}
+.mot h2{font-size:clamp(32px,3.6vw,52px);color:#fff;margin-bottom:.35em}
 .mot .dedi p{font-size:clamp(20px,1.8vw,28px);line-height:1.5;max-width:40ch;text-wrap:pretty}
-.mot .sig{font:400 clamp(28px,3vw,46px)/1.2 var(--maille)!important;text-transform:uppercase;color:#f7a8b4;margin:.8em 0 0}
-.mot figure{outline:2px dashed #f7a8b4;outline-offset:10px;margin:10px}
+.mot .sig{font:italic 700 clamp(24px,2vw,30px)/1.3 var(--serif)!important;color:#fff;margin:.8em 0 0}
 .mot img{display:block;width:100%;height:auto}
 .sous{font:400 clamp(22px,2.4vw,36px)/1.35 var(--serif);max-width:none;margin:0;padding:clamp(18px,2.4vw,34px) var(--d) clamp(18px,2.4vw,34px) var(--g);background:#5f0a1c;text-wrap:balance}
 #sommaire{padding-bottom:clamp(26px,3vw,46px)}
@@ -50,8 +49,8 @@
   <div class="wrap">
     <h2>Comment lire ce livre</h2>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Dans l'ordre ou au hasard</h3><p>Les chapitres se suivent, de la maille toute seule jusqu'aux machines de la maison, mais chacun tient debout sans les autres. En haut de chaque page, la rangée d'aiguilles mène à tous les chapitres.</p></div>
-      <div class="step"><b>2</b><h3>Tout se touche</h3><p>Les boutons rouges lancent les animations. Les curseurs font avancer les mécanismes pas à pas, pour voir ce qui va trop vite en vrai. Même les titres : touche-les, ils ondulent.</p></div>
+      <div class="step"><b>1</b><h3>Dans l'ordre ou au hasard</h3><p>Les chapitres se suivent, de la maille toute seule jusqu'aux machines de la maison, mais chacun tient debout sans les autres. En haut de chaque page, le bouton « Sommaire » mène à tous les chapitres.</p></div>
+      <div class="step"><b>2</b><h3>Tout se touche</h3><p>Les boutons rouges lancent les animations. Les curseurs font avancer les mécanismes pas à pas, pour voir ce qui va trop vite en vrai.</p></div>
       <div class="step"><b>3</b><h3>Des faits vérifiés</h3><p>Les dates et les anecdotes viennent de musées, d'archives et d'ouvrages d'histoire. Quand les sources ne s'accordent pas, le texte le dit. Tout est listé à la fin.</p></div>
     </div>
   </div>
@@ -70,22 +69,21 @@
 <script src="js/livre.js"></script>
 <script>
 {
-  const { sommaire, laineSommaire, LAINES } = window.Livre, T = window.Tissu, M = window.TRICOT.MOTIFS;
+  const { sommaire, LAINES } = window.Livre, T = window.Tissu, M = window.TRICOT.MOTIFS;
   const toc = document.getElementById('toc');
-  toc.innerHTML = sommaire(); laineSommaire(toc);
+  toc.innerHTML = sommaire();
 
   // La couverture : le titre tricoté en grand, et l'écharpe de Lulu sur le côté.
   const R = LAINES[0].fond, B = '#fff4f3', P = '#f7a8b4', V = '#1e3c35', E = '#ece6d6';
   const MOTS = ['MAILLE', 'APRÈS', 'MAILLE'], cv = document.getElementById('tricot');
   T.Tissu(cv, {
-    amp: 1,
     maille: w => (w > 760 ? Math.min(w / 112, (innerHeight - 110) / 0.86 / 74) : w / 73),
     dessin(cols, cell, w) {
       const grand = w > 760, haut = Math.max(74, Math.ceil((innerHeight - 110) / cell / 0.86)), g = T.nappe(cols, haut, R);
       const pile = [M.lulu, M.etoiles, M.sapins].map(m => m.grid), rangs = [];
       const file = (fond, dessin) => { const l = []; pile.forEach(m => { l.push(...m.map(r => r.map(v => (v ? dessin : fond)))); l.push(...T.nappe(24, 2, fond), Array(24).fill(dessin), ...T.nappe(24, 2, fond)); }); return l; };
       if (grand) {
-        const gauche = w >= 1180 ? Math.round((118 + 0.03 * w) / cell) : 4, x0 = gauche + 74, F = file(V, E);
+        const gauche = Math.max(4, Math.round(parseFloat(getComputedStyle(document.querySelector('.sous')).paddingLeft) / cell)), x0 = gauche + 74, F = file(V, E);
         const y0 = 7 + Math.max(0, Math.round((haut - 74) / 2));
         MOTS.forEach((m, k) => T.ecris(g, m, gauche, y0 + k * 23, k === 1 ? P : B, 2));
         for (let y = 0; y < haut; y++) for (let x = x0; x < cols; x++) g[y][x] = x < x0 + 2 ? B : F[(y + F.length - 3) % F.length][(x - x0 - 2) % 24];

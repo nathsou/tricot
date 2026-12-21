@@ -10,7 +10,7 @@
 .temps{background:#2a0a10;padding:0;overflow:hidden}
 .temps canvas{display:block;width:100%;cursor:pointer;touch-action:pan-y}
 .carte{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;background:var(--panneau);padding:22px 24px;margin-top:16px;min-height:210px}
-.carte .an{font:400 clamp(44px,6vw,86px)/1 var(--maille);color:var(--rouge);text-transform:uppercase;grid-row:span 3}
+.carte .an{font:700 clamp(32px,3vw,42px)/1.1 var(--serif);color:var(--rouge);grid-row:span 3}
 .carte h3{font-size:24px;margin:2px 0 0}
 .carte p{margin:0}
 .tag{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#fff;margin-right:8px}
@@ -19,9 +19,9 @@
 .filtres .btn{min-height:38px;font-size:14px}
 .filtres .btn i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 ol.liste{list-style:none;padding:0;margin:40px 0 0}
-ol.liste li{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,400px);gap:0 clamp(24px,3.4vw,60px);padding:30px 0;border-top:2px dashed var(--trait);align-items:start}
+ol.liste li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,300px);gap:0 clamp(24px,3.4vw,60px);padding:30px 0;border-top:1px solid var(--trait);align-items:start}
 ol.liste li[hidden]{display:none}
-ol.liste .a{font:400 clamp(38px,4.6vw,66px)/1.02 var(--maille);color:var(--c,var(--rouge));text-transform:uppercase}
+ol.liste .a{font:700 clamp(24px,2vw,30px)/1.15 var(--serif);color:var(--rouge)}
 ol.liste h3{font-size:1.3em;margin:2px 0 .35em}
 ol.liste p{margin:0 0 .4em}
 ol.liste img{display:block;width:100%;max-height:320px;object-fit:cover;object-position:50% 25%}
@@ -91,8 +91,6 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
 </main>
 
 <script src="js/motifs.js"></script>
-<script src="js/lettres.js"></script>
-<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {

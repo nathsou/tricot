@@ -39,91 +39,18 @@
   const page = (location.pathname.split('/').pop() || 'index.html');
   const i = CHAPITRES.findIndex(c => c.f === page);
 
-  /* ---------- habillage : tout le livre est tricoté ---------- */
-  // Un jeu de laines par partie : fond du tricot, lettres, second dessin, fond uni sous le tricot.
-  const LAINES = [
-    { fond: '#c8102e', lettre: '#fff4f3', dessin: '#f7a8b4', uni: '#8c0a20' },
-    { fond: '#5f0a1c', lettre: '#fbb9c3', dessin: '#d8213c', uni: '#3d0511' },
-    { fond: '#1e3c35', lettre: '#f3ecdc', dessin: '#d8213c', uni: '#122822' },
-    { fond: '#f2a3b0', lettre: '#a30b24', dessin: '#fff4f3', uni: '#a30b24' },
-    { fond: '#f6eee4', lettre: '#c8102e', dessin: '#1e3c35', uni: '#8c0a20' },
-  ];
-  PARTIES.forEach((p, k) => (p.laine = LAINES[k]));
-  const MOTIF = { 'maille.html': 'etoiles', 'lee.html': 'losanges', 'clapet.html': 'zigzag', 'maisons.html': 'sapins', 'chariot.html': 'zigzag', 'points.html': 'losanges', 'fontures.html': 'etoiles', 'cartes.html': 'rennes', 'machine3d.html': 'lulu', 'tricots.html': 'lulu', 'ouvrage.html': 'sapins', 'entretien.html': 'etoiles', 'atelier.html': 'rennes', 'frise.html': 'sapins', 'sources.html': 'etoiles' };
+  // La laine de la couverture : fond du tricot et lettres.
+  const LAINES = [{ fond: '#c8102e', lettre: '#fff4f3' }];
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
-  const gouttiere = () => { const s = document.querySelector('.hero .wrap, .couv .wrap'); return s ? s.getBoundingClientRect().left + parseFloat(getComputedStyle(s).paddingLeft) : 20; };
-
-  /* Un titre tricoté : lettres à gauche, motif répété à droite (ou dessous sur un téléphone). */
-  function titreTricote(cv, texte, laine, motif, plus) {
-    const T = window.Tissu;
-    return T.Tissu(cv, Object.assign({
-      maille: w => Math.max(5.5, Math.min(15, w / 112)),
-      dessin(cols, cell, w) {
-        const large = w > 760, g = Math.max(2, Math.round((plus && plus.g !== undefined ? plus.g : gouttiere()) / cell)), lp = large ? 24 : 0;
-        let max = cols - g - (large ? lp + 8 : 2);
-        const lignes = T.coupe(texte, max), long = Math.max(...lignes.map(T.large));
-        if (long > max && !large) { cell = w / (long + g + 2); cols = Math.ceil(w / cell); }
-        const grand = window.TRICOT.MOTIFS[motif].grid.length;
-        const haut = 6, n = Math.max(haut + lignes.length * 12 + 2, large ? grand + 8 : 0), r = T.nappe(cols, n, laine.fond);
-        const y0 = haut + Math.max(0, Math.round((n - haut - lignes.length * 12 - 1) / 2));
-        lignes.forEach((l, j) => T.ecris(r, l, g, y0 + j * 12, laine.lettre));
-        if (large) {
-          const d = Math.max(g + long + 6, cols - 48 - Math.max(0, Math.round((cols - 112) / 2))), m = window.TRICOT.MOTIFS[motif].grid, pas = m.length + 3;
-          const dec = Math.max(0, Math.round((n - m.length) / 2)) % pas;
-          for (let y = 0; y < n; y++) for (let x = d; x < cols; x++) { const row = m[(y - dec + pas * 4) % pas]; if (row && row[(x - d) % 24]) r[y][x] = laine.dessin; }
-        } else r.push(...T.bande(cols, motif, laine.fond, laine.dessin), ...T.nappe(cols, 2, laine.fond));
-        const a = laine.lettre, f = laine.fond;
-        r.push(T.nappe(cols, 1, a)[0], ...[0, 1].map(k => Array.from({ length: cols }, (_, i) => ((i + k) % 2 ? a : f))), T.nappe(cols, 1, a)[0], ...T.nappe(cols, 2, f));
-        return { rangs: r, cell };
-      },
-    }, plus));
-  }
-
-  // Une petite tuile de tricot, à répéter en fond : lignes de chaînes, un caractère par maille.
-  function tuile(lignes, cols, cell) {
-    const c = document.createElement('canvas'), q = 2, w = lignes[0].length * cell, h = lignes.length * cell * 0.86;
-    c.width = Math.round(w * q); c.height = Math.round(h * q);
-    const x = c.getContext('2d'); x.setTransform(c.width / w, 0, 0, c.height / h, 0, 0);
-    x.fillStyle = shade(Object.values(cols)[0], -0.35); x.fillRect(0, 0, w, h);
-    const R = lignes.map(l => [...l].map(k => cols[k])), n = R[0].length;
-    tricot(x, [R[R.length - 1], ...R, R[0]].map(r => [r[n - 1], ...r, r[0]]), -cell, -cell * 0.86, cell, cell * 0.86);
-    return { url: `url(${c.toDataURL()})`, w, h };
-  }
-  const enHex = c => { const m = c.match(/[\d.]+/g); return m && (m.length < 4 || +m[3]) ? '#' + m.slice(0, 3).map(v => Math.round(+v).toString(16).padStart(2, '0')).join('') : null; };
-  const FONDU = ['aaaaaaaa', 'aaabaaab', 'aabbbabb', 'abababab', 'babababa', 'bbabbbab', 'bbbabbba', 'bbbbbbbb'];
-  // Entre deux sections de couleurs différentes : quelques rangs de jacquard qui passent d'une laine à l'autre.
-  function coutures() {
-    document.querySelectorAll('.couture').forEach(e => e.remove());
-    const papier = enHex(couleur('--papier')), fond = e => enHex(getComputedStyle(e).backgroundColor) || papier;
-    const S = [...document.querySelectorAll('main>.band, body>.band:not(.hero)')];
-    S.forEach((s, k) => {
-      if (!k) return;
-      const a = fond(S[k - 1]), b = fond(s);
-      if (s.previousElementSibling !== S[k - 1] && s.parentNode === S[k - 1].parentNode) return;
-      if (a === b) { s.classList.add('meme'); return; }
-      const d = el('div', 'couture'), c = 10, h = 9, x = (u, v, p) => p.map(([i, j]) => `${(u + i) * c} ${((v + j) * h).toFixed(1)}`).join('L');
-      // chaque maille est le même V que celui des lettres
-      const V = FONDU.map((l, v) => [...l].map((k, u) => (k === 'b' ? `M${x(u, v, [[0.01, -0.13], [0.48, 0.4], [0.48, 1.18], [0.01, 0.66]])}ZM${x(u, v, [[0.99, -0.13], [0.99, 0.66], [0.52, 1.18], [0.52, 0.4]])}Z` : '')).join('')).join('');
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="${FONDU.length * h + 4}"><path fill="${b}" d="${V}"/></svg>`;
-      d.setAttribute('aria-hidden', 'true');
-      d.style.cssText = `background:${a} url("data:image/svg+xml,${encodeURIComponent(svg)}") 50% 0;height:${FONDU.length * h + 4}px`;
-      s.before(d);
-    });
-  }
-
-  /* Le sommaire : une grande écharpe rayée, une rayure par chapitre. */
   function sommaire() {
-    return PARTIES.map((p, k) => {
-      const l = p.laine;
-      return `<section class="part" style="--f:${l.fond};--l:${l.lettre};--u:${l.uni}"><header><b>${p.annexe ? '✻' : ROMAIN[k]}</b><h3>${p.t}</h3><p>${p.s}</p></header><ol>` +
-        p.ch.map(c => `<li><a href="${c.f}"${c.f === page ? ' aria-current="page"' : ''}><i>${c.n || '·'}</i><span><b>${c.t}</b><small>${c.s}</small></span></a></li>`).join('') + '</ol></section>';
-    }).join('');
+    return PARTIES.map((p, k) => `<section class="part"><h3>${p.annexe ? '' : `<small>Partie ${ROMAIN[k]}</small>`}${p.t}</h3><ol>` +
+      p.ch.map(c => `<li><a href="${c.f}"${c.f === page ? ' aria-current="page"' : ''}><i>${c.n || ''}</i><span><b>${c.t}</b><small>${c.s}</small></span></a></li>`).join('') + '</ol></section>').join('');
   }
-  function laineSommaire(root) {
-    root.querySelectorAll('.part').forEach((s, k) => {
-      const t = tuile(['aa', 'aa'], { a: LAINES[k].fond }, 11);
-      s.style.setProperty('--tuile', t.url); s.style.setProperty('--tw', t.w + 'px ' + t.h + 'px');
-    });
+
+  // Deux sections de suite sur le même fond : une seule marge entre elles.
+  function marges() {
+    const S = [...document.querySelectorAll('main>.band, body>.band:not(.hero)')], fond = e => getComputedStyle(e).backgroundColor;
+    S.forEach((s, k) => s.classList.toggle('meme', k > 0 && s.previousElementSibling === S[k - 1] && fond(S[k - 1]) === fond(s)));
   }
 
   // Les espaces du français : pas de guillemet ni de point d'exclamation tout seul en début de ligne.
@@ -134,95 +61,28 @@
 
   function barres() {
     espaces();
-    const doc = document.documentElement;
-    // La barre du haut est une fonture : une aiguille par chapitre, et un chariot qui avance avec la lecture.
-    const top = el('nav', 'topbar');
+    const top = el('nav', 'topbar', `<a class="titre" href="index.html">${TITRE}</a><button type="button" class="menu">Sommaire</button>`);
     top.setAttribute('aria-label', 'Livre');
-    top.innerHTML = `<a class="titre" href="index.html">${TITRE}</a><div class="lit">` +
-      CHAPITRES.map((c, k) => `<a href="${c.f}" aria-label="${c.lib} : ${c.t}"${k === i ? ' aria-current="page"' : ''}><i><svg viewBox="0 0 12 40" aria-hidden="true"><path d="M6 40V9.500C6 4 10.500 3 10.500 7.200c0 1.800-1 2.600-2 2.800M6 19l-3.800 5.500"/></svg></i><span><small>${c.lib}</small>${c.t}</span></a>`).join('') +
-      '</div><button type="button" class="menu">Sommaire</button><div class="guide"><i></i></div>';
     document.body.prepend(top);
     const dlg = el('dialog', 'tiroir', `<form method="dialog"><button class="btn">Fermer</button></form><div class="toc">${sommaire()}</div>`);
     dlg.setAttribute('aria-label', 'Sommaire');
     document.body.append(dlg);
-    let pret = false;
-    top.querySelector('.menu').addEventListener('click', () => { if (!pret) { laineSommaire(dlg); pret = true; } dlg.showModal(); });
+    top.querySelector('.menu').addEventListener('click', () => dlg.showModal());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-
     if (i >= 0) {
-      const c = CHAPITRES[i], hero = document.querySelector('.hero'), h1 = hero.querySelector('h1'), k = hero.querySelector('.kicker');
-      hero.style.setProperty('--uni', c.partie.laine.uni);
-      if (k) k.innerHTML = `<b>${c.n || '✻'}</b><span>${c.n ? `Partie ${c.pn} · ${c.partie.t}` : 'Annexe'}${k.dataset.plus ? '<br>' + k.dataset.plus : ''}</span>`;
-      const cv = el('canvas', 'nappe'); cv.setAttribute('aria-hidden', 'true');
-      hero.prepend(cv);
-      titreTricote(cv, h1.textContent, c.partie.laine, MOTIF[c.f]);
-      h1.classList.add('cache-lu');
-      suite(c);
+      const c = CHAPITRES[i], k = document.querySelector('.hero .kicker');
+      if (k) k.textContent = (c.n ? `Chapitre ${c.n} · ${c.partie.t}` : 'Annexe') + (k.dataset.plus ? ' · ' + k.dataset.plus : '');
+      suite();
     }
-    coutures();
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', coutures);
-    regle(doc, top);
+    marges();
   }
 
   function suite() {
     const prev = CHAPITRES[i - 1], next = CHAPITRES[i + 1], foot = el('nav', 'fin');
     foot.setAttribute('aria-label', 'Chapitres');
-    const l = next ? next.partie.laine : LAINES[0];
-    foot.style.setProperty('--uni', l.uni);
-    foot.innerHTML = `<a class="suivant" href="${next ? next.f : 'index.html'}"><canvas class="nappe" aria-hidden="true"></canvas><span class="pied"><small>${next ? 'Rang suivant · ' + next.lib : 'Dernier rang'}</small><b>${next ? next.s : 'Revenir à la couverture'}</b><span class="cache-lu">${next ? next.t : ''}</span><i aria-hidden="true">→</i></span></a>` +
-      `<a class="precedent" href="${prev ? prev.f : 'index.html'}">← ${prev ? prev.lib + ' : ' + prev.t : 'La couverture'}</a>`;
+    foot.innerHTML = `<a class="precedent" href="${prev ? prev.f : 'index.html'}"><small>${prev ? 'Précédent' : 'Retour'}</small>${prev ? prev.t : 'La couverture'}</a>` +
+      `<a class="suivant" href="${next ? next.f : 'index.html'}"><small>${next ? 'Suivant' : 'Fin du livre'}</small>${next ? next.t : 'Revenir à la couverture'}</a>`;
     document.body.append(foot);
-    // On ne tricote la suite qu'en approchant du bas de la page.
-    const cv = foot.querySelector('canvas');
-    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); titreTricote(cv, next ? next.t : 'Rabattre les mailles', l, next ? MOTIF[next.f] : 'lulu', { zone: foot.querySelector('.suivant') }); } }, { rootMargin: '300px' }).observe(foot);
-  }
-
-  /* L'écharpe de lecture : elle sort de la fonture et s'allonge à mesure qu'on descend dans la page. */
-  function regle(doc, top) {
-    const guide = top.querySelector('.guide i'), larg = matchMedia('(min-width: 1180px)');
-    let rail = null, bout, cv, RH = 0, marques = [];
-    const cell = 3, E = window.TRICOT && window.TRICOT.PROJETS.echarpe;
-    function peinsRail() {
-      const H = innerHeight - 56, n = Math.ceil(H / (cell * 0.86)), q = Math.min(2, devicePixelRatio || 1) * 1.5;
-      cv.width = 72 * q; cv.height = Math.round(H * q); cv.style.height = H + 'px';
-      const x = cv.getContext('2d'); x.setTransform(q, 0, 0, q, 0, 0);
-      const R = Array.from({ length: n }, (_, j) => { const r = E.rangs[j % E.rangs.length]; return r.r.map(v => (v ? r.c : E.fond)); }).reverse();
-      tricot(x, R, 0, H - n * cell * 0.86, cell, cell * 0.86);
-      RH = H;
-    }
-    function monte() {
-      rail = el('aside', 'rail', '<div class="ech"><canvas></canvas><div class="franges"></div></div><nav aria-label="Dans ce chapitre"></nav><output aria-hidden="true"></output>');
-      document.body.append(rail);
-      cv = rail.querySelector('canvas'); bout = rail.querySelector('output');
-      marques = [...document.querySelectorAll('main h2')].map((h, k) => {
-        if (!h.id) h.id = 's' + (k + 1);
-        const a = el('a', '', `<span>${h.textContent}</span>`); a.href = '#' + h.id; a.setAttribute('aria-label', h.textContent);
-        rail.querySelector('nav').append(a); return { h, a };
-      });
-      peinsRail();
-    }
-    let prevu = 0;
-    function place() {
-      prevu = 0;
-      const total = Math.max(1, doc.scrollHeight - innerHeight), p = Math.min(1, scrollY / total);
-      guide.style.transform = `translateX(${p * (guide.parentElement.clientWidth - guide.offsetWidth)}px)`;
-      if (!larg.matches || !E) { if (rail) rail.hidden = true; return; }
-      if (!rail) monte();
-      rail.hidden = false;
-      const H = innerHeight - 56, u = H - 90;
-      rail.querySelector('.ech').style.transform = `translateY(${-RH + 14 + p * u}px)`;
-      bout.style.transform = `translateY(${44 + p * u}px)`;
-      bout.textContent = Math.round(p * u / cell / 0.86);
-      marques.forEach(m => {
-        const y = Math.min(1, Math.max(0, (m.h.getBoundingClientRect().top + scrollY - 90) / total));
-        m.a.style.top = 14 + y * u + 'px'; m.a.classList.toggle('lu', y <= p + 0.002);
-      });
-    }
-    const demande = () => { if (!prevu) prevu = requestAnimationFrame(place); };
-    addEventListener('scroll', demande, { passive: true });
-    addEventListener('resize', () => { if (rail && larg.matches && Math.abs(RH - innerHeight + 56) > 2) peinsRail(); demande(); });
-    new ResizeObserver(demande).observe(document.body);
-    place();
   }
 
   /* ---------- outils de dessin ---------- */
@@ -397,6 +257,6 @@
     g.forEach((r, y) => r.forEach((v, x) => { if (v) s.fillRect(x - 2, y + 1, 1, 1); }));
   }
 
-  window.Livre = { PARTIES, CHAPITRES, TITRE, tricot, reduce, shade, vee, bump, fit, onResize, boucle, luluSprite, couleur, LAINES, titreTricote, tuile, sommaire, laineSommaire };
+  window.Livre = { PARTIES, CHAPITRES, TITRE, tricot, reduce, shade, vee, bump, fit, onResize, boucle, luluSprite, couleur, LAINES, sommaire };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', barres); else barres();
 })();

@@ -9,9 +9,9 @@
 <style>
 .salle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:26px}
 @media (max-width:860px){.salle{grid-template-columns:1fr}}
-.vitrine{position:relative;overflow:hidden;background:#2a0a10;box-shadow:0 10px 30px rgba(43,21,19,.25)}
+.vitrine{position:relative;overflow:hidden;background:#2a0a10}
 .vitrine img{display:block;width:100%;height:auto}
-.pt{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--rouge);color:#fff;font:400 14px/1 var(--maille);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);padding:0}
+.pt{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--rouge);color:#fff;font:700 15px/1 var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);padding:0}
 .pt::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;opacity:0;animation:pouls 2.4s infinite}
 .pt[aria-pressed=true]{background:#fff;color:var(--rouge);border-color:var(--rouge)}
 @keyframes pouls{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
@@ -19,8 +19,8 @@
 .bulle{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(27,19,17,.92);color:#f3e9e1;padding:12px 16px;font:16px/1.45 var(--serif)}
 .bulle b{font-family:var(--sans);color:#ffb3a8}
 .bulle[hidden]{display:none}
-.cartel{border-top:2px dashed var(--rouge);padding:20px 22px;box-shadow:0 1px 0 var(--trait),0 8px 22px rgba(43,21,19,.08);font-family:var(--sans)}
-.cartel .inv{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+.cartel{border-top:1px solid var(--trait);padding:20px 22px;font-family:var(--sans)}
+.cartel .inv{font:700 12px/1 var(--sans);color:var(--doux)}
 .cartel h3{font:700 26px/1.15 var(--serif);margin:.35em 0 .1em}
 .cartel .sous{color:var(--doux);margin:0 0 14px;font-size:15px}
 .cartel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px}
@@ -156,8 +156,6 @@
 </main>
 
 <script src="js/motifs.js"></script>
-<script src="js/lettres.js"></script>
-<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {

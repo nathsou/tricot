@@ -11,24 +11,19 @@
 @media(max-width:760px){.atelier{grid-template-columns:minmax(0,1fr)}}
 .carte{background:var(--rouge-f);padding:12px}
 .carte canvas{display:block;width:100%;touch-action:none;cursor:crosshair;}
-.hero .cap{font:14px/1.45 var(--sans);color:#ffe3e6;margin:8px 2px 0}
 .machine{background:#2a0a10;padding:12px}
 .machine canvas{display:block;width:100%;}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctl{margin-top:14px;display:grid;gap:10px}
-.hero button,.seg label{font:700 16px/1.1 var(--sans);min-height:46px;padding:0 18px;border:0;border-radius:3px;background:#fff;color:#5f0a1c;cursor:pointer;box-shadow:0 4px 0 #d9b9be}
-.hero button:hover{background:#ffe3e6}
-.hero button.main,.hero button[aria-pressed=true]{background:#e2203c;color:#fff;box-shadow:0 4px 0 #9b0d23}
-.hero button[aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 #9b0d23}
+.seg label{font:700 16px/1.1 var(--sans);min-height:44px;padding:0 16px;border:1px solid var(--trait);border-radius:4px;background:light-dark(#fff,#2f0a14);cursor:pointer}
 .seg{display:inline-flex}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{border:0;display:inline-flex;align-items:center}
-.seg input:checked+label{background:#e2203c;color:#fff;box-shadow:0 1px 0 #9b0d23;transform:translateY(3px)}
-.hero .lbl{color:#ffe3e6}
-input[type=color]{width:44px;height:44px;border:2px solid rgba(255,255,255,.35);border-radius:50%;padding:2px;background:none;cursor:pointer}
-.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:15px/1.4 var(--sans);color:#ffe3e6;margin-top:10px}
-.stats b{color:#fff;font-variant-numeric:tabular-nums}
-.warn b{color:#ffd24a}
+.seg label{display:inline-flex;align-items:center}
+.seg input:checked+label{background:#c8102e;border-color:#c8102e;color:#fff}
+input[type=color]{width:44px;height:44px;border:2px solid var(--trait);border-radius:50%;padding:2px;background:none;cursor:pointer}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:15px/1.4 var(--sans);color:var(--doux);margin-top:10px}
+.stats b{color:var(--encre);font-variant-numeric:tabular-nums}
+.warn b{color:var(--rouge)}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px);margin-top:22px}
 .piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
 .piece img,.piece canvas{width:100%;display:block;}
@@ -216,8 +211,6 @@ figure{margin:0}
 </footer>
 
 <script src="js/motifs.js"></script>
-<script src="js/lettres.js"></script>
-<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {

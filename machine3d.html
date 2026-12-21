@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Une machine à tricoter en 3D, dessinée en WebGL, qui tricote pour de vrai l'écharpe de Lulu, le pull ou le bonnet : lecteur de feuille Mylar, sélection des aiguilles, chariot et cames, deux fils, tricot jacquard qui descend rang après rang. On tourne autour, on zoome, on suit le chariot, on regarde l'envers et l'endroit.">
 <link rel="stylesheet" href="css/livre.css">
 <style>
-.scene{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#fff1f1 0%,#fbccd3 55%,#e79aa7 100%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scene{position:relative;overflow:hidden;background:linear-gradient(#fdf3f3,#f6dde0);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .scene canvas{display:block;width:100%;height:min(68vh,640px);min-height:360px;cursor:grab}
 .scene canvas:active{cursor:grabbing}
 .etiq{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;font:700 13px/1.2 var(--sans);color:#fff;background:rgba(43,21,19,.82);padding:5px 9px;border-radius:999px;white-space:nowrap;transition:opacity .2s}
@@ -15,10 +15,9 @@
 .cache .etiq{opacity:0}
 .statut{position:absolute;left:12px;top:12px;font:700 14px/1.3 var(--sans);color:#2a0a10;background:rgba(251,246,238,.9);padding:8px 12px;max-width:calc(100% - 24px)}
 .aide{position:absolute;right:12px;bottom:12px;font:600 12px/1.3 var(--sans);color:#2a0a10;background:rgba(251,246,238,.8);padding:6px 10px;}
-.vues .btn{min-height:38px;font-size:14px}
 .sans3d{padding:40px 24px;text-align:center;font:17px/1.5 var(--sans);color:#2a0a10}
 .champ{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.2 var(--sans);color:var(--doux)}
-.champ select{font:16px var(--sans);padding:7px 9px;border:2px solid var(--trait);background:var(--papier);color:var(--encre)}
+.champ select{font:16px var(--sans);padding:7px 9px;border:1px solid var(--trait);background:var(--papier);color:var(--encre)}
 </style>
 </head>
 <body>
@@ -119,8 +118,6 @@
 </main>
 
 <script src="js/motifs.js"></script>
-<script src="js/lettres.js"></script>
-<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script src="js/fil3d.js"></script>
 <script src="js/cycle-clapet.js"></script>
