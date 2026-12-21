@@ -24,10 +24,15 @@
   function bati(o) {
     if (!V) return; const w = o.w || 1, h = o.h || 0.82, L = o.rangs(), muet = { tube() {} };
     const C3 = tricot3d(L, { w, h, r: 0.158, pas: 20 }, muet).courbes; g.vide();
-    for (const c of C3) for (const p of c.pts) {
+    for (const c of C3) for (let q = 0; q < c.pts.length; q++) {
+      const p = c.pts[q];
       const i = p[0] / w + N / 2; if (o.plis) { const f = Math.max(0, Math.min(N - 1, i - 0.5)), a = Math.floor(f), t = lisse((f - a - 0.25) * 2), z0 = o.plis(0, 0, 0, a)[2], z1 = o.plis(0, 0, 0, Math.min(N - 1, a + 1))[2]; p[2] += z0 + (z1 - z0) * t; }
       if (o.trous) for (let k = 0; k < R; k++) for (let j = 0; j < N; j++) if (ajour[k][j] !== '.') { const cx = (j + 0.5 - N / 2) * w, cy = (k + 0.95 - R / 2) * h, dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 0.01, e = 0.46 * Math.exp(-d * d / 0.55); p[0] += dx / d * e; p[1] += dy / d * e; }
-      if (o.torsade) { const X = p[0] / w, y = p[1] / h + R / 2; let th = 0; for (const c0 of [4, 10.4]) th += Math.PI * lisse((y - c0 + 1.5) / 3); const gr = X < 0 ? -1 : 1, d = Math.abs(X); if (d < 3) { const loc = X - gr * 1.5; p[0] = (loc * (1 - 0.18 * Math.abs(Math.sin(th))) + gr * 1.5 * Math.cos(th)) * w * 0.86; p[2] += 0.3 - gr * Math.sin(th) * 0.55; } else p[0] = gr * (d - 0.42) * w; }
+      if (o.torsade) { // chaque rang file tout droit ; ce sont les colonnes qui changent de place entre deux rangs, trois devant, trois derrière
+        const X = p[0] / w, I = q / 20 - N / 2, y = p[1] / h + R / 2, c0 = c.k < 7 ? 4 : 10, haut = c.k >= c0, D = Math.max(-1, Math.min(1, (y - c0 + 0.5) / 2.6)) * Math.PI / 2, sn = Math.sin(D), cs = Math.cos(D);
+        const dep = 1.5 * (haut ? 1 - sn : 1 + sn), bord = t => lisse((t + 0.12) / 0.24), cote = gr => { const sens = haut ? gr : -gr, loc = X - gr * 1.5, f = sens * 0.55 * cs; return [gr * 1.5 - gr * dep + loc * Math.cos(f) * 0.92, -loc * Math.sin(f) * 0.6, 0.25 + sens * 0.5 * cs]; };
+        const G = cote(-1), E = cote(1), t = bord(I), fin = Math.exp(-Math.max(0, Math.abs(I) - 3) * 0.6), dehors = [X - Math.sign(X) * (0.3 + 0.55 * cs * fin), 0, 0], u = bord(Math.abs(I) - 3);
+        const F = [0, 1, 2].map(i => (G[i] + (E[i] - G[i]) * t) * (1 - u) + dehors[i] * u); p[0] = F[0] * w; p[1] += F[1] * h; p[2] += F[2]; }
     }
     if (o.lien) for (const c of C3) { const n = C3.find(q => q.k === c.k + 1 && q.c === c.c); if (!n) continue; const s = c.k % 2 ? 0 : 1, a = s ? c.pts[c.pts.length - 1] : c.pts[0], b = s ? n.pts[n.pts.length - 1] : n.pts[0], v = s ? 1 : -1, pts = []; for (let q = 0; q <= 14; q++) { const t = q / 14, u = Math.sin(t * Math.PI); pts.push([a[0] + (b[0] - a[0]) * t + v * u * 0.3, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - u * 0.3]); } g.tube(pts, 0.158, c.c, 2, 8); }
     for (const c of C3) g.tube(c.pts, 0.158, c.c, 2, 8);
@@ -39,7 +44,7 @@
     ctx.fillStyle = '#fffaf2'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 ${c * 0.62}px system-ui,sans-serif`;
     L.forEach((r, k) => { for (let i = 0; i < N; i++) for (const f of r) { const q = f.ops[i]; if (q === '-' || q === '.') continue; const y = H - (k + 1) * c; ctx.fillStyle = f.c; ctx.globalAlpha = 0.85; ctx.fillRect(i * c, y, c, c); ctx.globalAlpha = 1; ctx.fillStyle = f.c === B ? '#3a1a16' : '#fff'; if (SY[q]) { ctx.fillText(SY[q], (i + 0.5) * c, y + c * 0.55); vus.add(q); } } });
     ctx.strokeStyle = 'rgba(43,21,19,.35)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i <= N; i++) { ctx.moveTo(i * c, 0); ctx.lineTo(i * c, H); } for (let k = 0; k <= R; k++) { ctx.moveTo(0, k * c); ctx.lineTo(W, k * c); } ctx.stroke();
-    if (o.torsade) { ctx.strokeStyle = '#3a1a16'; ctx.lineWidth = 2.5; for (const y0 of [4, 10.4]) { const y = H - y0 * c; ctx.beginPath(); ctx.moveTo(3 * c, y + c * 0.7); ctx.lineTo(9 * c, y - c * 0.7); ctx.moveTo(3 * c, y - c * 0.7); ctx.lineTo(5.4 * c, y - c * 0.14); ctx.moveTo(6.6 * c, y + c * 0.14); ctx.lineTo(9 * c, y + c * 0.7); ctx.stroke(); } }
+    if (o.torsade) { ctx.strokeStyle = '#3a1a16'; ctx.lineWidth = 2.5; for (const y0 of [4, 10]) { const y = H - y0 * c; ctx.beginPath(); ctx.moveTo(3 * c, y + c * 0.7); ctx.lineTo(9 * c, y - c * 0.7); ctx.moveTo(3 * c, y - c * 0.7); ctx.lineTo(5.4 * c, y - c * 0.14); ctx.moveTo(6.6 * c, y + c * 0.14); ctx.lineTo(9 * c, y + c * 0.7); ctx.stroke(); } }
     const NOMS = { p: '• maille envers', s: 'V maille glissée', t: '∩ maille chargée', T: '∩ maille chargée', '>': '╱ maille transférée à droite', '<': '╲ maille transférée à gauche' }, T = [...new Set([...vus].map(q => NOMS[q]))];
     $('diagTxt').textContent = 'Le diagramme se lit de bas en haut. Case vide : maille endroit' + (T.length ? ', ' + T.join(', ') : '') + (o.torsade ? '. Les traits croisés : les deux groupes de trois mailles changent de place' : '') + '.';
   }

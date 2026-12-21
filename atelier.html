@@ -145,7 +145,7 @@
       </div>
       <div class="panneau">
         <h3>Imprimer et partager</h3>
-        <p>La carte s'imprime en grand, rangs numérotés, avec un rond là où il faut percer. Sur les Brother en jacquard, un trou fait tricoter le fil de contraste ; vérifiez la convention dans le manuel de chaque machine.</p>
+        <p>La carte s'imprime en grand, rangs numérotés, avec un rond là où il faut percer. Sur les Brother en jacquard, un trou fait tricoter le fil de contraste ; vérifie la convention dans le manuel de chaque machine.</p>
         <div class="row" style="margin-bottom:12px">
           <button class="btn main" id="imprimer">Imprimer la carte</button>
           <button class="btn" id="png">Télécharger l'image</button>
@@ -369,10 +369,10 @@
     }
     // statistique
     const st = $('stat');
-    if (f.max <= 1) { st.textContent = 'Pas encore de motif : dessinez sur la grille.'; st.className = 'stat'; return; }
+    if (f.max <= 1) { st.textContent = 'Pas encore de motif : dessine sur la grille.'; st.className = 'stat'; return; }
     const n = f.long.flat().filter(Boolean).length;
     if (f.max > f.seuil) {
-      st.textContent = `Flotté le plus long : ${f.max} mailles, au rang ${f.rangMax}. ${vue === 'envers' ? 'Les flottés trop longs sont encadrés en rouge.' : 'Passez sur l\'envers pour les voir.'}`;
+      st.textContent = `Flotté le plus long : ${f.max} mailles, au rang ${f.rangMax}. ${vue === 'envers' ? 'Les flottés trop longs sont encadrés en rouge.' : 'Passe sur l\'envers pour les voir.'}`;
       st.className = 'stat alerte';
     } else {
       st.textContent = `Flotté le plus long : ${f.max} mailles. Tout va bien, rien ne dépasse ${f.seuil}.`;
@@ -431,7 +431,7 @@
   $('biblio').onchange = e => {
     const v = e.target.value; if (!v) return;
     memo();
-    if (v.startsWith('m:')) { const m = BANDES[v.slice(2)]; nomCourant = ''; $('nom').value = ''; charge(m.rows); msg(`« ${m.nom} » chargé. Enregistrez-le sous un autre nom pour le modifier tranquillement.`); }
+    if (v.startsWith('m:')) { const m = BANDES[v.slice(2)]; nomCourant = ''; $('nom').value = ''; charge(m.rows); msg(`« ${m.nom} » chargé. Enregistre-le sous un autre nom pour le modifier tranquillement.`); }
     else { const n = v.slice(2), m = lireBiblio()[n]; if (!m) return; nomCourant = n; $('nom').value = n; if (m.fond) { fond = m.fond; motif = m.motif; $('cFond').value = fond; $('cMotif').value = motif; } charge(m.rows, m.W); msg(`« ${n} » ouvert.`); }
   };
   const msg = t => ($('msgBiblio').textContent = t);
@@ -513,14 +513,14 @@
   const fr = (n, d = 1) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
   function echantillon() {
     const m = +$('eM').value, r = +$('eR').value, l = +$('eL').value, h = +$('eH').value;
-    if (!(m > 0 && r > 0 && l > 0 && h > 0)) { $('eRes').textContent = 'Remplissez les quatre cases.'; return; }
+    if (!(m > 0 && r > 0 && l > 0 && h > 0)) { $('eRes').textContent = 'Remplis les quatre cases.'; return; }
     const M = Math.round(l * m / 10), R = Math.round(h * r / 10);
     $('eRes').innerHTML = `Monter <b>${M}</b> mailles et tricoter <b>${R}</b> rangs.<br><span style="font-weight:400">Une maille mesure ${fr(100 / m, 2)} mm de large, un rang ${fr(100 / r, 2)} mm de haut.</span>`;
   }
   function repartit() {
     const a = Math.round(+$('aD').value), b = Math.round(+$('aA').value), R = Math.round(+$('aR').value);
     const el = $('aRes');
-    if (!(a > 0 && b > 0 && R > 0)) { el.textContent = 'Remplissez les trois cases.'; return; }
+    if (!(a > 0 && b > 0 && R > 0)) { el.textContent = 'Remplis les trois cases.'; return; }
     if (a === b) { el.textContent = 'Même largeur au départ et à l\'arrivée : rien à faire !'; return; }
     const verbe = b > a ? 'augmenter' : 'diminuer', d = Math.abs(b - a);
     const paires = Math.floor(d / 2), reste = d % 2;
