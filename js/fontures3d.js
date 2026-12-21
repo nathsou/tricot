@@ -5,9 +5,9 @@
   const ACIER = '#d2d7de', ROUGE = '#c4252d', ROSE = '#e8928a', muet = { tube() {} };
   const MAV = [1, 0, 0, 0, 0, s, s, 0, 0, -s, s, 0, 0, 0, 0.42, 1], MAR = [-1, 0, 0, 0, 0, s, -s, 0, 0, -s, -s, 0, 0, 0, -0.42, 1];
   // une fonture : la pente monte vers -z ; aiguilles aux abscisses xs, actives ou non
-  function fonture(g, L, xs, on, sens) {
+  function fonture(g, L, xs, on, sens, sort) {
     g.vide(); g.boite(-L / 2 - 0.6, -0.55, 0.5, L / 2 + 0.6, -0.08, 5.2, '#e9e3d6', 0, 0.14).boite(-L / 2 - 0.6, -0.1, 4.7, L / 2 + 0.6, 0.12, 5.2, '#c8102e', 0, 0.06);
-    xs.forEach((x0, i) => { const x = x0 * sens, a = on[i], z = a ? 0 : 1.15, c = a ? ACIER : '#8c8a88';
+    xs.forEach((x0, i) => { const x = x0 * sens, a = on[i], z = a ? (sort ? -sort(x0) : 0) : 1.15, c = a ? ACIER : '#8c8a88';
       g.boite(x - 0.07, -0.05, z + 0.3, x + 0.07, 0.09, z + 4, c, 1, 0.03).boite(x - 0.07, 0, z + 2.6, x + 0.07, 0.62, z + 3.05, a ? '#d9302b' : '#8c8a88', a ? 0 : 1, 0.04);
       g.tube(courbe([[x, 0.02, z + 0.4], [x, 0.02, z + 0.1], [x, 0.12, z - 0.05], [x, 0.26, z + 0.02], [x, 0.26, z + 0.2]], 4), 0.06, c, 1, 8);
     });
@@ -53,13 +53,15 @@
   /* ---------- le tube ---------- */
   (function () {
     const N = 9, H = 0.56, V = vitrine($('tube'), { H: 480, d: 24, yaw: 0.55, pitch: 0.2, t: [0, -3.9, 0], ratio: 1.2, r: 11 }); if (!V) return;
-    const gA = new Geo(), gB = new Geo(), gT = new Geo(90000), gC = new Geo(), mA = V.S.mesh(null), mB = V.S.mesh(null), mT = V.S.mesh(null, { dyn: true }), mC = V.S.mesh(gC.boite(-1.5, 0.95, -2.4, 1.5, 1.6, 2.4, '#f1ece1', 0, 0.28).tour('y', 0, 1.58, 0, [[0, 0], [0.8, 0], [0.75, 0.25], [0.5, 0.45], [0, 0.45]], '#c8102e', 0, 32).tour('y', 0, 0.5, 0, [[0.1, 0], [0.18, 0.05], [0.26, 0.9], [0.1, 0.9]], '#e2b469', 1, 20));
+    const gA = new Geo(), gB = new Geo(), gT = new Geo(90000), gC = new Geo(), mA = V.S.mesh(null, { dyn: true }), mB = V.S.mesh(null, { dyn: true }), mT = V.S.mesh(null, { dyn: true }), mC = V.S.mesh(gC.boite(-1.5, 0.95, -2.4, 1.5, 1.6, 2.4, '#f1ece1', 0, 0.28).tour('y', 0, 1.58, 0, [[0, 0], [0.8, 0], [0.75, 0.25], [0.5, 0.45], [0, 0.45]], '#c8102e', 0, 32).tour('y', 0, 0.5, 0, [[0.1, 0], [0.18, 0.05], [0.26, 0.9], [0.1, 0.9]], '#e2b469', 1, 20));
     const TXT = { tube: "<b>Le tube.</b> À l'aller, seule la fonture avant tricote ; au retour, seule la fonture arrière. Au bout de chaque rang, le fil passe d'une fonture à l'autre par le bord : il tourne en spirale, et le tricot se referme sans couture. Regarde dedans !", cotes: "<b>Les côtes.</b> À chaque passage, les deux fontures tricotent : le fil zigzague de l'avant à l'arrière, entre chaque paire d'aiguilles. Il n'y a qu'une épaisseur, endroit d'un côté, envers de l'autre, en alternance." };
     let mode = 'tube', passes = 9, a = 0, sale = true, suite = false; const MC = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], x0 = N / 2;
-    function lits() { const xs = [...Array(N)].map((_, i) => i - N / 2 + (mode === 'tube' ? 0.5 : 0.25)), xr = mode === 'tube' ? xs : xs.map(x => x + 0.5), t = xs.map(() => true); fonture(gA, N, xs, t, 1); fonture(gB, N, xr, t, -1); V.S.maj(mA, gA); V.S.maj(mB, gB); }
+    // la vague : l'aiguille sort devant le guide-fil, puis recule plus loin que le repos pour tirer sa maille
+    const vague = q => (q > 2.2 || q < -2.2 ? 0 : q > 0 ? 0.75 * lisse((2.2 - q) / 1.6) : q > -1.1 ? mix(0.75, -0.3, lisse(-q / 1.1)) : -0.3 * lisse((q + 2.2) / 1.1));
+    function lits(cx, sens) { const sort = av => (cx === undefined || (mode === 'tube' && av !== (passes % 2 === 0)) ? null : x => vague((x - cx) * sens)); const xs = [...Array(N)].map((_, i) => i - N / 2 + (mode === 'tube' ? 0.5 : 0.25)), xr = mode === 'tube' ? xs : xs.map(x => x + 0.5), t = xs.map(() => true); fonture(gA, N, xs, t, 1, sort(true)); fonture(gB, N, xr, t, -1, sort(false)); V.S.maj(mA, gA); V.S.maj(mB, gB); }
     const col = p => (p % 2 ? ROSE : ROUGE);
     function bati() {
-      gT.vide(); const aller = passes % 2 === 0, tete = a > 0 ? mix(-x0 - 1.7, x0 + 1.7, a) : -x0 - 1.7, cx = aller ? tete : -tete; MC[12] = cx; const w = mode === 'tube' ? 1 : 0.5, nc = mode === 'tube' ? N : 2 * N, ops = mode === 'tube' ? 'k'.repeat(N) : 'kp'.repeat(N), tot = passes + (a > 0 ? 1 : 0), der = [];
+      gT.vide(); const aller = passes % 2 === 0, tete = a > 0 ? mix(-x0 - 1.7, x0 + 1.7, a) : -x0 - 1.7, cx = aller ? tete : -tete; MC[12] = cx; lits(a > 0 ? cx : undefined, aller ? 1 : -1); const w = mode === 'tube' ? 1 : 0.5, nc = mode === 'tube' ? N : 2 * N, ops = mode === 'tube' ? 'k'.repeat(N) : 'kp'.repeat(N), tot = passes + (a > 0 ? 1 : 0), der = [];
       const devant = p => p % 2 === 0, dec = p => { let d = 0; if (mode === 'tube') { for (let q = p + 2; q < tot; q += 2) d += q === passes ? lisse(a * 1.2 - 0.1) : 1; } else { d = tot - 1 - p; if (a > 0 && p < passes) d += lisse(a) - 1; } return d; };
       for (let p = Math.max(0, tot - (mode === 'tube' ? 34 : 17)); p < tot; p++) {
         const d = dec(p), R = mode === 'tube' ? Math.min(1, d / 5) : 0, c = tricot3d([[{ c: col(p), ops }]], { w, h: H, r: 0.13, pas: 18, y0: -d * H + 0.1 }, muet).courbes[0]; let P = c.pts;

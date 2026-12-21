@@ -370,20 +370,12 @@
     if (u < 0.92) return d * (1 - sm((u - 0.8) / 0.12));
     return 0;
   }
-  // état de la maille pour une aiguille donnée (selon u)
-  function etat(u, m) {
-    const h = hauteur(u, m);
-    let deg = false, pris = false, abattu = false;
-    if (m === 'tricot') { deg = u > 0.3 && u < 0.64; pris = u > 0.46; abattu = u > 0.6; }
-    if (m === 'charge') { pris = u > 0.46; }
-    return { h, deg, pris, abattu };
-  }
   function dessine() {
-    const W = cv.clientWidth || 560, H = Math.round(W * 0.66);
+    const W = cv.clientWidth || 560, H = Math.round(W * 0.55);
     const { ctx } = fit(cv, H, W);
     const k = W / 600; ctx.save(); ctx.scale(k, k);
     const encre = couleur('--encre'), doux = couleur('--doux');
-    ctx.fillStyle = couleur('--papier'); ctx.fillRect(0, 0, 600, 396);
+    ctx.fillStyle = couleur('--papier'); ctx.fillRect(0, 0, 600, 340);
     // —— plaque de cames (gauche) ——
     const X0 = 20, X1 = 380, YB = 170, S = 42;   // S : pixels par unité de hauteur
     const yOf = h => YB - h * S;
@@ -410,82 +402,56 @@
       ctx.fillStyle = 'rgba(232,221,214,.75)'; ctx.fillText(n, X0 + 6, yOf(h) - 5);
     });
     // talons qui défilent
-    const pas = 30, n = Math.ceil((X1 - X0) / pas) + 1;
-    let suivi = null;
-    for (let i = 0; i < n; i++) {
-      const x = X0 + ((i * pas + off) % (n * pas));
-      if (x > X1) continue;
-      const u = (x - X0) / (X1 - X0);
-      const y = yOf(hauteur(u, mode));
-      const lead = Math.abs(u - ((off / 60) % 1)) < 0.02;
-      ctx.fillStyle = '#d6dae1'; ctx.fillRect(x - 4, y - 6, 8, 12);
-      if (!suivi || Math.abs(u - 0.5) < Math.abs(suivi - 0.5)) {}
+    const pas = 30, n = Math.ceil((X1 - X0) / pas) + 2, larg = X1 - X0;
+    for (let i = n - 1; i >= 0; i--) {     // le talon 0 est celui de l'aiguille 1 : tous avancent à la même vitesse
+      const u = ((i * pas + off) % (n * pas)) / larg; if (u > 1) continue;
+      const x = X0 + u * larg, y = yOf(hauteur(u, mode));
+      if (i) { ctx.fillStyle = '#d6dae1'; ctx.fillRect(x - 4, y - 6, 8, 12); continue; }
+      ctx.fillStyle = '#d9302b'; ctx.beginPath(); ctx.arc(x, y, 8, 0, 7); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '700 10px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('1', x, y + 3.5);
     }
-    // aiguille suivie : celle qui traverse lentement le chariot
-    const us = (off / (X1 - X0) * 0.25) % 1;
-    const xs = X0 + us * (X1 - X0), ys = yOf(hauteur(us, mode));
-    ctx.fillStyle = '#d9302b'; ctx.beginPath(); ctx.arc(xs, ys, 8, 0, 7); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = '700 10px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('1', xs, ys + 3.5);
+    const us = Math.min(1, (off % (n * pas)) / larg);
     ctx.fillStyle = encre; ctx.font = '600 12px system-ui, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('Le dessous du chariot. Les talons défilent →', X0, 30);
     ctx.fillText('L\u2019aiguille 1, de près', 440, 30);
-    // —— tête de l'aiguille 1 (droite) ——
-    const h = hauteur(us, mode);
-    const cx = 512, G = 250, SN = 46;            // G : barre d'abattage (repère fixe)
-    const tip = G - 12 - h * SN;                 // haut du crochet
-    const yFil = G - 30;
-    const montee = us < 0.5;
-    // état physique de la vieille maille
-    const deg = mode === 'tricot' && us > 0.3;            // a dépassé le clapet
-    const pris = (mode === 'tricot' || mode === 'charge') && us > 0.46;
-    const abattu = mode === 'tricot' && us > 0.5 && tip + 6 > G;
-    ctx.fillStyle = '#7a6a60'; ctx.fillRect(440, G, 140, 8);
-    ctx.fillStyle = doux; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText('barre d\u2019abattage', cx - 12, G + 22);
-    if (mode !== 'horsA' && !pris) {
-      ctx.strokeStyle = '#f0c419'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(444, yFil); ctx.lineTo(580, yFil); ctx.stroke();
-      ctx.fillStyle = '#c99a00'; ctx.fillText('fil', 446, yFil - 6);
-    }
-    // tige et crochet
-    ctx.fillStyle = '#9aa1ad'; ctx.fillRect(cx - 3, tip, 6, 396 - tip);
-    ctx.strokeStyle = '#9aa1ad'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(cx, tip + 4); ctx.arc(cx + 8, tip + 4, 8, Math.PI, Math.PI * 2.15, false); ctx.stroke();
-    // clapet
-    const yv0 = G - 2;
-    const fermee = mode !== 'glisse' && mode !== 'horsA' && !montee && tip + 30 > yv0 - 4 && !abattu && (deg || mode === 'charge');
-    ctx.strokeStyle = '#c7ccd6'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(cx + 3, tip + 30); fermee ? ctx.lineTo(cx + 15, tip + 8) : ctx.lineTo(cx + 8, tip + 56); ctx.stroke();
-    ctx.fillStyle = '#5b6170'; ctx.beginPath(); ctx.arc(cx + 3, tip + 30, 3, 0, 7); ctx.fill();
-    ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'right';
-    // vieille maille
-    if (mode !== 'horsA') {
-      let yv = Math.max(tip + 8, yv0);
-      if (abattu) yv = 360;
-      ctx.strokeStyle = abattu ? '#5f0a1c' : '#e04a3f'; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.ellipse(cx + 2, yv, 14, 6, 0, 0, 7); ctx.stroke();
-      ctx.fillStyle = encre;
-      if (!(mode === 'charge' && tip + 7 > G)) ctx.fillText(abattu ? 'abattue' : 'vieille maille', cx - 18, yv + 4);
-      if (deg && !abattu && yv0 > tip + 56) { ctx.fillStyle = doux; ctx.fillText('derrière le clapet', cx - 18, yv - 12); }
-    }
-    // fil neuf, pris dans le crochet
-    if (pris) {
-      ctx.strokeStyle = '#f0c419'; ctx.lineWidth = 3.5;
-      const yh = tip + 7;
-      if (yh > G) {   // le crochet tire le fil sous la barre : c'est la longueur de la maille
-        ctx.beginPath(); ctx.moveTo(cx - 10, G - 2); ctx.quadraticCurveTo(cx - 6, yh + 6, cx + 4, yh + 4); ctx.quadraticCurveTo(cx + 14, yh + 6, cx + 18, G - 2); ctx.stroke();
-        ctx.fillStyle = '#c99a00'; ctx.textAlign = 'right'; ctx.fillText(mode === 'tricot' ? 'maille neuve' : 'deux boucles', cx - 18, G + 40);
-        if (mode === 'charge') { ctx.fillStyle = doux; ctx.fillText('dans le crochet', cx - 18, G + 54); }
-        if (mode === 'tricot') { ctx.fillStyle = doux; ctx.fillText('tension ' + tens, cx - 18, G + 54); }
-      } else {
-        ctx.beginPath(); ctx.ellipse(cx + 6, yh, 8, 4, 0, 0, 7); ctx.stroke();
-        ctx.fillStyle = '#c99a00'; ctx.textAlign = 'left'; ctx.fillText('fil neuf', cx + 24, yh + 4);
-      }
-    }
-    if (mode === 'horsA') { ctx.fillStyle = doux; ctx.textAlign = 'center'; ctx.fillText('rien ne bouge', cx, G - 40); }
+    // —— tête de l'aiguille 1, vue de dessus : reculer, c'est descendre sur le dessin ——
+    ctx.save(); ctx.translate(494, 212); ctx.scale(1.36, 1.36); ctx.translate(-512, -196);
+    const h = hauteur(us, mode), cx = 512, G = 196, SN = 46, tip = G - 12 - h * SN, creux = tip + 8, axe = tip + 30, DP = 24; // G : le bord de la fonture ; DP : distance aux dents
+    const yFil = G - 32, fin = -prof() * SN - 2, tric = mode === 'tricot', ch = mode === 'charge';
+    const pris = (tric || ch) && us > 0.46 && creux > yFil - 6, abattu = tric && us > 0.5 && (tip > G - 1 || us > 0.72), bas = us > 0.75;
+    // la vieille maille reste au bord de la fonture ; elle ne descend que si le crochet la tient encore
+    const tenue = !abattu && creux > G - 4, yv = tenue ? creux : G - 4;
+    const fil = (P, c) => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [q, l] of [['rgba(60,20,20,.55)', 6.5], [c, 4.5]]) { ctx.strokeStyle = q; ctx.lineWidth = l; ctx.beginPath(); P(); ctx.stroke(); } };
+    // deux jambes, des dents au crochet ; la longueur du fil ne change plus une fois la maille formée
+    const boucle2 = (y, dx, c, long) => { const d = Math.max(0, y - G + 2), mou = long ? 0.34 * Math.sqrt(Math.max(0, long * long - dx * dx - d * d)) : 0; return s => fil(() => { ctx.moveTo(cx + s * dx, G - 2); ctx.bezierCurveTo(cx + s * (dx + mou), G - 2 + d * 0.3 + mou * 0.5, cx + s * (8 + mou), y + 4 + mou * 0.6, cx + s * 5, y + 1); ctx.quadraticCurveTo(cx + s * 3, y - 3, cx, y - 3); }, c); };
+    const JAUNE = '#f0c419', ROUGE = '#e04a3f', lab = (t, x, y, al, c) => { ctx.font = '600 11.5px system-ui, sans-serif'; ctx.textAlign = al; ctx.fillStyle = c || encre; ctx.fillText(t, x, y); };
+    ctx.fillStyle = '#7a6a60'; ctx.fillRect(440, G, 150, 8);
+    for (const x of [cx - DP - 6, cx + DP + 2]) { ctx.beginPath(); ctx.roundRect(x, G - 12, 4, 18, 2); ctx.fill(); }
+    const droit = () => fil(() => { const y = pris ? Math.min(G - 4, Math.max(yFil, creux)) : yFil; ctx.moveTo(444, y); ctx.lineTo(586, y); }, JAUNE);
+    if (mode === 'glisse') droit();
+    // ce qui passe derrière la tige
+    if (mode !== 'horsA' && !tenue) { ctx.lineCap = 'butt'; fil(() => ctx.ellipse(cx, yv, 13, 6, 0, Math.PI, 2 * Math.PI), abattu ? '#a8323a' : ROUGE); }
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#9aa1ad'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(cx, tip + 10); ctx.lineTo(cx, 300); ctx.stroke();
+    // le clapet n'a pas de ressort : c'est la vieille maille qui le pousse, dans un sens puis dans l'autre
+    const th = abattu ? 2.6 : Math.min(2.6, Math.max(0.12, Math.acos(Math.max(-1, Math.min(1, (yv - axe) / 26)))));
+    ctx.strokeStyle = '#c99a4e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx + 2, axe); ctx.lineTo(cx + 2 + Math.sin(th) * 25, axe + Math.cos(th) * 25); ctx.stroke();
+    ctx.fillStyle = '#5b6170'; ctx.beginPath(); ctx.arc(cx + 2, axe, 3, 0, 7); ctx.fill();
+    if ((tric || ch) && !(pris && creux > G - 4)) droit();
+    if (tenue && mode !== 'horsA') for (const s of [-1, 1]) boucle2(yv + 5, 14, ROUGE)(s);
+    if (pris && (creux > G - 4 || bas)) { // le fil neuf entre dans la vieille maille par devant et descend jusqu'au crochet
+      const d = Math.max(0, creux - G + 2), mou = bas ? 0.4 * Math.sqrt(Math.max(0, fin * fin - d * d)) : 0, y = Math.max(creux, G - 2);
+      for (const s of [-1, 1]) fil(() => { ctx.moveTo(cx + s * 75, G - 4); ctx.lineTo(cx + s * DP, G - 4); ctx.quadraticCurveTo(cx + s * 9, G - 4, cx + s * 8, G + 1); ctx.bezierCurveTo(cx + s * (8 + mou), G + 4 + d * 0.3 + mou, cx + s * (7 + mou), y + 2 + mou, cx + s * 5, y); ctx.quadraticCurveTo(cx + s * 3, y - 3, cx, y - 3); }, JAUNE); }
+    ctx.strokeStyle = '#9aa1ad'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, tip + 12); ctx.lineTo(cx, tip + 4); ctx.arc(cx + 8, tip + 4, 8, Math.PI, Math.PI * 2.15, false); ctx.stroke();
+    if (mode !== 'horsA' && !tenue) { ctx.lineCap = 'butt'; fil(() => ctx.ellipse(cx, yv, 13, 6, 0, 0, Math.PI), abattu ? '#a8323a' : ROUGE); }
+    lab('fonture', 444, G + 21, 'left', doux); ctx.restore();
+    const leg = (x, c, t) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 5, 287, 5, 0, 7); ctx.fill(); lab(t, x + 16, 291, 'left'); };
+    if (mode === 'horsA') lab("L'aiguille 1 ne bouge pas.", X0, 291, 'left');
+    else { leg(X0, abattu ? '#a8323a' : ROUGE, abattu ? 'vieille maille, tombée' : ch && pris && creux > G ? 'vieille maille, gardée' : 'vieille maille'); leg(X0 + 170, JAUNE, !pris ? 'fil neuf' : tric && us > 0.6 ? 'maille neuve' : ch && creux > G ? 'boucle neuve' : 'fil neuf, pris'); }
     ctx.restore();
   }
   cv._off = v => { off = v; };
   choisir('tricot');
-  boucle(cv, dt => { if (play) off += dt * 0.03; dessine(); });
+  boucle(cv, dt => { if (play) off += dt * 0.04; dessine(); });
   onResize(dessine);
 }
 </script>
