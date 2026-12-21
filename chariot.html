@@ -139,7 +139,7 @@
   function raz() {
     aig = Array.from({ length: N }, (_, i) => ({ p: i < 3 || i >= N - 3 ? 'A' : 'B', y: 0, fait: false, cote: -1 }));
     aig.forEach(a => (a.y = POS[a.p]));
-    cols = Array.from({ length: N }, (_, i) => (aig[i].p === 'A' ? [] : Array(4).fill(5)));
+    cols = Array.from({ length: N }, (_, i) => (aig[i].p === 'A' ? [] : Array(11).fill(5)));
     cx = -0.25; dir = 1; talon = null;
   }
   raz();
@@ -198,9 +198,8 @@
     }
     ctx.restore();
     // fonture
-    ctx.fillStyle = '#c4c9d2'; ctx.fillRect(x0 - sw, 20, N * sw + 2 * sw, gate - 20);
-    ctx.fillStyle = '#9aa1ad';
-    for (let i = 0; i <= N; i++) ctx.fillRect(x0 + i * sw - 1, 24, 2, gate - 30);
+    { const g = ctx.createLinearGradient(0, 20, 0, gate); g.addColorStop(0, '#caa678'); g.addColorStop(0.5, '#e3c79c'); g.addColorStop(1, '#a87d4e'); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x0 - sw, 20, N * sw + 2 * sw, gate - 20, 8); ctx.fill(); }
+    for (let i = 0; i <= N; i++) { ctx.fillStyle = 'rgba(70,35,15,.45)'; ctx.fillRect(x0 + i * sw - 1, 24, 2, gate - 30); ctx.fillStyle = 'rgba(255,245,225,.6)'; ctx.fillRect(x0 + i * sw + 1, 24, 1, gate - 30); }
     // repères A B D E
     ctx.font = `700 ${Math.max(11, sw * 0.42)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (const n of NOMS) {
@@ -213,11 +212,13 @@
     // aiguilles
     for (let i = 0; i < N; i++) {
       const a = aig[i], x = x0 + (i + 0.5) * sw, yb = Yp(a.y);
-      ctx.strokeStyle = '#4b5366'; ctx.lineWidth = Math.max(1.5, sw * 0.12); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x, yb - unit * 1.1); ctx.lineTo(x, yb + unit * 1.6); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x - sw * 0.1, yb + unit * 1.6, sw * 0.12, 0, Math.PI); ctx.stroke();
+      // tige et crochet : ombre, acier, reflet
+      ctx.lineCap = 'round'; const yc = yb + unit * 1.6;
+      for (const [c, l, d] of [['rgba(50,22,10,.4)', 0.26, sw * 0.09], ['#7f8794', 0.24, 0], ['#dfe3e9', 0.13, -sw * 0.03], ['#ffffff', 0.04, -sw * 0.06]]) {
+        ctx.strokeStyle = c; ctx.lineWidth = Math.max(0.8, sw * l); ctx.beginPath(); ctx.moveTo(x + d, yb - unit * 1.1); ctx.lineTo(x + d, yc); ctx.arc(x - sw * 0.16 + d, yc, sw * 0.16, 0, Math.PI); ctx.stroke();
+      }
       ctx.fillStyle = a.p === 'E' && levierH ? '#e2a93b' : a.p === 'A' ? '#7a7f8a' : '#1f2430';
-      ctx.beginPath(); ctx.roundRect(x - sw * 0.3, yb - 6, sw * 0.6, 12, 3); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(x - sw * 0.3, yb - 6, sw * 0.6, 12, 3); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(x - sw * 0.24, yb - 5, sw * 0.48, 2.5);
     }
     // chariot et chemin de cames
     const ccx = x0 + cx * sw * N, cw = geo.cw;
@@ -320,7 +321,7 @@
     $('txt').innerHTML = levierH ? "<b>Levier sur H.</b> Les aiguilles en E restent en attente : le chariot passe sans les toucher." : "<b>Levier sur N.</b> Toutes les aiguilles en B, D ou E tricotent, et reviennent en B.";
   };
   $('tension').oninput = e => { tension = +e.target.value; $('tensionOut').textContent = tension; };
-  $('raz').onclick = () => { anim = null; raz(); $('txt').innerHTML = '<b>Fonture remise à zéro.</b> Quatre rangs déjà tricotés pendent sous les dents.'; };
+  $('raz').onclick = () => { anim = null; raz(); $('txt').innerHTML = '<b>Fonture remise à zéro.</b> Onze rangs déjà tricotés pendent sous les dents.'; };
   $('talon').onclick = () => {
     if (talon || anim) return;
     if (!levierH) $('levier').click();
@@ -340,7 +341,7 @@
   const { fit, onResize, boucle, reduce, couleur } = window.Livre;
   const $ = id => document.getElementById(id);
   const cv = $('cames');
-  let mode = 'tricot', tens = 6, play = !reduce, off = 0;
+  let mode = 'tricot', tens = 6, play = !reduce, off = 320;
   const TXT = {
     tricot: "<b>Tricoter.</b> La came de montée pousse l'aiguille jusqu'à la hauteur de dégagement : la vieille maille passe derrière le clapet. Au sommet, le crochet prend le fil. La came de maille la ramène plus bas que le départ : la vieille maille ferme le clapet, passe par-dessus le crochet et tombe. Une maille neuve est faite.",
     charge: "<b>Charger.</b> Le couloir est coupé à mi-hauteur : l'aiguille ne monte que jusqu'à la hauteur de prise. Le crochet attrape le fil, mais la vieille maille n'a pas dépassé le clapet. En redescendant, l'aiguille garde les deux : la vieille maille et la boucle neuve.",
@@ -439,7 +440,7 @@
     const pris = (mode === 'tricot' || mode === 'charge') && us > 0.46;
     const abattu = mode === 'tricot' && us > 0.5 && tip + 6 > G;
     ctx.fillStyle = '#7a6a60'; ctx.fillRect(440, G, 140, 8);
-    ctx.fillStyle = doux; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText('barre', 436, G + 3); ctx.fillText('d\u2019abattage', 436, G + 16);
+    ctx.fillStyle = doux; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText('barre d\u2019abattage', cx - 12, G + 22);
     if (mode !== 'horsA' && !pris) {
       ctx.strokeStyle = '#f0c419'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(444, yFil); ctx.lineTo(580, yFil); ctx.stroke();
       ctx.fillStyle = '#c99a00'; ctx.fillText('fil', 446, yFil - 6);

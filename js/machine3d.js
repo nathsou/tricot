@@ -159,7 +159,7 @@
       const j = i - i0; let z = POS_A;
       if (j >= 0 && j < Wk && !etat.fini) { const c = Wk - 1 - j; z = came(S_(xA(i)), r.bits[c] ? POS_D : POS_B, s2.bits[c] ? POS_D : POS_B); }
       Z[i] = z; const rel = ZF - (PIV[1] + z), o = j >= 0 && j < Wk ? lisse((0.22 - rel) / 0.75) : 0.15;
-      A[i * 4] = C[i * 4] = xA(i); A[i * 4 + 2] = C[i * 4 + 2] = z; C[i * 4 + 3] = -o * 2.95;
+      A[i * 4] = C[i * 4] = xA(i); A[i * 4 + 2] = C[i * 4 + 2] = z; C[i * 4 + 3] = -o * 2.7;
     }
     S.majInst(AIG); S.majInst(CLAP);
   }

@@ -43,7 +43,7 @@
       <h2>Une aiguille qui se débrouille seule</h2>
       <p>L'aiguille de William Lee avait besoin d'une presse pour fermer son bec. Toutes les aiguilles devaient donc bouger ensemble, au rythme de la barre.</p>
       <p>L'aiguille à clapet remplace la presse par une petite languette articulée, le <em>clapet</em>. C'est l'ancienne maille elle-même qui le manœuvre : quand l'aiguille avance, la maille glisse vers l'arrière et rabat le clapet pour passer ; quand l'aiguille recule, la maille remonte, referme le clapet sur le fil neuf et passe par-dessus.</p>
-      <p>Plus besoin de presse : chaque aiguille peut avancer seule, au moment voulu. Il suffit d'un talon sous l'aiguille et d'un chemin de cames pour la pousser. C'est exactement ce que fait le chariot de nos machines, au chapitre suivant.</p>
+      <p>Plus besoin de presse : chaque aiguille peut avancer seule, au moment voulu. Il suffit d'un talon sous l'aiguille et d'un chemin de cames pour la pousser. C'est exactement ce que fait le chariot de nos machines, au chapitre <a href="chariot.html">Le chariot</a>.</p>
     </div>
   </div>
 </section>
@@ -98,7 +98,7 @@
       <div>
         <p>Une aiguille de machine familiale mesure une dizaine de centimètres. C'est une seule lame d'acier découpée, pliée et rivetée, plus quelques dixièmes de millimètre de jeu bien placés. Touchez une partie pour la voir.</p>
         <p>Deux détails font tout le travail. Le <em>rivet</em> doit laisser pivoter le clapet sans le laisser battre de côté : un clapet qui flotte ne retombe plus juste dans le crochet. Et la <em>cuillère</em>, le bout creusé du clapet, doit venir coiffer exactement la pointe du crochet. Sinon le fil s'y coince, et la maille saute.</p>
-        <p>Le <em>talon</em>, lui, est la seule partie que le chariot touche : c'est par lui que les cames poussent et tirent l'aiguille, comme on le verra au chapitre suivant. Sur une machine à cartes, c'est aussi par le talon que l'aiguille est choisie, ou pas, pour le motif.</p>
+        <p>Le <em>talon</em>, lui, est la seule partie que le chariot touche : c'est par lui que les cames poussent et tirent l'aiguille, comme on le verra <a href="chariot.html">sous le chariot</a>. Sur une machine à cartes, c'est aussi par le talon que l'aiguille est choisie, ou pas, pour le motif.</p>
         <div class="aside">
           <h3>La barre de mousse</h3>
           <p>Sur la plupart des machines japonaises, Brother, Singer ou Silver Reed, une longue barre garnie de mousse appuie sur toutes les aiguilles pour les tenir dans leurs rainures. Avec les années, la mousse s'écrase : les aiguilles se soulèvent au passage du chariot et les mailles tombent sans raison apparente. Changer la barre de mousse est souvent la première réparation d'une machine qui sort du grenier.</p>
@@ -117,7 +117,7 @@
       <p>L'aiguille à clapet se ferme seule. Trois choses deviennent alors possibles :</p>
       <ol>
         <li><b>Le tricot en rond, vite.</b> Des aiguilles posées en cercle montent et descendent l'une après l'autre en suivant une came fixe : c'est le métier circulaire, qui fait aujourd'hui les tee-shirts et les chaussettes.</li>
-        <li><b>Le choix de chaque aiguille.</b> Puisque chacune bouge seule, on peut en laisser certaines au repos et en pousser d'autres : c'est tout le principe des motifs, des cartes perforées et des chapitres 5 et 6.</li>
+        <li><b>Le choix de chaque aiguille.</b> Puisque chacune bouge seule, on peut en laisser certaines au repos et en pousser d'autres : c'est tout le principe des motifs, des points et des cartes perforées.</li>
         <li><b>La machine de la maison.</b> Pas de presse, pas de platines : un plateau d'aiguilles et un chariot à cames suffisent. La machine devient assez légère pour la table de la cuisine.</li>
       </ol>
       <p>Son défaut est la <em>course</em> : pour que la vieille maille passe derrière le clapet, puis revienne le fermer, l'aiguille doit avancer et reculer plus loin que l'aiguille à bec. Les machines d'aujourd'hui gardent pourtant le clapet, car il est simple, robuste et peu coûteux.</p>
@@ -197,10 +197,10 @@
 </main>
 
 <script src="js/livre.js"></script>
+<script src="js/fil3d.js"></script>
+<script src="js/aiguille3d.js"></script>
 <script>
 {
-  const { fit, onResize, boucle, reduce } = window.Livre;
-  const $ = id => document.getElementById(id);
   const ETAPES = [
     "<b>1. Au repos.</b> La maille du rang précédent est dans le crochet. Les dents de la <em>fonture</em>, à gauche du tricot, retiennent le tricot qui pend.",
     "<b>2. L'aiguille avance.</b> Le chariot pousse le talon : l'aiguille sort. La maille glisse vers l'arrière, rabat le clapet au passage et descend sur la tige.",
@@ -209,115 +209,7 @@
     "<b>5. L'abattage.</b> L'ancienne maille glisse par-dessus le clapet fermé et quitte l'aiguille. Le fil neuf passe à travers elle : c'est la nouvelle maille.",
     "<b>6. Retour au repos.</b> L'aiguille revient en place, la nouvelle maille dans son crochet. Le chariot a fait tout cela, l'une après l'autre, pour chaque aiguille du rang.",
   ];
-  const cv = $('cv');
-  let u = 0, play = false, loupe = false;
-  const ease = t => t * t * (3 - 2 * t);
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const clamp = v => Math.max(0, Math.min(1, v));
-  const G = 300;                     // les dents qui retiennent le tricot
-  const Y = 160;
-
-  function etat(u) {
-    const k = Math.floor(u), f = ease(u - k);
-    const s = { p: 0.1, fil: false, fx: 0, vieille: 1, vy: 0 };
-    if (k === 1) s.p = lerp(0.1, 1, f);
-    if (k === 2) { s.p = 1; s.fil = true; s.fx = 1 - f; }
-    if (k === 3) { s.p = lerp(1, 0.25, f); s.fil = true; }
-    if (k === 4) { s.p = lerp(0.25, -0.32, f); s.fil = true; }
-    if (k === 5) { s.p = lerp(-0.32, 0.1, f); s.fil = true; s.vieille = 0; }
-    s.tip = G + 22 + 150 * s.p;
-    if (k === 4 && s.tip < G + 6) { const t = clamp((G + 6 - s.tip) / 40); s.vy = t * 34; s.vieille = 1 - t; }
-    return s;
-  }
-  function dessine() {
-    const W = cv.clientWidth || 560, H = Math.round(W * 0.56);
-    const { ctx } = fit(cv, H, W);
-    const s = etat(u);
-    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    const k = W / 560;
-    if (loupe) { const z = 2.1; ctx.scale(k * z, k * z); ctx.translate(-(s.tip - 560 / z / 2 - 20), -(Y - 314 / z / 2)); }
-    else ctx.scale(k, k);
-    const tip = s.tip, piv = tip - 50;
-    // fonture : lit d'aiguilles et dents
-    ctx.fillStyle = '#5c5550'; ctx.fillRect(-200, Y + 9, G + 200, 10);
-    ctx.fillStyle = '#8b847c';
-    ctx.beginPath(); ctx.moveTo(G - 16, Y + 9); ctx.lineTo(G + 4, Y + 9); ctx.lineTo(G + 4, Y + 40); ctx.lineTo(G - 16, Y + 52); ctx.closePath(); ctx.fill();
-    // tricot qui pend des dents
-    ctx.strokeStyle = '#b3202a'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-    const ay = Y + 20 + s.vy;
-    ctx.beginPath(); ctx.moveTo(G + 4, ay); ctx.bezierCurveTo(G + 30, ay + 50, G - 10, 260, G + 20, 340); ctx.stroke();
-    ctx.strokeStyle = '#d9302b'; ctx.lineWidth = 3; ctx.setLineDash([6, 5]); ctx.stroke(); ctx.setLineDash([]);
-    // ancienne maille, moitié arrière
-    const vx = G + 8;
-    const vtop = () => {
-      // la maille épouse ce qui est sous elle : tige, clapet fermé, ou crochet
-      if (vx > piv && vx < tip) return Y - 14 - 4;
-      return Y - 11;
-    };
-    const maille = (x, top, col, back, a) => {
-      if (a <= 0) return;
-      ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 6;
-      const bot = Y + 26 + s.vy * (col === '#e04a3f' || col === '#7e141c' ? 1 : 0);
-      ctx.beginPath(); ctx.ellipse(x, (top + bot) / 2, 8, (bot - top) / 2, 0, back ? Math.PI / 2 : -Math.PI / 2, back ? Math.PI * 1.5 : Math.PI / 2); ctx.stroke();
-      ctx.globalAlpha = 1;
-    };
-    maille(vx, vtop() + s.vy, '#7e141c', true, s.vieille);
-    // aiguille : talon, tige, crochet
-    ctx.fillStyle = '#c7ccd6';
-    ctx.fillRect(tip - 300, Y - 3, 270, 7);
-    ctx.fillRect(tip - 230, Y + 4, 16, 14);                 // talon
-    ctx.strokeStyle = '#c7ccd6'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(tip - 32, Y + 0.5); ctx.lineTo(tip - 4, Y + 0.5); ctx.quadraticCurveTo(tip + 8, Y - 2, tip + 4, Y - 13); ctx.quadraticCurveTo(tip - 2, Y - 20, tip - 12, Y - 16); ctx.stroke();
-    // clapet : ouvert si la maille est derrière son axe
-    const ouvert = clamp((piv - vx + 6) / 24);
-    const ang = lerp(-0.2, Math.PI - 0.32, ouvert);
-    ctx.strokeStyle = '#e8ebf0'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(piv, Y - 4); ctx.lineTo(piv + Math.cos(ang) * 40, Y - 4 - Math.sin(ang) * 40 * 0.32 - (ouvert > 0.5 ? 6 : 0)); ctx.stroke();
-    ctx.fillStyle = '#6b7280'; ctx.beginPath(); ctx.arc(piv, Y - 3, 3.2, 0, 7); ctx.fill();
-    // fil neuf
-    if (s.fil) {
-      const fx = tip - 9, fy = Y - 7;
-      if (s.fx > 0) { ctx.strokeStyle = '#ffd0c8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(fx + 60 * s.fx, fy - 120 * s.fx); ctx.lineTo(fx, fy); ctx.stroke(); }
-      if (s.tip < G + 10 || Math.floor(u) === 5) {
-        // tiré à travers l'ancienne maille : il devient une boucle
-        const depth = Math.floor(u) === 5 ? 34 : clamp((G + 10 - s.tip) / 40) * 34;
-        ctx.strokeStyle = '#ffd0c8'; ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.ellipse(fx, fy + depth / 2 + 2, 8, depth / 2 + 7, 0, 0, 7); ctx.stroke();
-      } else { ctx.fillStyle = '#ffd0c8'; ctx.beginPath(); ctx.arc(fx, fy, 5, 0, 7); ctx.fill(); }
-    }
-    maille(vx, vtop() + s.vy, '#e04a3f', false, s.vieille);
-    // guide-fil
-    if (Math.floor(u) === 2 || Math.floor(u) === 1) {
-      const gx = tip + 50 - 50 * (Math.floor(u) === 2 ? 1 - s.fx : 0);
-      ctx.fillStyle = '#f3efe6'; ctx.beginPath(); ctx.roundRect(gx - 8, 20, 30, 34, 6); ctx.fill(); ctx.fillStyle = '#ffd0c8'; ctx.beginPath(); ctx.arc(gx + 7, 46, 4, 0, 7); ctx.fill(); if (!loupe) { ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = '#f3e9e1'; ctx.fillText('guide-fil', gx + 28, 40); }
-    }
-    // étiquettes
-    if (!loupe) {
-      ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = '#f3e9e1';
-      ctx.fillText('crochet', tip + 14, Y - 18);
-      ctx.fillText('clapet', piv - 20, Y - 30);
-      ctx.fillText('talon', tip - 238, Y + 36);
-      ctx.fillText('fonture', 30, Y + 62);
-      ctx.fillStyle = '#ff9c92'; if (s.vieille > 0) { ctx.fillText('ancienne maille', G - 150, Y - 40); ctx.strokeStyle = '#ff9c92'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(G - 50, Y - 36); ctx.lineTo(vx - 6, Y - 14); ctx.stroke(); }
-      if (s.fil) { ctx.fillStyle = '#ffd0c8'; ctx.fillText('fil neuf', tip + 18, Y + 26); }
-      ctx.fillStyle = '#d9a39c'; ctx.fillText('le tricot', G + 40, 300);
-    }
-    ctx.restore();
-    const n = Math.min(5, Math.floor(u));
-    $('txt').innerHTML = ETAPES[n];
-    $('uOut').textContent = (n + 1) + ' / 6';
-  }
-  $('u').oninput = e => { u = +e.target.value; play = false; $('play').textContent = 'Lancer'; dessine(); };
-  $('play').onclick = () => { play = !play; $('play').textContent = play ? 'Pause' : 'Lancer'; };
-  $('next').onclick = () => { play = false; $('play').textContent = 'Lancer'; u = (Math.floor(u) + 1) % 6 + 0.98; $('u').value = u; dessine(); };
-  $('loupe').onclick = () => { loupe = !loupe; $('loupe').setAttribute('aria-pressed', loupe); dessine(); };
-  boucle(cv, dt => {
-    if (play) { u = (u + dt / (reduce ? 400 : 1600)) % 6; $('u').value = u; }
-    dessine();
-  });
-  onResize(dessine);
-  dessine();
+  aiguille3d('clapet', ETAPES);
 }
 </script>
 <script>
