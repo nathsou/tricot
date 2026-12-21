@@ -9,29 +9,29 @@
 <style>
 .atelier{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:22px;align-items:start}
 @media(max-width:760px){.atelier{grid-template-columns:minmax(0,1fr)}}
-.carte{background:var(--rouge-f);border-radius:14px;padding:12px}
-.carte canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:6px}
-.hero .cap{font:14px/1.45 var(--sans);color:#fde4df;margin:8px 2px 0}
-.machine{background:#2b1513;border-radius:14px;padding:12px}
-.machine canvas{display:block;width:100%;border-radius:8px}
+.carte{background:var(--rouge-f);padding:12px}
+.carte canvas{display:block;width:100%;touch-action:none;cursor:crosshair;}
+.hero .cap{font:14px/1.45 var(--sans);color:#ffe3e6;margin:8px 2px 0}
+.machine{background:#2a0a10;padding:12px}
+.machine canvas{display:block;width:100%;}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctl{margin-top:14px;display:grid;gap:10px}
-.hero button,.seg label{font:600 15px/1 var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
-.hero button:hover{background:rgba(255,255,255,.16)}
-.hero button.main{background:#fff;color:var(--rouge-f);border-color:#fff}
-.hero button[aria-pressed=true]{background:#fff;color:var(--rouge-f);border-color:#fff}
-.seg{display:inline-flex;gap:0;border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.35)}
+.hero button,.seg label{font:700 16px/1.1 var(--sans);min-height:46px;padding:0 18px;border:0;border-radius:3px;background:#fff;color:#5f0a1c;cursor:pointer;box-shadow:0 4px 0 #d9b9be}
+.hero button:hover{background:#ffe3e6}
+.hero button.main,.hero button[aria-pressed=true]{background:#e2203c;color:#fff;box-shadow:0 4px 0 #9b0d23}
+.hero button[aria-pressed=true]{transform:translateY(3px);box-shadow:0 1px 0 #9b0d23}
+.seg{display:inline-flex}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{border:0;border-radius:0;display:inline-flex;align-items:center}
-.seg input:checked+label{background:#fff;color:var(--rouge-f)}
-.hero .lbl{color:#fde4df}
+.seg label{border:0;display:inline-flex;align-items:center}
+.seg input:checked+label{background:#e2203c;color:#fff;box-shadow:0 1px 0 #9b0d23;transform:translateY(3px)}
+.hero .lbl{color:#ffe3e6}
 input[type=color]{width:44px;height:44px;border:2px solid rgba(255,255,255,.35);border-radius:50%;padding:2px;background:none;cursor:pointer}
-.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:15px/1.4 var(--sans);color:#fde4df;margin-top:10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:15px/1.4 var(--sans);color:#ffe3e6;margin-top:10px}
 .stats b{color:#fff;font-variant-numeric:tabular-nums}
 .warn b{color:#ffd24a}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px);margin-top:22px}
 .piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
-.piece img,.piece canvas{width:100%;display:block;border-radius:10px}
+.piece img,.piece canvas{width:100%;display:block;}
 .piece figcaption{grid-column:1/-1;font:15px/1.5 var(--sans)}
 .duo{align-items:start}
 figure{margin:0}
@@ -162,7 +162,7 @@ figure{margin:0}
 <section class="band rouge-band">
   <div class="wrap">
     <h2>D'où viennent ces cartes</h2>
-    <div class="anec" style="color:var(--encre)">
+    <div class="anec">
       <article>
         <span class="year">1725</span>
         <h3>Lyon invente la carte perforée</h3>
@@ -216,6 +216,8 @@ figure{margin:0}
 </footer>
 
 <script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {
@@ -278,7 +280,7 @@ function drawCard() {
   cardGeo = { side, cell, top: cell * 0.6 };
   cx.fillStyle = '#eceee8'; cx.fillRect(0, 0, w, h);
   // trous d'entraînement
-  cx.fillStyle = '#7e141c';
+  cx.fillStyle = '#5f0a1c';
   for (let y = cardGeo.top + cell; y < h - cell * 0.5; y += cell * 2) for (const x of [side * 0.5, w - side * 0.5]) {
     cx.beginPath(); cx.arc(x, y, cell * 0.32, 0, 7); cx.fill();
   }
@@ -562,7 +564,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
     if (pas > 0 && pas < 1) {
       ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.roundRect(cx - u * 2 + 4, yN - u * 0.55 + 5, u * 4.4, u * 2.4, 8); ctx.fill();
       ctx.fillStyle = '#f6f1e4'; ctx.beginPath(); ctx.roundRect(cx - u * 2, yN - u * 0.55, u * 4.4, u * 2.4, 8); ctx.fill();
-      ctx.fillStyle = '#b3202a'; ctx.beginPath(); ctx.arc(cx + u * 0.2, yN + u * 0.6, u * 0.62, 0, 7); ctx.fill();
+      ctx.fillStyle = '#c8102e'; ctx.beginPath(); ctx.arc(cx + u * 0.2, yN + u * 0.6, u * 0.62, 0, 7); ctx.fill();
       ctx.fillStyle = BL; ctx.beginPath(); ctx.arc(cx - u * 1.2, yN + u * 0.6, u * 0.3, 0, 7); ctx.fill(); ctx.fillStyle = CR; ctx.beginPath(); ctx.arc(cx + u * 1.6, yN + u * 0.6, u * 0.3, 0, 7); ctx.fill();
     }
   }

@@ -15,7 +15,6 @@
     <h1>La maille</h1>
     <p class="lede">Un tricot, c'est un seul fil, plié en boucles qui passent chacune dans la boucle du rang d'en dessous. Tout le reste de ce livre, des aiguilles de William Lee aux cartes perforées, ne sert qu'à fabriquer ces boucles plus vite.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -226,6 +225,9 @@
 </section>
 </main>
 
+<script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script src="js/fil3d.js"></script>
 <script>
@@ -241,7 +243,7 @@
       const px = Math.min(14, (W - 120) / (w * 5.2));    // pixels par mm, fixe pour la plupart des écrans
       const sw = w * px, sh = c * px, nx = 5, ny = Math.min(9, Math.floor((H - 70) / sh));
       const x0 = 70, y0 = 20;
-      for (let r = 0; r < ny; r++) for (let k = 0; k < nx; k++) window.Livre.vee(ctx, x0 + k * sw, y0 + r * sh, sw, sh * 1.12, (k + r) % 4 === 1 ? '#d9302b' : '#b3202a');
+      for (let r = 0; r < ny; r++) for (let k = 0; k < nx; k++) window.Livre.vee(ctx, x0 + k * sw, y0 + r * sh, sw, sh * 1.12, (k + r) % 4 === 1 ? '#d9302b' : '#c8102e');
       ctx.strokeStyle = '#f3e9e1'; ctx.fillStyle = '#f3e9e1'; ctx.lineWidth = 1.5; ctx.font = '700 13px system-ui, sans-serif';
       // largeur d'une maille
       const yb = y0 + ny * sh + 16;

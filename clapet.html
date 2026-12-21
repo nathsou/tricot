@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/livre.css">
 <style>
 .versus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:22px}
-.versus article{background:var(--papier);border:1px solid var(--trait);border-radius:14px;padding:18px 20px}
+.versus article{border-top:2px dashed var(--rouge);padding:18px 20px}
 .versus ul{margin:0;padding-left:1.1em}
 .versus li{margin-bottom:.35em}
 </style>
@@ -21,7 +21,6 @@
     <h1>L'aiguille à clapet</h1>
     <p class="lede">Une languette de métal qui pivote sur un petit axe : c'est toute l'invention. Grâce à elle, l'aiguille s'ouvre et se ferme toute seule, et chaque aiguille peut enfin travailler sans les autres. Les machines de la maison en ont des centaines.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -85,7 +84,7 @@
     <p class="kicker">De près</p>
     <h2>Anatomie d'une aiguille à clapet</h2>
     <div class="cols inv">
-      <div class="sim" style="background:var(--papier)">
+      <div class="sim">
         <canvas id="anat" aria-label="Une aiguille à clapet de machine familiale, très agrandie, avec ses parties nommées"></canvas>
         <div class="ctl">
           <div class="row" id="anatBtns" role="group" aria-label="Parties de l'aiguille"></div>
@@ -196,6 +195,9 @@
 </section>
 </main>
 
+<script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script src="js/fil3d.js"></script>
 <script src="js/aiguille3d.js"></script>

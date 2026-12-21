@@ -6,7 +6,7 @@
   const MAV = [1, 0, 0, 0, 0, s, s, 0, 0, -s, s, 0, 0, 0, 0.42, 1], MAR = [-1, 0, 0, 0, 0, s, -s, 0, 0, -s, -s, 0, 0, 0, -0.42, 1];
   // une fonture : la pente monte vers -z ; aiguilles aux abscisses xs, actives ou non
   function fonture(g, L, xs, on, sens) {
-    g.vide(); g.boite(-L / 2 - 0.6, -0.55, 0.5, L / 2 + 0.6, -0.08, 5.2, '#e9e3d6', 0, 0.14).boite(-L / 2 - 0.6, -0.1, 4.7, L / 2 + 0.6, 0.12, 5.2, '#b3202a', 0, 0.06);
+    g.vide(); g.boite(-L / 2 - 0.6, -0.55, 0.5, L / 2 + 0.6, -0.08, 5.2, '#e9e3d6', 0, 0.14).boite(-L / 2 - 0.6, -0.1, 4.7, L / 2 + 0.6, 0.12, 5.2, '#c8102e', 0, 0.06);
     xs.forEach((x0, i) => { const x = x0 * sens, a = on[i], z = a ? 0 : 1.15, c = a ? ACIER : '#8c8a88';
       g.boite(x - 0.07, -0.05, z + 0.3, x + 0.07, 0.09, z + 4, c, 1, 0.03).boite(x - 0.07, 0, z + 2.6, x + 0.07, 0.62, z + 3.05, a ? '#d9302b' : '#8c8a88', a ? 0 : 1, 0.04);
       g.tube(courbe([[x, 0.02, z + 0.4], [x, 0.02, z + 0.1], [x, 0.12, z - 0.05], [x, 0.26, z + 0.02], [x, 0.26, z + 0.2]], 4), 0.06, c, 1, 8);
@@ -53,7 +53,7 @@
   /* ---------- le tube ---------- */
   (function () {
     const N = 9, H = 0.56, V = vitrine($('tube'), { H: 480, d: 24, yaw: 0.55, pitch: 0.2, t: [0, -3.9, 0], ratio: 1.2, r: 11 }); if (!V) return;
-    const gA = new Geo(), gB = new Geo(), gT = new Geo(90000), gC = new Geo(), mA = V.S.mesh(null), mB = V.S.mesh(null), mT = V.S.mesh(null, { dyn: true }), mC = V.S.mesh(gC.boite(-1.5, 0.95, -2.4, 1.5, 1.6, 2.4, '#f1ece1', 0, 0.28).tour('y', 0, 1.58, 0, [[0, 0], [0.8, 0], [0.75, 0.25], [0.5, 0.45], [0, 0.45]], '#b3202a', 0, 32).tour('y', 0, 0.5, 0, [[0.1, 0], [0.18, 0.05], [0.26, 0.9], [0.1, 0.9]], '#e2b469', 1, 20));
+    const gA = new Geo(), gB = new Geo(), gT = new Geo(90000), gC = new Geo(), mA = V.S.mesh(null), mB = V.S.mesh(null), mT = V.S.mesh(null, { dyn: true }), mC = V.S.mesh(gC.boite(-1.5, 0.95, -2.4, 1.5, 1.6, 2.4, '#f1ece1', 0, 0.28).tour('y', 0, 1.58, 0, [[0, 0], [0.8, 0], [0.75, 0.25], [0.5, 0.45], [0, 0.45]], '#c8102e', 0, 32).tour('y', 0, 0.5, 0, [[0.1, 0], [0.18, 0.05], [0.26, 0.9], [0.1, 0.9]], '#e2b469', 1, 20));
     const TXT = { tube: "<b>Le tube.</b> À l'aller, seule la fonture avant tricote ; au retour, seule la fonture arrière. Au bout de chaque rang, le fil passe d'une fonture à l'autre par le bord : il tourne en spirale, et le tricot se referme sans couture. Regarde dedans !", cotes: "<b>Les côtes.</b> À chaque passage, les deux fontures tricotent : le fil zigzague de l'avant à l'arrière, entre chaque paire d'aiguilles. Il n'y a qu'une épaisseur, endroit d'un côté, envers de l'autre, en alternance." };
     let mode = 'tube', passes = 9, a = 0, sale = true, suite = false; const MC = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], x0 = N / 2;
     function lits() { const xs = [...Array(N)].map((_, i) => i - N / 2 + (mode === 'tube' ? 0.5 : 0.25)), xr = mode === 'tube' ? xs : xs.map(x => x + 0.5), t = xs.map(() => true); fonture(gA, N, xs, t, 1); fonture(gB, N, xr, t, -1); V.S.maj(mA, gA); V.S.maj(mB, gB); }

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : les machines à deux fontures et les côtes. Simulation où l'on met des aiguilles en travail sur la fonture avant et arrière pour obtenir des côtes 1/1, 2/2 ou du jersey, et où l'on étire le tricot pour voir son élasticité. Le brevet d'Isaac Lamb en coupe, et une simulation du tricot tubulaire et des côtes sur deux fontures. Histoire : la côte de Derby de Jedediah Strutt (1759), le brevet d'Isaac Lamb (1863), Dubied à Couvet (1867), Passap et la Duomatic.">
 <link rel="stylesheet" href="css/livre.css">
 <style>
-.photo{border-radius:14px;overflow:hidden;background:var(--panneau)}
+.photo{overflow:hidden;background:var(--panneau)}
 .photo img{display:block;width:100%;height:auto}
 .photo figcaption{font:15px/1.5 var(--sans);color:var(--doux);padding:10px 14px}
 </style>
@@ -20,7 +20,6 @@
     <h1>Deux fontures</h1>
     <p class="lede">Une rangée d'aiguilles tricote du jersey : des V d'un côté, des bosses de l'autre. Ajoutez une seconde rangée en face, et le tricot peut montrer des V sur ses deux faces. C'est tout le secret des côtes, des poignets qui serrent et des cols qui reviennent en place.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -113,7 +112,7 @@
         <p>Pour un bas, il suffit ensuite de retirer des aiguilles aux bords pour rétrécir le tube : jambe, cheville, pied, sans couture. Sur la Passap de la maison, ce tricot tubulaire s'obtient de la même façon, une fonture à l'aller, l'autre au retour.</p>
       </div>
     </div>
-    <div class="sim" style="margin-top:24px;background:var(--papier)">
+    <div class="sim" style="margin-top:28px">
       <canvas id="tube" aria-label="Deux fontures en V, le chariot et le tricot qui descend, en trois dimensions : côtes ou tube"></canvas>
       <div class="ctl">
         <div class="row" role="group" aria-label="Ce que font les deux fontures" id="tubeModes">
@@ -163,6 +162,9 @@
 </section>
 </main>
 
+<script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script src="js/fil3d.js"></script>
 <script src="js/fontures3d.js"></script>

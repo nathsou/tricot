@@ -10,8 +10,8 @@
 .docteur{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
 @media(max-width:760px){.docteur{grid-template-columns:minmax(0,1fr)}}
 .docteur .liste{display:grid;gap:8px}
-.docteur .btn{text-align:left;border-radius:12px;line-height:1.25;padding:10px 14px}
-.ordo{background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:22px 26px;box-shadow:0 10px 26px rgba(43,21,19,.12);min-height:340px}
+.docteur .btn{text-align:left;line-height:1.25;padding:10px 14px}
+.ordo{border-top:2px dashed var(--rouge);padding:22px 26px;box-shadow:0 10px 26px rgba(43,21,19,.12);min-height:340px}
 .ordo h3{font-size:24px;margin-bottom:14px}
 .ordo dl{margin:0;display:grid;gap:14px}
 .ordo dt{font-weight:700}
@@ -20,7 +20,7 @@
 @media (prefers-color-scheme:dark){.ordo .sig{color:var(--lien)}}
 ol.soin{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:18px;margin:20px 0 0}
 ol.soin li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
-ol.soin li::before{content:counter(s);font:800 34px/1 var(--sans);color:var(--rouge)}
+ol.soin li::before{content:counter(s);font:400 34px/1 var(--maille);color:var(--rouge)}
 ol.soin p{margin:0}
 </style>
 </head>
@@ -32,7 +32,6 @@ ol.soin p{margin:0}
     <h1>Soigner une vieille machine</h1>
     <p class="lede">La plupart des machines familiales ont quarante, cinquante, soixante ans. Leur mécanique est faite pour durer. Ce qui vieillit, c'est la mousse, l'huile, et une aiguille par-ci par-là. Presque tout se répare avec un pinceau et de la patience.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -60,7 +59,7 @@ ol.soin p{margin:0}
   <div class="wrap">
     <h2>Le jeu des aiguilles malades</h2>
     <p>Dans cette rangée de quatorze aiguilles, quelques-unes sont abîmées. Comme les réparateurs, fais d'abord les deux tests : ouvre tous les clapets, puis donne un petit coup de papier pour les refermer ; et passe le doigt le long des têtes. Ensuite, touche les aiguilles à remplacer.</p>
-    <div class="sim" style="background:var(--papier)">
+    <div class="sim">
       <canvas id="jeu" tabindex="0" aria-label="Quatorze aiguilles à clapet, dont certaines sont abîmées. Clique sur une aiguille pour la déclarer malade."></canvas>
       <div class="ctl"><div class="row">
         <button class="btn main" id="ouvre">Ouvrir les clapets</button>
@@ -117,7 +116,7 @@ ol.soin p{margin:0}
 <section class="band rouge-band">
   <div class="wrap">
     <h2>Trois astuces qu'on n'invente pas</h2>
-    <div class="anec" style="color:var(--encre)">
+    <div class="anec">
       <article><h3>La laine au congélateur</h3><p>Un vieux cône tout sec casse sans arrêt ? Une nuit au congélateur dans un sachet, et le fil reprend un peu d'humidité. Certaines tricoteuses passent aussi le fil sur une bougie blanche, sans parfum, pour le faire glisser.</p></article>
       <article><h3>L'outil disparu</h3><p>Le chariot se bloque sans raison ? Il faut regarder dessous. La plaque du chariot porte des aimants, et ils ramassent volontiers le petit outil à transférer qu'on cherche depuis une heure.</p></article>
       <article><h3>Le cri du chariot</h3><p>Un crissement aigu, surtout dans un sens, avec un fil pelucheux : c'est souvent la peluche et l'électricité statique. On brosse, une goutte d'huile sur le rail arrière, et l'on évite l'air trop sec.</p></article>
@@ -139,6 +138,8 @@ ol.soin p{margin:0}
 </main>
 
 <script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {

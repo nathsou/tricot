@@ -9,17 +9,17 @@
 <style>
 .salle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:26px}
 @media (max-width:860px){.salle{grid-template-columns:1fr}}
-.vitrine{position:relative;border-radius:14px;overflow:hidden;background:#2b1513;box-shadow:0 10px 30px rgba(43,21,19,.25)}
+.vitrine{position:relative;overflow:hidden;background:#2a0a10;box-shadow:0 10px 30px rgba(43,21,19,.25)}
 .vitrine img{display:block;width:100%;height:auto}
-.pt{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--rouge);color:#fff;font:800 14px/1 var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);padding:0}
+.pt{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--rouge);color:#fff;font:400 14px/1 var(--maille);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);padding:0}
 .pt::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;opacity:0;animation:pouls 2.4s infinite}
 .pt[aria-pressed=true]{background:#fff;color:var(--rouge);border-color:var(--rouge)}
 @keyframes pouls{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pt::after{animation:none}}
-.bulle{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(27,19,17,.92);color:#f3e9e1;border-radius:12px;padding:12px 16px;font:16px/1.45 var(--serif)}
+.bulle{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(27,19,17,.92);color:#f3e9e1;padding:12px 16px;font:16px/1.45 var(--serif)}
 .bulle b{font-family:var(--sans);color:#ffb3a8}
 .bulle[hidden]{display:none}
-.cartel{background:var(--papier);border:1px solid var(--trait);border-radius:4px;padding:20px 22px;box-shadow:0 1px 0 var(--trait),0 8px 22px rgba(43,21,19,.08);font-family:var(--sans)}
+.cartel{border-top:2px dashed var(--rouge);padding:20px 22px;box-shadow:0 1px 0 var(--trait),0 8px 22px rgba(43,21,19,.08);font-family:var(--sans)}
 .cartel .inv{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
 .cartel h3{font:700 26px/1.15 var(--serif);margin:.35em 0 .1em}
 .cartel .sous{color:var(--doux);margin:0 0 14px;font-size:15px}
@@ -39,7 +39,6 @@
     <h1>Les machines de la maison</h1>
     <p class="lede">Pendant trois siècles et demi, la machine à tricoter vit à l'atelier ou à l'usine. Puis, en une vingtaine d'années, elle s'installe sur la table du salon. Voici l'histoire de cette petite révolution, dont une partie s'est jouée à Mulhouse.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -66,7 +65,7 @@
   <div class="wrap">
     <h2>Soixante ans sur un fil</h2>
     <p class="soft">Quatre familles de machines, de la planche de bois à l'ordinateur. Touche une pastille.</p>
-    <div class="sim" style="background:#5f0e15;border-color:#8d2a31">
+    <div class="sim nuit">
       <canvas id="lignes" tabindex="0" aria-label="Frise de quatre marques de machines familiales entre 1935 et 2005"></canvas>
       <p class="etape" id="ligneTxt" aria-live="polite" style="color:var(--encre)"></p>
     </div>
@@ -96,17 +95,17 @@
   <div class="wrap">
     <h2>Et ailleurs ?</h2>
     <div class="anec">
-      <article style="background:var(--papier)">
+      <article>
         <span class="year">Knittax</span>
         <h3>« Le rêve de toutes les ménagères »</h3>
         <p>C'est ainsi qu'un musée de Westphalie présente la Knittax M2 des années 1950, en tôle laquée rose et noire, avec sa poignée de transport blanche et sa boîte pour la pelote. Jusqu'à 190 mailles, promet la publicité. Le musée qui la conserve n'est pas celui du textile : c'est celui de l'hôpital psychiatrique de Warstein.</p>
       </article>
-      <article style="background:var(--papier)">
+      <article>
         <span class="year">Brother</span>
         <h3>Vingt mille cours de tricot</h3>
         <p>Au Japon, le fabricant de machines à coudre Brother se lance en 1954 avec un modèle de 160 aiguilles. Pour vendre la machine, il faut apprendre à s'en servir : dans les années 1970, la marque compte jusqu'à 20 000 cours de tricot à travers le pays. En 1971 vient la carte perforée, en 1980 l'électronique.</p>
       </article>
-      <article style="background:var(--papier)">
+      <article>
         <span class="year">La fin</span>
         <h3>Trop de pulls bon marché</h3>
         <p>À la fin des années 1990, la production s'arrête chez presque tous les fabricants : Passap en 1999, Brother dans les mêmes années. Un pull tout fait coûte alors souvent moins cher que la laine pour le tricoter. Les machines, elles, sont solides : elles passent de grenier en brocante, jusqu'à celles et ceux qui savent encore les faire chanter.</p>
@@ -128,7 +127,7 @@
     <div class="sim">
       <canvas id="ecart" aria-label="Trois rangées d'aiguilles à l'échelle, avec l'écartement choisi, et le tricot correspondant"></canvas>
       <div class="ctl"><div class="row" id="ecartB"><button class="btn" data-e="3.6">3,6 mm</button><button class="btn" data-e="4.5">4,5 mm</button><button class="btn" data-e="5">5 mm</button><button class="btn" data-e="9">9 mm</button></div></div>
-      <p class="etape" id="ecartT" style="color:var(--encre)"></p>
+      <p class="etape" id="ecartT"></p>
     </div>
     <div>
       <h2>Le chiffre qui dit tout : l'écartement</h2>
@@ -156,6 +155,9 @@
 </section>
 </main>
 
+<script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {
@@ -267,7 +269,7 @@
       const fil = (pts, c, l) => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [k, a] of [['rgba(0,0,0,.35)', l + 3], [c, l], ['rgba(255,255,255,.35)', l * 0.25]]) { ctx.strokeStyle = k; ctx.lineWidth = a; ctx.beginPath(); ctx.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); ctx.lineTo(...pts[pts.length - 1]); ctx.stroke(); } };
       // tricot accroché : la vieille maille
       const saute = ease(64, 86, p), vx = 300 - saute * 58, vy = y - Math.sin(saute * Math.PI) * 44;
-      fil([[vx - 40 - saute * 20, 270], [vx - 26, 200], [vx - 14, vy + 24], [vx, vy - 14], [vx + 14, vy + 24], [vx + 2, 200], [vx - 10 - saute * 20, 270]], '#b3202a', 11);
+      fil([[vx - 40 - saute * 20, 270], [vx - 26, 200], [vx - 14, vy + 24], [vx, vy - 14], [vx + 14, vy + 24], [vx + 2, 200], [vx - 10 - saute * 20, 270]], '#c8102e', 11);
       // aiguille
       ctx.lineCap = 'round'; for (const [c, l] of [['#4d5359', 10], ['#d6dadd', 6]]) { ctx.strokeStyle = c; ctx.lineWidth = l; ctx.beginPath(); ctx.moveTo(470 + (hx - 300), y); ctx.lineTo(hx, y); ctx.arc(hx, y + 9, 9, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(hx + 9, y + 18); ctx.stroke(); }
       // fil neuf
@@ -305,7 +307,7 @@
         ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '700 15px system-ui,sans-serif'; ctx.fillText(l.n, pt ? 4 : 8, pt ? y - 18 : y + 5);
         l.e.forEach((e, i) => {
           const x = X(e[0]), on = sel[0] === k && sel[1] === i; zones.push([x, y, k, i]);
-          ctx.fillStyle = on ? '#fff' : '#7e141c'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, on ? 12 : 9, 0, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = on ? '#fff' : '#5f0a1c'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, on ? 12 : 9, 0, 7); ctx.fill(); ctx.stroke();
         });
       });
       const e = L[sel[0]].e[sel[1]]; $('ligneTxt').innerHTML = `<b>${L[sel[0]].n}, ${sel[0] === 2 ? 'années 1950' : e[0]}.</b> ${e[1]}`;

@@ -10,7 +10,7 @@
   // Mesures en centimètres. Les crochets regardent vers +z, la tricoteuse est assise du côté -z.
   const NB = 180, PAS = 0.5, xA = i => (i - (NB - 1) / 2) * PAS;
   const YN = 5.78, HZ = 11.6, ZF = 11.15, RH = 0.4, RF = 0.082, SOL = -70;
-  const BLANC = '#f1ece1', BRUN = '#5b2d22', OR = '#b48a58', ACIER = '#d4d9df', ROUGE = '#b3202a';
+  const BLANC = '#f1ece1', BRUN = '#5b2d22', OR = '#b48a58', ACIER = '#d4d9df', ROUGE = '#c8102e';
 
   /* ---------- la scène fixe ---------- */
   const fx = new Geo();

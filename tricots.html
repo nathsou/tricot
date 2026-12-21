@@ -7,17 +7,17 @@
 <meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : les tricots de la maison relevés maille par maille. Lulu le dragon en photo et en grille avec un curseur, les bandes partagées par le pull et l'écharpe, le bonnet en largeur doublée, la règle des 24 mailles, l'étoile de Selbu et le Fair Isle.">
 <link rel="stylesheet" href="css/livre.css">
 <style>
-.compare{position:relative;border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;background:#1e3c35}
+.compare{position:relative;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;background:#1e3c35}
 .compare img,.compare canvas{display:block;width:100%;height:auto}
-.compare canvas{position:absolute;inset:0;height:100%;border-radius:0}
+.compare canvas{position:absolute;inset:0;height:100%;}
 .compare .barre{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
 .compare .barre::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--rouge);color:#fff;border:3px solid #fff;border-radius:999px;padding:9px 10px;font:700 14px/1 var(--sans);white-space:nowrap}
 .compare .tag{position:absolute;top:10px;font:700 13px/1 var(--sans);background:rgba(27,19,17,.8);color:#fff;border-radius:999px;padding:7px 12px;pointer-events:none}
 .pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:18px}
-.pieces canvas{display:block;width:100%;border-radius:10px}
+.pieces canvas{display:block;width:100%;}
 .pieces figcaption{font:600 15px/1.4 var(--sans);margin-top:8px;color:var(--doux)}
 .paire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
-.paire img,.paire canvas{display:block;width:100%;border-radius:10px}
+.paire img,.paire canvas{display:block;width:100%;}
 .paire figcaption{grid-column:1/-1;font:15px/1.5 var(--sans)}
 </style>
 </head>
@@ -29,7 +29,6 @@
     <h1>Le pull, l'écharpe et Lulu</h1>
     <p class="lede">Trois tricots faits à la machine, relevés maille par maille à partir des photos. En les comparant, on tombe sur un petit secret de fabrication : le pull et l'écharpe sont presque le même tricot.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -88,7 +87,7 @@
       </figure>
     </div>
     <div class="cols" style="margin-top:36px">
-      <figure><img src="img/lulu.jpg" alt="Lulu, la peluche dragon" loading="lazy" style="border-radius:14px;display:block"><figcaption class="note soft" style="margin-top:8px">Et voici le modèle, en chair et en peluche.</figcaption></figure>
+      <figure><img src="img/lulu.jpg" alt="Lulu, la peluche dragon" loading="lazy" style="display:block"><figcaption class="note soft" style="margin-top:8px">Et voici le modèle, en chair et en peluche.</figcaption></figure>
       <div>
         <h3>Comment on relève un motif sur une photo</h3>
         <p>On commence par compter : une maille endroit est un V, et les V s'empilent en colonnes bien droites. Sur l'écharpe, une maille mesure 0,89 fois sa largeur en hauteur ; il faut en tenir compte, sinon Lulu sort trop grand.</p>
@@ -101,7 +100,7 @@
 
 <section class="band" style="background:var(--panneau)">
   <div class="wrap cols inv">
-    <div class="sim" style="background:var(--papier)">
+    <div class="sim">
       <canvas id="div" aria-label="Une bande de tricot dont le motif se répète sur la largeur choisie, comparée aux 24 colonnes d'une carte"></canvas>
       <div class="ctl"><label class="slider">Largeur du motif <input type="range" id="lm" min="2" max="24" value="6"><output id="lmO">6</output></label></div>
       <p class="etape" id="divTxt" aria-live="polite"></p>
@@ -118,7 +117,7 @@
 <section class="band rouge-band">
   <div class="wrap">
     <h2>D'où viennent ces motifs</h2>
-    <div class="anec" style="color:var(--encre)">
+    <div class="anec">
       <article>
         <span class="year">1857</span>
         <h3>L'étoile de Selbu</h3>
@@ -153,6 +152,8 @@
 </main>
 
 <script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {
@@ -230,7 +231,7 @@
     const { ctx } = fit(cv, haut + R * sh + 34);
     ctx.fillStyle = '#6b1219'; ctx.fillRect(0, 0, w, haut + R * sh + 34);
     // un losange aussi large que le motif, dessiné sur la carte de 24 colonnes, puis la carte répétée
-    const f = (c, j) => { const x = (c % 24) % L, m = (L - 1) / 2, d = Math.abs(x - m) / (m || 1), v = Math.abs(j - 6) / 6; return Math.abs(d + v * 0.9 - 0.75) < Math.max(0.2, 1.1 / L) ? '#f6eee2' : '#b3202a'; };
+    const f = (c, j) => { const x = (c % 24) % L, m = (L - 1) / 2, d = Math.abs(x - m) / (m || 1), v = Math.abs(j - 6) / 6; return Math.abs(d + v * 0.9 - 0.75) < Math.max(0.2, 1.1 / L) ? '#f6eee2' : '#c8102e'; };
     tricot(ctx, Array.from({ length: R }, (_, j) => Array.from({ length: n }, (_, i) => f(i, j))), 0, haut, sw, sh);
     ctx.font = '700 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fbe9e5';
     ctx.fillText('première carte', w / 4, 17); ctx.fillText('la carte recommence', w * 0.75, 17);

@@ -7,10 +7,10 @@
 <meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : une frise chronologique animée, du tricot égyptien du XIe siècle aux machines électroniques. Un fil se tricote au fil des dates : Troyes 1505, William Lee 1589, Strutt 1759, Jacquard 1804, Brunel 1816, Townsend 1849, Lamb 1863, Dubied 1867, Stoll 1873, Passap 1939, Brother 1954, Superba 1955.">
 <link rel="stylesheet" href="css/livre.css">
 <style>
-.temps{background:#2b1513;border-radius:16px;padding:0;overflow:hidden}
+.temps{background:#2a0a10;padding:0;overflow:hidden}
 .temps canvas{display:block;width:100%;cursor:pointer;touch-action:pan-y}
-.carte{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;background:var(--panneau);border-radius:16px;padding:22px 24px;margin-top:16px;min-height:210px}
-.carte .an{font:800 clamp(38px,6vw,64px)/1 var(--sans);color:var(--rouge);grid-row:span 3}
+.carte{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;background:var(--panneau);padding:22px 24px;margin-top:16px;min-height:210px}
+.carte .an{font:400 clamp(44px,6vw,86px)/1 var(--maille);color:var(--rouge);text-transform:uppercase;grid-row:span 3}
 .carte h3{font-size:24px;margin:2px 0 0}
 .carte p{margin:0}
 .tag{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;color:#fff;margin-right:8px}
@@ -18,17 +18,17 @@
 @media (max-width:560px){.carte{grid-template-columns:1fr}.carte .an{grid-row:auto}}
 .filtres .btn{min-height:38px;font-size:14px}
 .filtres .btn i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
-ol.liste{list-style:none;padding:0;margin:26px 0 0;position:relative}
-ol.liste::before{content:"";position:absolute;left:84px;top:6px;bottom:6px;width:3px;background:repeating-linear-gradient(var(--rouge) 0 7px,transparent 7px 11px);opacity:.55}
-ol.liste li{display:grid;grid-template-columns:72px 1fr;gap:0 34px;padding:10px 0;position:relative}
-ol.liste li::before{content:"";position:absolute;left:78px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--c,var(--rouge));border:3px solid var(--papier)}
+ol.liste{list-style:none;padding:0;margin:40px 0 0}
+ol.liste li{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) minmax(0,400px);gap:0 clamp(24px,3.4vw,60px);padding:30px 0;border-top:2px dashed var(--trait);align-items:start}
 ol.liste li[hidden]{display:none}
-ol.liste .a{font:800 17px/1.3 var(--sans);color:var(--rouge);text-align:right;padding-top:6px}
-ol.liste h3{font-size:19px;margin:4px 0 .2em}
-ol.liste p{font-size:17px;margin:0 0 .3em}
+ol.liste .a{font:400 clamp(38px,4.6vw,66px)/1.02 var(--maille);color:var(--c,var(--rouge));text-transform:uppercase}
+ol.liste h3{font-size:1.3em;margin:2px 0 .35em}
+ol.liste p{margin:0 0 .4em}
+ol.liste img{display:block;width:100%;max-height:320px;object-fit:cover;object-position:50% 25%}
+ol.liste figcaption{font:15px/1.4 var(--sans);color:var(--doux);margin-top:8px}
 ol.liste .va{font:600 14px/1.3 var(--sans)}
 ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
-@media (max-width:560px){ol.liste::before{left:62px}ol.liste li{grid-template-columns:52px 1fr;gap:0 30px}ol.liste li::before{left:56px}ol.liste .a{font-size:14px}}
+@media (max-width:900px){ol.liste li{grid-template-columns:minmax(0,1fr);gap:10px}ol.liste figure{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -39,7 +39,6 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
     <h1>La frise du temps</h1>
     <p class="lede">Mille ans de mailles sur un seul fil. Avancez de date en date : à chaque étape, le fil se tricote un peu plus loin, des chaussettes d'Égypte jusqu'aux machines qui lisent des dessins à la lumière.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -61,7 +60,7 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
 </section>
 
 <section class="band" style="padding-top:0">
-  <div class="wrap narrow">
+  <div class="wrap">
     <h2>Toutes les dates</h2>
     <p>La même histoire, d'un seul coup d'œil. Les boutons ne gardent qu'un fil de l'histoire, sur la frise comme dans la liste.</p>
     <div class="row filtres" id="filtres"></div>
@@ -91,6 +90,9 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
 </section>
 </main>
 
+<script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {
@@ -100,7 +102,7 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
   const FILS = {
     main:  { n: 'À la main',          c: '#2f7a5c' },
     usine: { n: 'Métiers et usines',  c: '#d9302b' },
-    idee:  { n: 'Inventions',         c: '#d59a22' },
+    idee:  { n: 'Inventions',         c: '#b57c10' },
     maison:{ n: 'À la maison',        c: '#7b6bd0' },
   };
 
@@ -143,7 +145,7 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
     { a: '1849', y: 1849, f: 'idee', t: "L'aiguille à clapet",
       x: "Matthew Townsend, de Leicester, fait breveter l'aiguille à clapet : plus besoin de presse, chaque aiguille s'ouvre et se ferme toute seule. C'est l'aiguille de presque toutes nos machines.", ch: 'clapet.html' },
     { a: 'v. 1857', y: 1857, f: 'main', t: 'La rose de Selbu',
-      x: "En Norvège, à Selbu, Marit Emstad tricote des moufles à étoiles en noir et blanc. La « rose de Selbu » devient le motif norvégien par excellence.", ch: 'cartes.html' },
+      x: "En Norvège, à Selbu, Marit Emstad tricote des moufles à étoiles en noir et blanc. La « rose de Selbu » devient le motif norvégien par excellence.", ch: 'tricots.html' },
     { a: '1863', y: 1863, f: 'idee', t: 'La machine de Lamb',
       x: "Aux États-Unis, le jeune Isaac W. Lamb, futur pasteur, fait breveter une machine à deux fontures en V, à aiguilles à clapet, qui tricote à plat comme en rond. C'est l'ancêtre de la machine domestique.", ch: 'fontures.html' },
     { a: '1864', y: 1864, f: 'usine', t: 'Le métier Cotton',
@@ -153,17 +155,17 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
     { a: '1873', y: 1873, f: 'usine', t: 'Stoll à Reutlingen',
       x: "Heinrich Stoll fonde son entreprise à Reutlingen, dans le Wurtemberg : 1873 selon l'entreprise, 1870 ou 1878 selon d'autres sources. En 1892, il fait breveter sa machine rectiligne « links-links », qui tricote le point mousse. Stoll fait aujourd'hui partie du groupe Karl Mayer.", ch: null },
     { a: '1921', y: 1921, f: 'main', t: 'Le prince en Fair Isle',
-      x: "Au début des années 1920, le prince de Galles porte des pulls jacquard des îles Shetland, au golf et en photo. Le Fair Isle devient à la mode dans le monde entier.", ch: 'cartes.html' },
+      x: "Au début des années 1920, le prince de Galles porte des pulls jacquard des îles Shetland, au golf et en photo. Le Fair Isle devient à la mode dans le monde entier.", ch: 'tricots.html' },
     { a: '1933', y: 1933, f: 'usine', t: 'Le crocodile de Troyes',
       x: "René Lacoste s'associe au bonnetier troyen André Gillier : leur chemise de tennis en petit piqué de coton est un tricot. Quarante ans plus tôt, en 1893, Pierre Valton avait ouvert à Troyes l'usine d'où sortira Petit Bateau.", ch: 'lee.html' },
-    { a: '1939', y: 1939, f: 'maison', t: 'Passap à Dietikon',
-      x: "Près de Zurich, Passap AG voit le jour. Ses machines à deux fontures, et surtout la Duomatic, feront le bonheur des tricoteuses pendant des décennies.", ch: 'fontures.html' },
+    { a: '1939', y: 1939, f: 'maison', t: 'Passap, une planche et des crochets',
+      x: "À l'Exposition nationale suisse, Ernst Luchsinger montre une planche de bois garnie de crochets : la première Passap. Vingt ans plus tard, sa Duomatic à deux fontures fera le bonheur des tricoteuses.", ch: 'maisons.html' },
     { a: '1940', y: 1940, f: 'usine', t: 'Les bas de nylon',
       x: "Les bas de nylon de DuPont arrivent en magasin, encore tricotés à plat et cousus. Pendant la guerre, faute de bas, des femmes se peignent les jambes et dessinent la couture au crayon.", ch: 'lee.html' },
     { a: '1954', y: 1954, f: 'maison', t: 'Brother se met à la maille',
-      x: "Le fabricant japonais de machines à coudre lance sa première machine à tricoter familiale. Les Brother à cartes puis électroniques seront partout dans les années 1970 et 1980.", ch: 'chariot.html' },
+      x: "Le fabricant japonais de machines à coudre lance sa première machine à tricoter familiale. Les Brother à cartes puis électroniques seront partout dans les années 1970 et 1980.", ch: 'maisons.html' },
     { a: '1955', y: 1955, f: 'maison', t: 'Superba à Mulhouse',
-      x: "À Mulhouse naissent les machines Superba, fabriquées par S.I.T. et vendues aussi sous d'autres noms, dont Singer.", ch: 'chariot.html' },
+      x: "À Mulhouse naissent les machines Superba, fabriquées par S.I.T. et vendues aussi sous d'autres noms, dont Singer.", ch: 'maisons.html' },
     { a: '1963', y: 1963, f: 'maison', t: 'Cent ans tout rond', vous: true,
       x: "Le brevet de Lamb a cent ans. À Dole, dans le Jura, naît une petite fille qui aura un jour des dizaines et des dizaines de machines à tricoter.", ch: 'index.html#dedicace' },
     { a: '1960s', y: 1966, f: 'maison', t: 'La Duomatic',
@@ -207,6 +209,19 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
     filtres.appendChild(b);
   }
 
+  // Les images, par année : [fichier, description]
+  const IMG = {
+    1050: ['chaussette-egypte.jpg', "Chaussette tricotée en coton bleu et blanc, Égypte. The Metropolitan Museum of Art"],
+    1598: ['veste-soie-1600.jpg', "Veste tricotée en soie verte et fil d'or, Italie, XVIIe siècle. The Cleveland Museum of Art"],
+    1752: ['encyclopedie-metier.jpg', "Le métier à faire des bas, gravure. American Textile History Museum"],
+    1839: ['jacquard-1839.jpg', "Le portrait de Jacquard tissé en soie. The Metropolitan Museum of Art"],
+    1863: ['lamb-1863-coupe.png', "La machine d'Isaac Lamb en coupe, brevet américain n° 39 934"],
+    1867: ['dubied-1909.jpg', "La marque EDCO d'Édouard Dubied, déposée aux États-Unis en 1909. Bibliothèque du Congrès"],
+    1921: ['echarpe.jpg', "Un siècle plus tard, la mode dure encore : l'écharpe de la maison"],
+    1966: ['passap.jpg', "La Passap Duomatic de la maison"],
+    1984: ['singer.jpg', "La Singer 2310 de la maison"],
+    2026: ['lulu.jpg', "Lulu, la peluche dragon"],
+  };
   // liste complète
   const liste = $('liste');
   for (const d of DATES) {
@@ -214,7 +229,7 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
     li.dataset.f = d.f; li.style.setProperty('--c', FILS[d.f].c);
     if (d.vous) li.classList.add('vous');
     li.innerHTML = `<span class="a">${d.lib ? d.lib.replace('Fin des années', 'Fin ann.').replace('Années ', 'ann. ') : d.a}</span>
-      <div><h3>${d.t}</h3><p>${d.x}</p>${d.ch && !d.vous ? `<a class="va" href="${d.ch}">Voir le chapitre →</a>` : ''}</div>`;
+      <div><h3>${d.t}</h3><p>${d.x}</p>${d.ch && !d.vous ? `<a class="va" href="${d.ch}">Voir le chapitre →</a>` : ''}</div>` + (IMG[d.y] ? `<figure><img src="img/${IMG[d.y][0]}" alt="" loading="lazy"><figcaption>${IMG[d.y][1]}</figcaption></figure>` : '');
     liste.appendChild(li);
   }
 
@@ -271,8 +286,8 @@ ol.liste li.vous h3::after{content:" ♥";color:var(--rouge)}
     for (let x = xc; x <= W - 18; x += 6) ctx.lineTo(x, yFil + Math.sin(x * 0.09) * 1.6);
     ctx.stroke(); ctx.globalAlpha = 1;
     // pelote
-    ctx.fillStyle = '#b3202a'; ctx.beginPath(); ctx.arc(W - 14, yFil, 12, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#7e141c'; ctx.lineWidth = 1.5;
+    ctx.fillStyle = '#c8102e'; ctx.beginPath(); ctx.arc(W - 14, yFil, 12, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#5f0a1c'; ctx.lineWidth = 1.5;
     for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.ellipse(W - 14, yFil, 12, 4 + Math.abs(k) * 2, k * 0.6, 0, 7); ctx.stroke(); }
 
     // la bande tricotée : 3 rangs de V jusqu'au curseur, colorée par fil

@@ -15,7 +15,6 @@
     <h1>Le chariot et ses cames</h1>
     <p class="lede">Sous le chariot, il n'y a ni moteur ni engrenage : seulement des pièces de métal en relief, les cames, qui dessinent un chemin. En glissant, il pousse le talon de chaque aiguille sur ce chemin, l'une après l'autre. Un aller, et le rang est tricoté.</p>
   </div>
-  <div class="hero-tricot"></div>
 </header>
 
 <main>
@@ -56,7 +55,7 @@
     <h2>Le chemin des cames, en détail</h2>
     <p>Retournez un chariot : dessous, une plaque d'acier porte des pièces en relief, les <em>cames</em>. Entre elles reste un couloir en forme de chevron. Quand le chariot glisse, le talon de chaque aiguille entre dans ce couloir et doit en suivre la forme : l'aiguille avance, puis recule. Les boutons du chariot ne font qu'ouvrir ou fermer des portions de ce couloir.</p>
     <div class="cols inv" style="margin-top:18px">
-      <div class="sim" style="background:var(--papier)">
+      <div class="sim">
         <canvas id="cames" aria-label="Le dessous du chariot : les talons des aiguilles suivent le couloir des cames ; à côté, la tête d'une aiguille montre ce qui arrive à la maille"></canvas>
         <div class="ctl">
           <div class="row" id="camModes" role="radiogroup" aria-label="Chemin suivi par les talons">
@@ -126,6 +125,9 @@
 </section>
 </main>
 
+<script src="js/motifs.js"></script>
+<script src="js/lettres.js"></script>
+<script src="js/tissu.js"></script>
 <script src="js/livre.js"></script>
 <script>
 {
@@ -224,7 +226,7 @@
     const ccx = x0 + cx * sw * N, cw = geo.cw;
     ctx.fillStyle = 'rgba(251,246,238,.62)';
     ctx.beginPath(); ctx.roundRect(ccx - cw / 2, 12, cw, gate - 30, 12); ctx.fill();
-    ctx.strokeStyle = '#b3202a'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = '#c8102e'; ctx.lineWidth = 2; ctx.stroke();
     ctx.strokeStyle = 'rgba(179,32,42,.85)'; ctx.lineWidth = 9; ctx.lineJoin = 'round';
     ctx.beginPath();
     for (let k = 0; k <= 60; k++) {
@@ -237,13 +239,13 @@
     ctx.strokeStyle = '#7a7262'; ctx.lineWidth = 2; ctx.stroke();
     const ang = -Math.PI * 0.75 + (tension / 10) * Math.PI * 1.5;
     ctx.beginPath(); ctx.moveTo(ccx, 44); ctx.lineTo(ccx + Math.sin(ang) * 14, 44 - Math.cos(ang) * 14); ctx.stroke();
-    ctx.fillStyle = '#b3202a'; ctx.font = '700 11px system-ui, sans-serif'; ctx.fillText(tension, ccx, 72);
+    ctx.fillStyle = '#c8102e'; ctx.font = '700 11px system-ui, sans-serif'; ctx.fillText(tension, ccx, 72);
     // flèche du sens
-    ctx.fillStyle = '#b3202a'; ctx.beginPath();
+    ctx.fillStyle = '#c8102e'; ctx.beginPath();
     const fx = ccx + dir * (cw / 2 - 16);
     ctx.moveTo(fx + dir * 10, 30); ctx.lineTo(fx - dir * 4, 22); ctx.lineTo(fx - dir * 4, 38); ctx.closePath(); ctx.fill();
     // poignée
-    ctx.fillStyle = '#b3202a'; ctx.beginPath(); ctx.roundRect(ccx - 20, 2, 40, 12, 6); ctx.fill();
+    ctx.fillStyle = '#c8102e'; ctx.beginPath(); ctx.roundRect(ccx - 20, 2, 40, 12, 6); ctx.fill();
   }
   function tick(dt) {
     if (anim) {
@@ -460,7 +462,7 @@
     if (mode !== 'horsA') {
       let yv = Math.max(tip + 8, yv0);
       if (abattu) yv = 360;
-      ctx.strokeStyle = abattu ? '#7e141c' : '#e04a3f'; ctx.lineWidth = 5;
+      ctx.strokeStyle = abattu ? '#5f0a1c' : '#e04a3f'; ctx.lineWidth = 5;
       ctx.beginPath(); ctx.ellipse(cx + 2, yv, 14, 6, 0, 0, 7); ctx.stroke();
       ctx.fillStyle = encre;
       if (!(mode === 'charge' && tip + 7 > G)) ctx.fillText(abattu ? 'abattue' : 'vieille maille', cx - 18, yv + 4);
