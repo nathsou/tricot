@@ -9,7 +9,7 @@
   const lisse = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)), mix = (a, b, t) => a + (b - a) * t;
   // Mesures en centimètres. Les crochets regardent vers +z, la tricoteuse est assise du côté -z.
   const NB = 180, PAS = 0.5, xA = i => (i - (NB - 1) / 2) * PAS;
-  const YN = 5.78, HZ = 11.6, ZF = 11.15, RH = 0.4, RF = 0.082, SOL = -70;
+  const YN = 5.78, ZG = 11.03, HZ = ZG + 0.375, ZF = 11.15, ZY = ZG + 1.365, RH = 0.4, RF = 0.06, SOL = -70;
   const BLANC = '#f1ece1', BRUN = '#5b2d22', OR = '#b48a58', ACIER = '#d4d9df', ROUGE = '#c8102e';
 
   /* ---------- la scène fixe ---------- */
@@ -47,13 +47,14 @@
   const TPQ = S.image(pq), PARQUET = S.mesh(new Geo().quad([-230, SOL, 230], [230, SOL, 230], [230, SOL, -230], [-230, SOL, -230], '#ffffff', 5));
 
   // les nervures de la fonture et ses platines, entre les aiguilles
-  const COTES = S.mesh(new Geo(600).boite(-0.1, 5.4, -10, 0.1, 5.86, 10.3, '#c49a66', 1, 0.03, 1).boite(-0.075, 5.4, 10.2, 0.075, 6.28, 10.95, '#4a2a20', 0, 0.05, 2), { inst: NB + 1 });
+  const COTES = S.mesh(new Geo(600).boite(-0.1, 5.4, -10, 0.1, 5.86, 10.3, '#c49a66', 1, 0.03, 1).boite(-0.0425, 5.2, 10.65, 0.0425, YN + 0.31, ZG, '#4a2a20', 0, 0.03, 2), { inst: NB + 1 });
   for (let i = 0; i <= NB; i++) COTES.inst[i * 4] = xA(i) - PAS / 2; S.majInst(COTES);
   // l'aiguille : tige, talon, crochet ; et son clapet, à part, qui pivote
-  const ga = new Geo(900).boite(-0.055, YN - 0.08, -4, 0.055, YN + 0.08, HZ - 0.5, ACIER, 1, 0.03, 1).boite(-0.055, YN, 1.35, 0.055, YN + 0.92, 1.95, ACIER, 1, 0.04, 1);
-  ga.tube(courbe([[0, YN, HZ - 0.6], [0, YN, HZ - 0.24], [0, YN + 0.03, HZ - 0.09], [0, YN + 0.13, HZ], [0, YN + 0.24, HZ - 0.07], [0, YN + 0.27, HZ - 0.2], [0, YN + 0.22, HZ - 0.3]], 4), t => 0.062 - 0.022 * t, ACIER, 1, 9);
-  const AIG = S.mesh(ga, { inst: NB }), PIV = [YN + 0.03, HZ - 0.92];
-  const gc = new Geo(300).tube(courbe([[0, PIV[0], PIV[1]], [0, YN + 0.12, PIV[1] + 0.22], [0, YN + 0.2, PIV[1] + 0.48], [0, YN + 0.25, PIV[1] + 0.66]], 4), t => 0.034 + 0.03 * lisse((t - 0.6) * 2.5), '#e8c98f', 1, 8).tube([[-0.075, PIV[0], PIV[1]], [0.075, PIV[0], PIV[1]]], 0.05, '#8a6a3a', 1, 8);
+  // (mêmes proportions que l'aiguille du calcul, outils/maille-sim.js : une unité y vaut un écartement, 0,5 cm ici)
+  const ga = new Geo(900).boite(-0.0425, YN - 0.055, -4, 0.0425, YN + 0.055, HZ - 0.475, ACIER, 1, 0.02, 1).boite(-0.055, YN, 1.35, 0.055, YN + 0.92, 1.95, ACIER, 1, 0.04, 1);
+  ga.tube(courbe([[0, 0, -1.15], [0, 0, -0.7], [0, 0, -0.3], [0, 0.03, -0.14], [0, 0.13, -0.03], [0, 0.25, 0], [0, 0.36, -0.05], [0, 0.42, -0.17], [0, 0.42, -0.32]].map(([x, y, z]) => [x, YN + y / 2, HZ + z / 2]), 4), t => mix(0.041, 0.027, t), ACIER, 1, 9);
+  const AIG = S.mesh(ga, { inst: NB }), PIV = [YN + 0.035, HZ - 0.64];
+  const gc = new Geo(300).tube([0, 0.3, 0.6, 0.85, 1].map(t => [0, PIV[0] + 0.49 * t * Math.sin(0.36), PIV[1] + 0.49 * t * Math.cos(0.36)]), t => 0.021 + 0.017 * lisse((t - 0.62) * 3), '#e8c98f', 1, 8).tube([[-0.046, PIV[0], PIV[1]], [0.046, PIV[0], PIV[1]]], 0.021, '#8a6a3a', 1, 8);
   const CLAP = S.mesh(gc, { inst: NB });
 
   /* ---------- le chariot ---------- */
@@ -68,14 +69,15 @@
   gp.boite(-7.2, 7.4, 9.8, 7.2, 9, 12.4, BLANC, 0, 0.45).boite(-8.6, YN + 0.95, 9.2, 8.6, 7.5, 13.3, '#3b2620', 0, 0.2);
   const COQUE = S.mesh(gr), PLAQUE = S.mesh(gp), GUIDE = S.mesh(new Geo().tour('y', 0, YN + 0.72, 0, [[0.09, 0], [0.2, 0.05], [0.24, 0.3], [0.3, 1.4], [0.12, 1.4], [0.09, 0]], '#e9c27a', 1, 18));
   // les cames : deux parois qui forment le couloir où passent les talons
-  const POS_A = -1.6, POS_B = 0, POS_D = 0.75, POS_E = 2.15, TIRE = -0.78;
+  const POS_A = -1.6, POS_B = 0, POS_D = 0.75, POS_E = 1.3, TIRE = -1.025;
   function came(s, avant, apres) { // s : distance au milieu du chariot, positive devant lui
     if (s > 9) return avant;
     if (s > 4.5) return mix(avant, POS_E, lisse((9 - s) / 4.5));
     if (s > 2.6) return POS_E;
     if (s > -1.8) return mix(POS_E, TIRE, lisse((2.6 - s) / 4.4));
-    if (s > -8) return mix(TIRE, apres, lisse((-1.8 - s) / 6.2));
-    return apres;
+    if (s > -6) return mix(TIRE, POS_B, lisse((-1.8 - s) / 4.2));
+    if (s > -9) return POS_B;
+    return mix(POS_B, apres, lisse((-9 - s) / 3));
   }
   const gk = new Geo();
   { const paroi = (s0, s1, dz, av, col) => { // un mur qui suit le chemin, à la distance dz
@@ -151,15 +153,29 @@
       if (etat.k >= ouv.liste.length) { etat.fini = 0.001; choisir('fini'); } statut();
     }
   }
-  const S_ = x => (x - etat.cx) * etat.dir, prog = s => lisse((0.9 - s) / 3);
-  const Z = new Float32Array(NB);
+  const S_ = x => (x - etat.cx) * etat.dir;
+  // chaque aiguille est à un moment U du cycle calculé (outils/maille-sim.js) ; DEC vaut 1 quand son rang est fini
+  const cy = window.CYCLES.clapet, CM = cy.M, CR = cy.RG, CH = CM / 2 + 1, CN = 6 * cy.FR, CB = new Int16Array(Uint8Array.from(atob(cy.b), c => c.charCodeAt(0)).buffer);
+  const Z = new Float32Array(NB), U = new Float32Array(NB).fill(1), DEC = new Uint8Array(NB), inv = y => (y <= 0 ? 0 : y >= 1 ? 1 : 0.5 - Math.sin(Math.asin(1 - 2 * y) / 3));
+  function moment(i, s, z) {
+    const t = 0.75 + 2 * z; DEC[i] = 0;
+    if (s > 2.7) U[i] = 1 + inv((t - 0.75) / 2.6);
+    else if (s > -1.8) U[i] = t > 0.42 ? 3 + inv((3.35 - t) / 2.93) : 4 + inv((0.42 - t) / 1.72);
+    else if (s > -6) U[i] = 5 + inv((t + 1.3) / 2.05);
+    else { DEC[i] = 1; U[i] = s > -9 ? (-6 - s) / 3 : 1 + inv((t - 0.75) / 2.6); }
+  }
+  const lu = [0, 0, 0];
+  function lit(i, r, q) { // point q (0 à CM/2) de la maille r tenue par l'aiguille i, dans le repère de la machine
+    const f = Math.min(CN - 1, Math.max(0, U[i] * cy.FR - 1)), f0 = Math.floor(f), t = f - f0, a = ((f0 * CR + r) * CH + q) * 3, b = ((Math.min(CN - 1, f0 + 1) * CR + r) * CH + q) * 3;
+    lu[0] = mix(CB[a], CB[b], t) / 12000; const y = mix(CB[a + 1], CB[b + 1], t) / 12000; lu[1] = YN + (y > 0 ? y : y * 0.815); lu[2] = ZG + mix(CB[a + 2], CB[b + 2], t) / 12000; return lu;
+  }
   function aiguilles() {
     const n = etat.k, r = rang(n), s2 = rang(n + 1), A = AIG.inst, C = CLAP.inst;
     for (let i = 0; i < NB; i++) {
-      const j = i - i0; let z = POS_A;
-      if (j >= 0 && j < Wk && !etat.fini) { const c = Wk - 1 - j; z = came(S_(xA(i)), r.bits[c] ? POS_D : POS_B, s2.bits[c] ? POS_D : POS_B); }
-      Z[i] = z; const rel = ZF - (PIV[1] + z), o = j >= 0 && j < Wk ? lisse((0.22 - rel) / 0.75) : 0.15;
-      A[i * 4] = C[i * 4] = xA(i); A[i * 4 + 2] = C[i * 4 + 2] = z; C[i * 4 + 3] = -o * 2.7;
+      const j = i - i0; let z = POS_A; U[i] = 1; DEC[i] = 0;
+      if (j >= 0 && j < Wk && !etat.fini) { const c = Wk - 1 - j; const s = S_(xA(i)); z = came(s, r.bits[c] ? POS_D : POS_B, s2.bits[c] ? POS_D : POS_B); moment(i, s, z); }
+      Z[i] = z; const fa = Math.min(CN - 1, Math.max(0, U[i] * cy.FR - 1)), a0 = Math.floor(fa), o = j >= 0 && j < Wk ? mix(cy.ang[a0], cy.ang[Math.min(CN - 1, a0 + 1)], fa - a0) : 0;
+      A[i * 4] = C[i * 4] = xA(i); A[i * 4 + 2] = C[i * 4 + 2] = z; C[i * 4 + 3] = -o * 2.72;
     }
     S.majInst(AIG); S.majInst(CLAP);
   }
@@ -169,52 +185,50 @@
   const BOUCLES = S.mesh(null, { dyn: true }), TISSU = S.mesh(null, { dyn: true }), FILS = S.mesh(null, { dyn: true }), FEUILLE = S.mesh(null, { dyn: true });
   const cHex = {}, lin = h => cHex[h] || (cHex[h] = window.Fil3D.hex(h));
   let bas = 0, temps = 0;
-  // une boucle : pied à gauche et à droite (yg, yd), tête en (yt, zt)
-  function boucleFil(x, yg, yd, yt, zt, col, np, seg, ouvert = 0.19) {
-    const pts = [];
-    for (let q = 0; q <= np; q++) { const v = q / np, t = (v - 0.5) * 2 * Math.PI, u = (Math.cos(t) + 1) / 2, yb = mix(yg, yd, v); pts.push([x + (v - 0.5) * PAS + ouvert * PAS * Math.sin(2 * t), yb + (yt - yb) * u, ZF + RF * 1.15 * Math.cos(2 * t) + (zt - ZF) * u * u * u]); }
-    gb.tube(pts, RF, lin(col), 2, seg, x * 3);
-  }
   const pied = YN - 0.4;
   function tissu() {
-    const n = etat.k, fini = etat.fini > 0, H = ouv.liste.length, np = Wk > 80 ? 10 : 14, seg = Wk > 80 ? 5 : 7;
-    const p = new Float32Array(Wk + 2); for (let j = -1; j <= Wk; j++) p[j + 1] = fini ? 0 : prog(S_(xA(i0 + j))); if (!fini) { p[0] = p[1]; p[Wk + 1] = p[Wk]; }
-    const bord = b => (p[b] + p[b + 1]) / 2;       // entre deux aiguilles
-    gb.vide();
-    for (let j = 0; j < Wk; j++) {
-      const x = xA(i0 + j), q = p[j + 1], pg = bord(j), pd = bord(j + 1), s = S_(x), hz = HZ + Z[i0 + j];
-      // maille B : l'avant-dernier rang, déjà passé
-      if (n > 1) boucleFil(x, pied - (1 + pg) * RH - RH * 0.24, pied - (1 + pd) * RH - RH * 0.24, pied - q * RH + 0.13, ZF, coul(n - 2, j), np, seg);
-      // maille A : celle que tient l'aiguille, et qui va tomber
-      if (n > 0) { const zt = Math.min(ZF, hz - 0.12); boucleFil(x, pied - pg * RH - RH * 0.24, pied - pd * RH - RH * 0.24, fini ? pied + RH + 0.1 : mix(YN + 0.17, pied - (q - 1) * RH + 0.13 - RH, q), mix(q > 0.5 ? ZF : zt, ZF, q), coul(n - 1, j), np, seg, 0.19 - 0.05 * (1 - q)); }
-      // maille neuve : le crochet tire le fil à travers l'ancienne
-      if (!fini && s < 2.5) { const h = lisse((2.5 - s) / 0.8), y0 = YN + 0.15; boucleFil(x, mix(y0, pied - RH * 0.24, pg), mix(y0, pied - RH * 0.24, pd), y0 + 0.02 * h, mix(ZF + 0.35 * (1 - q), Math.min(hz - 0.13, ZF + 1.2), h), coul(n, j), np, seg, 0.17 * q); }
+    const n = etat.k, fini = etat.fini > 0, H = ouv.liste.length, ral = cam.vise === 'ralenti';
+    gb.vide(); const yt = new Float32Array(Wk + 1);
+    for (let R = Math.max(0, n - 2); R <= n; R++) {   // les trois derniers rangs, en vraies boucles ; le rang n est celui qui se fait
+      const dr = n - R, fy = [], fz = [], a = j => !(R === n && (fini || (!DEC[i0 + j] && U[i0 + j] < 3)));
+      for (let j = 0; j < Wk; j++) { if (a(j)) { lit(i0 + j, dr + DEC[i0 + j], 0); fy.push(lu[1]); fz.push(lu[2]); } else { fy.push(null); fz.push(null); } }
+      const bord = (F, b) => { const g = b > 0 ? F[b - 1] : null, d = b < Wk ? F[b] : null; return g === null ? d : d === null ? g : (g + d) / 2; };
+      if (dr === 2) for (let b = 0; b <= Wk; b++) yt[b] = bord(fy, b);
+      for (let j = 0; j < Wk; j++) if (a(j)) {
+        const i = i0 + j, x = xA(i), pres = ral && Math.abs(S_(x)) < 6, pas = pres ? 1 : 3, rr = dr + DEC[i], P = [], gy = bord(fy, j) - fy[j], gz = bord(fz, j) - fz[j], dy = bord(fy, j + 1) - fy[j], dz = bord(fz, j + 1) - fz[j], m = CM / 2;
+        for (let q = 0; q <= CM; q += pas) { const g = q <= m, h = g ? q : CM - q, w = h < 9 ? (1 - h / 9) ** 2 : 0; lit(i, rr, h); P.push([x + (g ? lu[0] : -lu[0]), lu[1] + (g ? gy : dy) * w, lu[2] + (g ? gz : dz) * w]); }
+        gb.tube(P, RF, lin(coul(R, j)), 2, pres ? 9 : 5, x * 3);
+      }
+      // les flottés : le fil qui ne sert pas file droit derrière, sur l'envers
+      const L = rang(R); if (!L.bits.every(v => v === L.bits[0])) for (const v of [0, 1]) for (let j = 0, av = -1; j < Wk; j++) if (a(j) && (L.bits[Wk - 1 - j] ? 1 : 0) === v) { if (av >= 0 && j - av > 1) { const P = []; for (let b = av + 1; b <= j; b++) P.push([xA(i0 + b) - PAS / 2, bord(fy, b) + 0.02, bord(fz, b) + (b === av + 1 || b === j ? 0 : RF * 1.9)]); gb.tube(P, RF, lin(v ? L.c : ouv.fond), 2, 5, j); } av = j; }
     }
     S.maj(BOUCLES, gb);
     // le reste : une nappe, une colonne de points par maille
     const nb = Math.min(n - 2, H), vis = Math.max(0, nb), M = Math.min(30, Math.max(2, Math.ceil(vis / 3))); gt.vide();
     if (vis > 0) {
-      gt.place((Wk + 1) * (M + 1), Wk * M * 6); const L0 = vis * RH, bal = fini ? 0 : Math.sin(temps * 0.0011) * 0.12 + (etat.marche && !etat.pause ? Math.sin(temps * 0.004) * 0.06 : 0);
+      gt.place((Wk + 1) * (M + 1), Wk * M * 6); const bal = fini ? 0 : Math.sin(temps * 0.0011) * 0.12 + (etat.marche && !etat.pause ? Math.sin(temps * 0.004) * 0.06 : 0);
       for (let j = 0; j <= Wk; j++) for (let k = 0; k <= M; k++) {
-        const q = bord(j), v = k / M, rho = mix(n - 2 + q, 0, v), y = pied - (n - 1 + q - rho) * RH, L = pied - y, bx = Math.min(j, Wk - j) * PAS, roule = Math.exp(-bx / 0.55) * Math.min(1, L / 5) * (1 - v * v * 0.8) * 0.55;
+        const v = k / M, rho = mix(n - 2, 0, v), y = yt[j] + 0.03 - (n - 2 - rho) * RH, L = pied - y, bx = Math.min(j, Wk - j) * PAS, roule = Math.exp(-bx / 0.55) * Math.min(1, L / 5) * (1 - v * v * 0.8) * 0.55;
         const x = xA(i0) - PAS / 2 + j * PAS, f = Math.min(1, L / 20), z = ZF + roule + f * f * bal * (L / 12) + Math.sin(x * 0.32 + 1) * 0.16 * f * (1 - v * 0.7);
         const nx = -Math.cos(x * 0.32 + 1) * 0.05 * f + (roule > 0.01 ? (j < Wk / 2 ? -1 : 1) * roule * 1.1 : 0), l = Math.hypot(nx, 1);
         gt.s(x + (j < Wk / 2 ? 1 : -1) * roule * 0.35, y, z, nx / l, 0, -1 / l, [1, 1, 1], 6, Wk - j, rho);
       }
       for (let j = 0; j < Wk; j++) for (let k = 0; k < M; k++) { const a = j * (M + 1) + k, b = a + M + 1; gt.t(a, b, b + 1); gt.t(a, b + 1, a + 1); }
     }
-    S.maj(TISSU, gt); let moy = 0; for (let j = 0; j < Wk; j++) moy += p[j + 1] / Wk; bas = pied - (Math.max(1, n - 1) + moy) * RH;
+    S.maj(TISSU, gt); let moy = 0; for (let j = 0; j <= Wk; j++) moy += yt[j] / (Wk + 1); bas = n > 1 ? moy - (n - 2) * RH : pied - RH;
     // les fils : cône, ressort du mât, guide-fil, dernière maille
     gf.vide();
     if (!fini) {
-      const r = rang(n), bout = Math.max(xA(i0) - PAS / 2, Math.min(xA(i0 + Wk - 1) + PAS / 2, etat.cx + etat.dir * 2.5)), dedans = S_(bout) < 2.55 && S_(bout) > -30, d = etat.dir;
-      [[ouv.fond, -7, 76, -0.12], [r.c, 7, 89, 0.12]].forEach(([c, mx, cxx, dx], q) => {
-        const gx = etat.fx + dx * 1.6, haut = [mx, 66.4, -4.8];
+      const r = rang(n), d = etat.dir; let j = -1; // la dernière aiguille qui a reçu du fil
+      for (let q = d > 0 ? 0 : Wk - 1; q >= 0 && q < Wk && (DEC[i0 + q] || U[i0 + q] >= 3); q += d) j = q;
+      if (j < 0) j = d > 0 ? 0 : Wk - 1;
+      const vide = !DEC[i0 + j] && U[i0 + j] < 3; lit(i0 + j, vide ? 1 : DEC[i0 + j], 0); const B = [xA(i0 + j) + (vide ? -d : d) * PAS / 2, lu[1], lu[2]];
+      [[ouv.fond, -7, 76], [r.c, 7, 89]].forEach(([c, mx, cxx], q) => {
+        const dx = (q - 0.5) * 0.12, gx = etat.fx + dx, haut = [mx, 66.4, -4.8];
         gf.tube(courbe([[cxx, 21.5, -13], [cxx * 0.62, 50, -13], [mx, 58.75, -12.6]], 14), RF, c, 2, 6);
         gf.tube(courbe([[mx, 58.75, -12.6], [mx, 63, -11], haut], 5), RF, c, 2, 6);
-        gf.tube(courbe([haut, [mix(haut[0], gx, 0.5), 34.5 - 1.2, 3.1], [gx, 9, ZF + 0.62 + q * 0.2], [gx, YN + 0.75, ZF + 0.62 + q * 0.2]], 12), RF, c, 2, 6);
-        const j = Math.round((bout - xA(i0)) / PAS - 0.5 * d) , yb = YN + 0.15;
-        gf.tube(courbe([[gx, YN + 0.76, ZF + 0.62 + q * 0.2], [mix(gx, bout, 0.55), YN + 0.36, ZF + 0.6], [bout, dedans ? yb : pied, ZF + 0.12]], 6), RF, c, 2, 6);
+        gf.tube(courbe([haut, [mix(haut[0], gx, 0.5), 33.3, 3.1], [gx, 9, ZY], [gx, YN + 0.7, ZY]], 12), RF, c, 2, 6);
+        gf.tube([[gx, YN + 0.72, ZY], [mix(gx, B[0], 0.5) + dx, mix(YN + 0.5, B[1], 0.55), mix(ZY, B[2], 0.5)], [B[0], B[1] + q * RF, B[2] + q * RF]], RF, c, 2, 6);
       });
     }
     S.maj(FILS, gf);
@@ -294,7 +308,7 @@
     const MC = place(etat.cx, 0, 0), MD = place(etat.cx, 0, 0, etat.dir), al = 1 - cam.verre * 0.86, f = lisse(etat.fini), a = Math.PI * f, co = Math.cos(a), si = Math.sin(a), haut = (pied - bas) / 2 + 4;
     // l'ouvrage terminé quitte la machine, avance et se retourne
     const MT = etat.fini ? [co, 0, -si, 0, 0, 1, 0, 0, si, 0, co, 0, -si * ZF, f * (haut + 1 - pied), ZF + f * 37 - co * ZF, 1] : null;
-    const L = [{ m: PARQUET, tex: TPQ, transp: true }, { m: FIXE }, { m: COTES }, { m: AIG }, { m: CLAP, tour: 1, piv: PIV }, { m: PANC, tex: TETI, transp: true, profond: true, ombre: false }, { m: CAMES, M: MD }, { m: GUIDE, M: place(etat.fx, 0, ZF + 0.72) }, { m: CONES[0] }, { m: CONES[1] }, { m: FILS }, { m: BOUCLES, M: MT, relief: 0.03 }, { m: TISSU, M: MT, grille: G }];
+    const L = [{ m: PARQUET, tex: TPQ, transp: true }, { m: FIXE }, { m: COTES }, { m: AIG }, { m: CLAP, tour: 1, piv: PIV }, { m: PANC, tex: TETI, transp: true, profond: true, ombre: false }, { m: CAMES, M: MD }, { m: GUIDE, M: place(etat.fx, 0, ZY) }, { m: CONES[0] }, { m: CONES[1] }, { m: FILS }, { m: BOUCLES, M: MT, relief: 0.03 }, { m: TISSU, M: MT, grille: G }];
     if (!etat.fini) L.push({ m: POIDS, M: place(0, bas - 0.55, ZF - 0.1) });
     L.push({ m: FEUILLE, tex: feuille.tex, transp: true }, { m: COQUE, M: MC, alpha: al > 0.99 ? 1 : al, profond: al > 0.5 }, { m: PLAQUE, M: MC, alpha: al > 0.99 ? 1 : al, profond: al > 0.5 });
     S.rend(L, { oeil: eye, cible: cam.t, fov: 0.6, n: Math.max(0.4, cam.d * 0.04), f: 1400 }, { c: cam.t, r: cam.r * Math.max(1, Math.min(1.6, asp)) });
