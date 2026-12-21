@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soigner une vieille machine · Maille après maille</title>
+<meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : l'entretien des vieilles machines. La barre de mousse et son usure, le jeu des aiguilles malades, le grand nettoyage étape par étape, l'huile, et un docteur des pannes : mailles qui tombent, chariot bloqué, boucles sur les bords, motif faux.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.docteur{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
+@media(max-width:760px){.docteur{grid-template-columns:minmax(0,1fr)}}
+.docteur .liste{display:grid;gap:8px}
+.docteur .btn{text-align:left;border-radius:12px;line-height:1.25;padding:10px 14px}
+.ordo{background:var(--papier);border:1px solid var(--trait);border-radius:6px;padding:22px 26px;box-shadow:0 10px 26px rgba(43,21,19,.12);min-height:340px}
+.ordo h3{font-size:24px;margin-bottom:14px}
+.ordo dl{margin:0;display:grid;gap:14px}
+.ordo dt{font-weight:700}
+.ordo dd{margin:2px 0 0;color:var(--doux)}
+.ordo .sig{font-style:italic;text-align:right;margin:18px 0 0;color:var(--rouge)}
+@media (prefers-color-scheme:dark){.ordo .sig{color:var(--lien)}}
+ol.soin{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:18px;margin:20px 0 0}
+ol.soin li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
+ol.soin li::before{content:counter(s);font:800 34px/1 var(--sans);color:var(--rouge)}
+ol.soin p{margin:0}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre</p>
+    <h1>Soigner une vieille machine</h1>
+    <p class="lede">La plupart des machines familiales ont quarante, cinquante, soixante ans. Leur mécanique est faite pour durer. Ce qui vieillit, c'est la mousse, l'huile, et une aiguille par-ci par-là. Presque tout se répare avec un pinceau et de la patience.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap cols inv">
+    <div class="sim">
+      <canvas id="mousse" aria-label="Coupe de la fonture : une bande de mousse appuie sur les aiguilles ; en vieillissant elle s'aplatit et l'aiguille se met à rebondir"></canvas>
+      <div class="ctl">
+        <label class="slider">Âge de la mousse <input type="range" id="age" min="0" max="100" value="10"><output id="ageO">neuve</output></label>
+        <div class="row"><button class="btn main" id="change">Changer la mousse</button></div>
+      </div>
+      <p class="etape" id="ageT" aria-live="polite"></p>
+    </div>
+    <div>
+      <h2>Le secret le mieux caché : une bande de mousse</h2>
+      <p>En travers de la fonture, glissée au-dessus des aiguilles, il y a une réglette de métal garnie de mousse. On l'appelle barre de retenue, barre à éponge ou simplement « la mousse ». Personne ne la voit, et pourtant c'est elle qui tient deux cents aiguilles couchées bien à plat.</p>
+      <p>Avec les années, la mousse s'aplatit, durcit et finit en miettes collantes. Les aiguilles se mettent alors à rebondir au passage du chariot. Résultat : des mailles qui tombent un peu partout, au hasard, et un chariot qui se coince. Beaucoup de machines « mortes » trouvées en brocante n'ont que cela.</p>
+      <p>La changer prend une petite heure. On tire la vieille barre par le côté, on nettoie le logement, on glisse la neuve en maintenant les aiguilles. Elle paraît trop épaisse et le chariot force un peu : c'est bon signe.</p>
+      <p class="note soft">Les machines japonaises et leurs cousines en ont une. La Passap, elle, n'est pas construite de la même façon : ce sont les poussoirs qui demandent des soins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Le jeu des aiguilles malades</h2>
+    <p>Dans cette rangée de quatorze aiguilles, quelques-unes sont abîmées. Comme les réparateurs, fais d'abord les deux tests : ouvre tous les clapets, puis donne un petit coup de papier pour les refermer ; et passe le doigt le long des têtes. Ensuite, touche les aiguilles à remplacer.</p>
+    <div class="sim" style="background:var(--papier)">
+      <canvas id="jeu" tabindex="0" aria-label="Quatorze aiguilles à clapet, dont certaines sont abîmées. Clique sur une aiguille pour la déclarer malade."></canvas>
+      <div class="ctl"><div class="row">
+        <button class="btn main" id="ouvre">Ouvrir les clapets</button>
+        <button class="btn" id="papier">Coup de papier</button>
+        <button class="btn" id="doigt">Passer le doigt</button>
+        <button class="btn" id="verif">Vérifier</button>
+        <button class="btn" id="neuf">Autre rangée</button>
+      </div></div>
+      <p class="etape" id="jeuT" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2>Le grand nettoyage</h2>
+      <p class="soft">Dans l'ordre, d'après les notes prises lors d'une conférence de Neil Collison, réparateur de machines à tricoter en Angleterre.</p>
+      <ol class="soin">
+        <li><p><b>Le pinceau.</b> On avance les aiguilles et on brosse les peluches de la fonture et du rail arrière, avec un pinceau propre et sec.</p></li>
+        <li><p><b>Les clapets.</b> On les ouvre tous, on appuie, puis on les referme d'un coup de papier. Ceux qui traînent sont tordus.</p></li>
+        <li><p><b>La ligne.</b> On recule les aiguilles et on les caresse en les poussant : une aiguille tordue se sent sous le doigt avant de se voir.</p></li>
+        <li><p><b>Le bain.</b> Les aiguilles encrassées trempent une heure dans un bocal d'alcool avec quelques gouttes d'huile.</p></li>
+        <li><p><b>Le dessous du chariot.</b> On essuie les vieilles graisses, puis on huile les deux grandes cames du bout du doigt, et les rails avant et arrière.</p></li>
+        <li><p><b>Les brosses.</b> On coupe les fils enroulés autour des petites roues, sous la plaque du chariot. Elles ouvrent les clapets : sans elles, les mailles tombent au milieu.</p></li>
+      </ol>
+    </div>
+    <div>
+      <div class="aside" style="margin-top:0">
+        <h3>Quelle huile ?</h3>
+        <p>Peu, et fine. L'huile pour machine à coudre fait l'affaire ; Neil Collison aime aussi l'huile d'entretien pour armes. Le dégrippant en bombe divise les tricoteuses : lui ne s'en sert que dans un cas, pour débloquer un tambour à cartes grippé.</p>
+        <p>L'alcool est inflammable : on travaille fenêtre ouverte, loin d'une flamme, et on essaie d'abord sur un coin caché, car certains plastiques ne l'aiment pas.</p>
+      </div>
+      <div class="aside">
+        <h3>Et la Passap ?</h3>
+        <p>Deux fontures, deux rangées de poussoirs, deux serrures : la révision complète demande six à huit heures. On nettoie les rainures à la brosse à dents. Puis on remet les aiguilles par le milieu, quarante d'abord, et l'on « tricote à vide » pour les roder avant d'en ajouter dix de chaque côté, et ainsi de suite.</p>
+      </div>
+      <div class="aside">
+        <h3>Ranger, c'est déjà soigner</h3>
+        <p>Une machine n'aime ni la poussière, ni l'humidité d'une cave, ni la chaleur d'un grenier. Avant une longue pause : un coup de pinceau, un voile d'huile, le chariot rangé à sa place, et le couvercle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Le docteur des pannes</h2>
+    <p>Choisis un symptôme, et l'ordonnance s'affiche. Les causes viennent d'un guide de dépannage écrit par une tricoteuse anglaise.</p>
+    <div class="docteur"><div class="liste" id="symp"></div><div class="ordo" id="ordo" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="band rouge-band">
+  <div class="wrap">
+    <h2>Trois astuces qu'on n'invente pas</h2>
+    <div class="anec" style="color:var(--encre)">
+      <article><h3>La laine au congélateur</h3><p>Un vieux cône tout sec casse sans arrêt ? Une nuit au congélateur dans un sachet, et le fil reprend un peu d'humidité. Certaines tricoteuses passent aussi le fil sur une bougie blanche, sans parfum, pour le faire glisser.</p></article>
+      <article><h3>L'outil disparu</h3><p>Le chariot se bloque sans raison ? Il faut regarder dessous. La plaque du chariot porte des aimants, et ils ramassent volontiers le petit outil à transférer qu'on cherche depuis une heure.</p></article>
+      <article><h3>Le cri du chariot</h3><p>Un crissement aigu, surtout dans un sens, avec un fil pelucheux : c'est souvent la peluche et l'électricité statique. On brosse, une goutte d'huile sur le rail arrière, et l'on évite l'air trop sec.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>Le grand nettoyage, les huiles, la révision d'une Passap : <a href="https://needlesofsteel.blogspot.com/2024/04/knitting-machine-maintenance-notes.html">Needles of Steel, « Knitting machine maintenance notes »</a>, notes d'une conférence de Neil Collison (2024).</li>
+      <li>Les pannes et leurs causes, le congélateur, la bougie, les aimants : <a href="https://needlesofsteel.blogspot.com/p/troubleshooting-tips.html">Needles of Steel, « MK Troubleshooting tips »</a>.</li>
+      <li>Changer la barre de mousse : <a href="https://designsbystudioc.com/changing-the-sponge-bar-in-a-knitting-machine/">Designs by Studio C, « Changing the sponge bar in a knitting machine »</a>.</li>
+      <li>La prudence avec l'alcool et le rangement au sec sont des conseils de bon sens, à compléter par le manuel de chaque machine.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/motifs.js"></script>
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, onResize, boucle, reduce } = window.Livre, $ = id => document.getElementById(id);
+  const metal = (ctx, y0, y1, a = '#eef1f4', b = '#8f979f') => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
+
+  /* ---- la mousse ---- */
+  {
+    const cv = $('mousse'); let T = 0;
+    function d() {
+      const u = +$('age').value / 100, { ctx, w, h } = fit(cv, 320), s = w / 560, enc = getComputedStyle(document.body).color;
+      ctx.clearRect(0, 0, w, h); ctx.save(); ctx.scale(s, 1);
+      const yb = 214, mou = 34 * (1 - u * 0.62);
+      // chariot qui passe : une came, vue de bout, appuie en rythme
+      const ph = (T % 2600) / 2600, choc = Math.exp(-Math.pow((ph - 0.45) / 0.07, 2)), reb = u * 40 * (ph > 0.42 ? Math.abs(Math.cos((ph - 0.42) * 46)) * Math.exp(-(ph - 0.42) * 7) : 0) + u * 5;
+      // fonture
+      ctx.fillStyle = metal(ctx, yb + 12, yb + 70, '#b9c0c7', '#6e767f'); ctx.beginPath(); ctx.roundRect(20, yb + 12, 440, 50, 4); ctx.fill();
+      ctx.fillStyle = '#59616a'; ctx.fillRect(20, yb + 58, 440, 4);
+      // étrier de la barre
+      const px = 150, haut = yb - 44; ctx.fillStyle = metal(ctx, haut - 14, haut); ctx.beginPath(); ctx.roundRect(px - 10, haut - 14, 110, 14, 3); ctx.fill(); ctx.fillStyle = '#7b838c'; ctx.fillRect(px - 10, haut - 14, 8, 66); ctx.fillRect(px + 92, haut - 14, 8, 66);
+      // aiguille, qui pivote autour de l'arrière
+      const a = Math.atan2(reb, 330);
+      ctx.save(); ctx.translate(60, yb + 6); ctx.rotate(-a);
+      ctx.fillStyle = metal(ctx, -6, 6, '#f7f9fb', '#9aa2ab'); ctx.strokeStyle = '#4a5159'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.roundRect(0, -6, 390, 11, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(236, -30, 18, 26, 3); ctx.fill(); ctx.stroke();   // talon
+      ctx.lineCap = 'round'; for (const [c, l] of [['#4a5159', 8], ['#e6eaee', 5]]) { ctx.strokeStyle = c; ctx.lineWidth = l; ctx.beginPath(); ctx.moveTo(388, 0); ctx.lineTo(440, 0); ctx.arc(440, -9, 9, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(430, -18); ctx.stroke(); }
+      ctx.strokeStyle = '#c2c8cf'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(398, -2); ctx.lineTo(372, -14); ctx.stroke();
+      ctx.restore();
+      // mousse
+      const yM = haut, mE = Math.min(mou, 44), teinte = `hsl(${46 - u * 20} ${70 - u * 40}% ${68 - u * 34}%)`;
+      ctx.fillStyle = teinte; ctx.beginPath(); ctx.moveTo(px, yM); ctx.lineTo(px + 90, yM); ctx.lineTo(px + 90, yM + mE + 9);
+      for (let i = 9; i >= 0; i--) ctx.lineTo(px + i * 10, yM + mE + 9 + (u > 0.55 ? Math.sin(i * 5.1) * 5 * u : 0)); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.18)'; for (let i = 0; i < 40; i++) { const x = px + 4 + (i * 37) % 84, y = yM + 4 + (i * 23) % Math.max(6, mE); ctx.beginPath(); ctx.arc(x, y, 1.6 + (i % 3) * 0.7, 0, 7); ctx.fill(); }
+      if (u > 0.6) { ctx.fillStyle = teinte; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(px + 6 + (i * 29) % 86, yb - 2 + (i % 3) * 2, 2.4, 0, 7); ctx.fill(); } }
+      // plaque du chariot, au-dessus de la tête
+      const heurt = reb > 15; ctx.fillStyle = heurt ? '#e0463c' : '#f3efe6'; ctx.strokeStyle = '#8b7f73'; ctx.beginPath(); ctx.roundRect(420, yb - 52, 116, 16, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(179,32,42,.9)'; ctx.beginPath(); ctx.roundRect(284, yb - 78 + choc * 26, 34, 34, 4); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = enc; ctx.font = '600 14px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('la barre de mousse', (px + 45) * s, haut - 24); ctx.fillText('came', 301 * s, yb - 88); ctx.fillText('plaque du chariot', Math.min(w - 62, 478 * s), yb - 62); ctx.fillText('fonture', 240 * s, yb + 82);
+      if (heurt) { ctx.fillStyle = '#d9302b'; ctx.font = '800 20px system-ui,sans-serif'; ctx.fillText('clac !', 470 * s, yb - 88); }
+    }
+    const txt = () => { const u = +$('age').value; $('ageO').textContent = u < 25 ? 'neuve' : u < 60 ? 'fatiguée' : 'en miettes'; $('ageT').innerHTML = u < 25 ? "<b>Bien épaisse.</b> La mousse presse l'aiguille contre la fonture. La came passe, l'aiguille ne bronche pas." : u < 60 ? "<b>Elle s'aplatit.</b> L'aiguille a du jeu, et sa tête sautille au passage du chariot. Quelques mailles commencent à tomber, sans logique apparente." : "<b>Il n'y a plus de ressort.</b> L'aiguille rebondit jusqu'à toucher la plaque du chariot. Ça cogne, ça coince, et ça plie des aiguilles."; };
+    $('age').oninput = () => { txt(); d(); };
+    $('change').onclick = () => { const a0 = +$('age').value, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 500); $('age').value = a0 * (1 - k); txt(); if (k < 1) requestAnimationFrame(f); else d(); }; requestAnimationFrame(f); };
+    boucle(cv, dt => { if (!reduce) T += dt; d(); }); onResize(d); txt(); d();
+  }
+
+  /* ---- les aiguilles malades ---- */
+  {
+    const cv = $('jeu'), N = 14, MAUX = { tordue: 'tordue', mou: 'clapet qui ne ferme plus', casse: 'crochet cassé', sans: 'clapet perdu' };
+    let A = [], doigt = -1, dit = '', fini = false;
+    function neuf() { A = Array.from({ length: N }, () => ({ mal: '', ouv: 0, but: 0, choisi: false })); const k = Object.keys(MAUX), pos = []; while (pos.length < 4) { const i = 1 + Math.floor(Math.random() * (N - 2)); if (!pos.includes(i)) pos.push(i); } pos.forEach((i, j) => (A[i].mal = k[j])); fini = false; doigt = -1; dit = "<b>À toi.</b> Quatre aiguilles sont à remplacer. Commence par ouvrir les clapets."; }
+    function d() {
+      const { ctx, w, h } = fit(cv, 330), p = w / N, L = Math.min(p * 0.3, 13);
+      const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3a1a18'); g.addColorStop(1, '#23100f'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = metal(ctx, 230, 330, '#b9c0c7', '#6e767f'); ctx.fillRect(0, 232, w, 98);
+      A.forEach((a, i) => {
+        const x = (i + 0.5) * p, r = L * 0.62, y0 = 70, tord = a.mal === 'tordue' ? p * 0.2 : 0;
+        ctx.fillStyle = '#4c545d'; ctx.fillRect(x - L * 0.7, 232, L * 1.4, 98);
+        if (a.choisi) { ctx.fillStyle = fini ? (a.mal ? 'rgba(90,190,110,.35)' : 'rgba(230,70,60,.45)') : 'rgba(255,206,90,.28)'; ctx.beginPath(); ctx.roundRect(x - p * 0.45, 30, p * 0.9, 292, 10); ctx.fill(); }
+        else if (fini && a.mal) { ctx.strokeStyle = '#ffce5a'; ctx.lineWidth = 3; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.roundRect(x - p * 0.45, 30, p * 0.9, 292, 10); ctx.stroke(); ctx.setLineDash([]); }
+        const trait = () => { ctx.beginPath(); ctx.moveTo(x, 322); ctx.lineTo(x, 200); ctx.quadraticCurveTo(x, 130, x + tord, y0 + r); if (a.mal === 'casse') ctx.lineTo(x + tord, y0 - 2); else ctx.arc(x + tord + r, y0 + r, r, Math.PI, 0, false), ctx.lineTo(x + tord + 2 * r, y0 + r * 2.6); };
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#15100f'; ctx.lineWidth = L * 0.62; trait(); ctx.stroke(); ctx.strokeStyle = '#dfe4e9'; ctx.lineWidth = L * 0.42; trait(); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = L * 0.1; trait(); ctx.stroke();
+        if (a.mal !== 'sans') { // clapet : fermé il touche le crochet, ouvert il retombe le long de la tige
+          const px = x + tord * 0.75, py = y0 + r * 8.2, an = -Math.PI / 2 + 0.24 + a.ouv * (Math.PI - 0.42), l = r * 6.1;
+          for (const [c, k] of [['#15100f', 0.5], ['#ffd89a', 0.32]]) { ctx.strokeStyle = c; ctx.lineWidth = L * k; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(an) * l, py + Math.sin(an) * l); ctx.stroke(); }
+          ctx.fillStyle = '#7a5a2c'; ctx.beginPath(); ctx.arc(px, py, L * 0.17, 0, 7); ctx.fill();
+        }
+      });
+      if (doigt >= 0) { const x = doigt * w; ctx.fillStyle = '#f0b998'; ctx.beginPath(); ctx.roundRect(x - 16, -40, 32, 98, 16); ctx.fill(); ctx.fillStyle = '#f9d9c6'; ctx.beginPath(); ctx.roundRect(x - 9, 34, 18, 18, 8); ctx.fill(); }
+      $('jeuT').innerHTML = dit;
+    }
+    cv.onclick = e => { if (fini) return; const r = cv.getBoundingClientRect(), a = A[Math.floor((e.clientX - r.left) / r.width * N)]; if (a) { a.choisi = !a.choisi; const n = A.filter(a => a.choisi).length; dit = `<b>${n} aiguille${n > 1 ? 's' : ''} mise${n > 1 ? 's' : ''} de côté.</b> Il y en a quatre à trouver.`; d(); } };
+    $('ouvre').onclick = () => { A.forEach(a => (a.but = 1)); dit = "<b>Clapets ouverts.</b> Une aiguille sans clapet se repère déjà. Maintenant, le coup de papier !"; };
+    $('papier').onclick = () => { if (!A[0].but) { dit = "<b>Il faut d'abord ouvrir les clapets.</b>"; d(); return; } A.forEach(a => (a.but = a.mal === 'mou' ? 0.55 : 0)); dit = "<b>Clac, clac, clac.</b> Presque tous se sont refermés d'un coup. Un clapet qui reste en route est tordu."; };
+    $('doigt').onclick = () => { doigt = 0; dit = "<b>Le doigt glisse sur les têtes.</b> Là où il accroche, une aiguille n'est plus dans l'alignement."; };
+    $('neuf').onclick = () => { neuf(); d(); };
+    $('verif').onclick = () => { fini = true; const ok = A.filter(a => a.choisi && a.mal).length, faux = A.filter(a => a.choisi && !a.mal).length; dit = (ok === 4 && !faux ? '<b>Diagnostic parfait !</b> ' : `<b>${ok} sur 4${faux ? `, et ${faux} aiguille${faux > 1 ? 's' : ''} saine${faux > 1 ? 's' : ''} jetée${faux > 1 ? 's' : ''}` : ''}.</b> `) + 'Il fallait remplacer : ' + A.map((a, i) => (a.mal ? `la n° ${i + 1} (${MAUX[a.mal]})` : '')).filter(Boolean).join(', ') + '.'; d(); };
+    boucle(cv, dt => { A.forEach(a => (a.ouv += (a.but - a.ouv) * Math.min(1, dt / 90))); if (doigt >= 0) { doigt += dt / 2600; if (doigt > 1.05) doigt = -1; } d(); });
+    neuf(); onResize(d); d();
+  }
+
+  /* ---- le docteur ---- */
+  {
+    const S = [
+      ["Des mailles tombent, toujours au même endroit", [["Une aiguille abîmée", "Repérer sa colonne, vérifier son clapet et sa tige, la remplacer. Cinq minutes."]]],
+      ["Des mailles tombent n'importe où", [["La mousse est aplatie", "Changer la barre : c'est la cause numéro un."], ["Les petites brosses du chariot sont usées", "Surtout si les mailles tombent au milieu. Les nettoyer ou les remplacer."]]],
+      ["Des boucles dépassent sur les bords", [["Le fil n'est pas assez tendu", "Resserrer le tendeur du mât jusqu'à ce que le fil soit juste pincé."], ["Le chariot va trop loin", "S'arrêter dès le « clic », à quelques centimètres du bord."]]],
+      ["Les mailles du bord se serrent ou se défont", [["Le fil est trop tendu", "Desserrer le tendeur du mât."], ["La pelote est trop serrée", "Le fil doit venir sans résistance ; sinon, la rembobiner."]]],
+      ["Le chariot se bloque", [["Un fil est pris dessous", "Ne pas forcer. Retirer la plaque avant, dégager le chariot, démêler doucement."], ["Des aiguilles rebondissent ou sont tordues", "Changer la mousse, remplacer les aiguilles."], ["Tout est sec", "Une goutte d'huile sur le côté des cames et sur les rails."], ["Un outil collé à l'aimant", "Cela arrive plus souvent qu'on ne croit."]]],
+      ["Le motif est faux", [["De la poussière dans le lecteur", "Un coup d'aspirateur dans la fente de la carte ou de la feuille."], ["Le motif ne se fait que par endroits", "Encore la mousse : les aiguilles choisies n'avancent pas toutes."], ["La feuille Mylar est sale ou pâle", "La nettoyer, repasser les cases au feutre : ces lecteurs sont difficiles !"]]],
+      ["Le fil casse", [["Le fil est vieux et sec", "Une nuit au congélateur dans un sachet, ou un voile de paraffine."], ["La tension est trop serrée", "Monter le chiffre du cadran."], ["Un nœud", "Le faire passer à la main, puis tricoter le rang suivant avec douceur."]]],
+      ["Le tricot est irrégulier", [["Le fil accroche en route", "Suivre tout son chemin, de la pelote au chariot."], ["Des peluches dans les disques de tension", "Les démonter et les nettoyer."], ["La plaque du chariot a du jeu", "La remettre bien en place et resserrer ses deux vis."]]],
+    ];
+    const montre = k => { document.querySelectorAll('#symp button').forEach((b, i) => b.setAttribute('aria-pressed', i === k)); $('ordo').innerHTML = `<p class="kicker">Ordonnance</p><h3>« ${S[k][0]} »</h3><dl>${S[k][1].map(c => `<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl><p class="sig">Dr Lulu, spécialiste des fontures</p>`; };
+    $('symp').innerHTML = S.map((s, i) => `<button class="btn" data-i="${i}">${s[0]}</button>`).join('');
+    $('symp').onclick = e => { if (e.target.dataset.i) montre(+e.target.dataset.i); };
+    montre(1);
+  }
+}
+</script>
+</body>
+</html>

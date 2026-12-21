@@ -43,7 +43,7 @@
 
 <header class="band hero">
   <div class="wrap">
-    <p class="kicker">Chapitre 11</p>
+    <p class="kicker">Chapitre</p>
     <h1>L'atelier de motifs</h1>
     <p class="lede">Assez lu, à l'ouvrage ! Un établi pour dessiner ses propres motifs jacquard, vérifier les flottés avant de perforer, imprimer sa carte, et faire les calculs d'échantillon. Les dessins se gardent dans ce navigateur, et se tricotent ensuite sur la machine en 3D.</p>
   </div>
@@ -340,7 +340,7 @@
     const f = flottes();
     const rep = W <= 30 ? 2 : 1;
     const cols = Math.min(W * rep + (rep > 1 ? 0 : 0), 90), rows = Math.min(H * (H <= 30 ? 2 : 1), 110);
-    const sw = Math.min(22, (Wc - 16) / cols), sh = sw * 0.78;
+    const sw = Math.min(22, (Wc - 16) / cols), sh = sw * 0.89;
     const Hc = Math.ceil(rows * sh + 16);
     const { ctx } = fit(cvA, Hc, Wc);
     ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, Wc, Hc);

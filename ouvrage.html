@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vie d'un pull · Maille après maille</title>
+<meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : la vie d'un pull tricoté à la machine. Calcul de l'échantillon et de la jauge, effet d'une erreur d'une maille, calculateur d'augmentations pour une manche, outil à transférer et diminutions, rangs raccourcis, assemblage des quatre morceaux, grafting (couture Kitchener) et blocage.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.res div{background:var(--papier);border-radius:10px;padding:10px 14px;font:14px/1.3 var(--sans);color:var(--doux)}
+.res b{display:block;font:800 26px/1.15 var(--sans);color:var(--rouge);font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){.res b{color:var(--lien)}}
+.slider.l{grid-template-columns:minmax(0,190px) minmax(0,1fr) 62px}
+@media(max-width:560px){.slider.l{grid-template-columns:minmax(0,1fr) 62px}.slider.l input{grid-row:2;grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre</p>
+    <h1>La vie d'un pull</h1>
+    <p class="lede">Une machine tricote un rang en une seconde. Pourtant, un pull prend des heures. C'est que le chariot n'est que le milieu de l'histoire : avant lui, il y a le calcul ; après lui, l'aiguille à laine et la vapeur.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Étape 1</p>
+    <h2>L'échantillon, ou le carré qui sait tout</h2>
+    <div class="cols inv">
+      <div class="sim">
+        <canvas id="ech" aria-label="Un échantillon de tricot entre deux rayures, mesuré à la règle, et la silhouette du pull qui en résulte"></canvas>
+        <div class="ctl">
+          <label class="slider l">40 mailles mesurent <input type="range" id="e40" min="110" max="190" value="143"><output id="e40o"></output></label>
+          <label class="slider l">60 rangs mesurent <input type="range" id="e60" min="100" max="180" value="140"><output id="e60o"></output></label>
+          <label class="slider l">Largeur du pull voulue <input type="range" id="lp" min="30" max="65" value="52"><output id="lpo"></output></label>
+        </div>
+        <div class="res" id="res"></div>
+      </div>
+      <div>
+        <p>Avant de commencer, on tricote un carré d'essai avec le vrai fil et la vraie tension. L'usage, sur une machine ordinaire : <b>40 mailles et 60 rangs</b>, bien délimités par quelques rangs d'une autre couleur. Pour un point en relief, on va jusqu'à 100 sur 100.</p>
+        <p>Ensuite, le plus difficile : attendre. Le tricot sort de la machine étiré par les poids. Il faut le traiter comme on traitera le pull, donc le laver ou le vaporiser, puis le laisser se reposer. Alors seulement, on mesure, à plusieurs endroits.</p>
+        <p>Pourquoi tant de soin ? Parce que l'erreur se multiplie. Si l'on se trompe d'une seule maille sur dix centimètres, un devant de pull gagne ou perd près de deux centimètres, et autant dans le dos.</p>
+        <div class="aside"><h3>Le noir est un farceur</h3><p>Deux pelotes de la même marque peuvent donner deux échantillons différents, rien que par la teinture. Le noir est souvent un fil déjà teint, puis reteint : il se comporte à sa façon. Un échantillon par couleur, donc, quand on veut être sûr.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <p class="kicker">Étape 2</p>
+    <h2>Donner une forme : compter les bords</h2>
+    <div class="cols inv">
+      <div class="sim" style="background:var(--papier)">
+        <canvas id="manche" aria-label="Une manche tricotée de bas en haut, dont les bords s'élargissent selon le calcul"></canvas>
+        <div class="ctl">
+          <label class="slider l">Mailles au poignet <input type="range" id="m0" min="30" max="90" value="54"><output id="m0o"></output></label>
+          <label class="slider l">Mailles en haut <input type="range" id="m1" min="60" max="150" value="110"><output id="m1o"></output></label>
+          <label class="slider l">Rangs de la manche <input type="range" id="mr" min="80" max="220" step="2" value="160"><output id="mro"></output></label>
+          <div class="row"><button class="btn main" id="tric">Tricoter la manche</button></div>
+        </div>
+        <p class="etape" id="mTxt" aria-live="polite"></p>
+      </div>
+      <div>
+        <p>Un tissu, on le coupe aux ciseaux. Un tricot, on lui donne sa forme en route, en mettant plus ou moins d'aiguilles en travail. Les gens du métier appellent cela un tricot <em>proportionné</em>, ou <span lang="en">fully fashioned</span> : pas de chute, pas de surjet, des bords nets.</p>
+        <p>Pour <b>élargir</b>, on avance une aiguille vide au bord : elle prendra le fil au prochain passage. Pour <b>rétrécir</b>, on déplace les mailles avec un petit outil à deux ou trois crochets. L'astuce des bonnes faiseuses : ne pas toucher à la maille du bord, mais à la deuxième ou la troisième. La lisière reste parfaite, et une ligne de mailles penchées souligne l'emmanchure.</p>
+        <p>Reste à répartir ces augmentations bien régulièrement. C'est une vieille énigme d'arithmétique : comment placer 28 marches sur 160 rangs ? Le calcul est ici fait pour toi, prêt à noter dans la marge du modèle.</p>
+        <p>Pour les épaules et les talons, on utilise un autre tour, les <a href="chariot.html">rangs raccourcis</a> : on met des aiguilles en attente, et le tricot prend du volume.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Étape 3</p>
+    <h2>Quatre morceaux deviennent un pull</h2>
+    <div class="sim">
+      <canvas id="asm" aria-label="Un devant, un dos et deux manches à plat qui s'assemblent en un pull"></canvas>
+      <div class="ctl"><label class="slider">Assembler <input type="range" id="av" min="0" max="100" value="0"><output id="avo">0</output></label></div>
+      <p class="etape" id="asmT" aria-live="polite"></p>
+    </div>
+    <div class="cols" style="margin-top:28px">
+      <div>
+        <h3>La couture qui n'existe pas</h3>
+        <p>Pour réunir deux bords sans bourrelet, on a inventé mieux que la couture : le <em>remmaillage</em>. Avec une aiguille à laine, on refait à la main le chemin exact d'un rang de mailles, entre deux tricots encore ouverts. Si la main est bonne, on ne retrouve plus la jonction.</p>
+        <p>Les Anglais l'appellent « couture Kitchener », du nom de Lord Kitchener, ministre de la Guerre en 1914, celui de la célèbre affiche au doigt pointé. Mais la technique est bien plus ancienne que lui : elle fermait déjà la pointe des bas.</p>
+      </div>
+      <div>
+        <h3>Le bain et la vapeur</h3>
+        <p>Dernière étape, la plus magique. On mouille le pull ou on le vaporise, on l'épingle à plat aux bonnes mesures, et l'on attend qu'il sèche. Les mailles, tirées dans tous les sens par la machine, se remettent d'accord entre elles. Les bords cessent de <a href="maille.html">rouler</a>, les motifs s'aplanissent, la laine gonfle.</p>
+        <p>Avec un fil acrylique, prudence : trop de vapeur, et le tricot devient mou pour toujours. Les tricoteuses disent qu'il est « tué ». On garde donc le fer à distance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Des pulls pour ceux qui en avaient besoin</h2>
+    <div class="duo-planches">
+      <figure class="planche">
+        <img src="img/nyu-1917.jpg" width="1024" height="808" loading="lazy" alt="Des femmes en blouse claire actionnent cinq petites machines à chaussettes circulaires dans une salle">
+        <figcaption><b>Université de New York, 1917.</b> Cinq machines à chaussettes, installées pour la Croix-Rouge américaine. La légende d'époque annonce fièrement trois chaussettes à l'heure. À la main, il faut compter des jours pour une paire. Bibliothèque du Congrès, fonds de la Croix-Rouge américaine.</figcaption>
+      </figure>
+      <figure class="planche">
+        <img src="img/ypres-1920.jpg" width="746" height="1024" loading="lazy" alt="Une petite fille en sabots, vêtue de lainages tricotés main, à Ypres en 1920">
+        <figcaption><b>Ypres, Belgique, 1920.</b> « Occupe-toi de ton tricot ». La ville n'est plus que ruines. Les écolières ont reçu de la laine d'Amérique et veillent pour tricoter pulls, écharpes, bonnets et bas, pour elles et pour les plus petits. Bibliothèque du Congrès, fonds de la Croix-Rouge américaine.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>L'échantillon de 40 mailles sur 60 rangs, 100 sur 100 pour les points en relief, le repos, les fils noirs : <a href="https://alessandrina.com/?p=11420">alessandrina.com, « Intro to knitting: gauge swatches »</a>.</li>
+      <li>Le remmaillage et Lord Kitchener, technique plus ancienne que son nom : <a href="https://en.wikipedia.org/wiki/Grafting_(knitting)">Wikipedia, Grafting (knitting)</a>.</li>
+      <li>Les machines à chaussettes de 1917 : <a href="https://www.loc.gov/item/2017672021/">Library of Congress, 2017672021</a>. Les écolières d'Ypres : <a href="https://www.loc.gov/item/2017677123/">Library of Congress, 2017677123</a>. Aucune restriction de publication connue.</li>
+      <li>Le blocage et ses effets : <a href="https://en.wikipedia.org/wiki/Blocking_(textile_arts)">Wikipedia, Blocking (textile arts)</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/motifs.js"></script>
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, tricot, shade, onResize, boucle, reduce } = window.Livre, { PROJETS, MOTIFS } = window.TRICOT, $ = id => document.getElementById(id);
+  const fr = (x, n = 1) => x.toFixed(n).replace('.', ',');
+
+  /* ---- échantillon ---- */
+  function ech() {
+    const l40 = +$('e40').value / 10, l60 = +$('e60').value / 10, L = +$('lp').value;
+    $('e40o').textContent = fr(l40) + ' cm'; $('e60o').textContent = fr(l60) + ' cm'; $('lpo').textContent = L + ' cm';
+    const jm = 400 / l40, jr = 600 / l60, mt = Math.round(L * jm / 10), faux = Math.round(L * (jm + 1) / 10) / jm * 10;
+    $('res').innerHTML = `<div><b>${fr(jm)}</b>mailles pour 10 cm</div><div><b>${fr(jr)}</b>rangs pour 10 cm</div><div><b>${mt}</b>mailles à monter</div><div><b>+${fr(faux - L)} cm</b>si l'on se trompe d'une maille</div>`;
+    const { ctx, w, h } = fit($('ech'), 400), u = Math.min((w - 40) / 21, (h - 50) / 21), sw = l40 * u / 40, sh = l60 * u / 60, x0 = (w - 44 * sw) / 2 + 12, y0 = 38;
+    ctx.fillStyle = '#7e141c'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let x = 0; x < w; x += u) ctx.fillRect(x, 0, 1, h); for (let y = 0; y < h; y += u) ctx.fillRect(0, y, w, 1);
+    const R = []; for (let j = 0; j < 66; j++) R.push(Array.from({ length: 44 }, (_, i) => (j < 3 || j > 62 ? '#e2a93b' : (i === 2 || i === 41) && (j === 32 || j === 33) ? '#e2a93b' : '#ece6d6')));
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(x0 + 5, y0 + 6, 44 * sw, 66 * sh); ctx.fillStyle = '#8d8672'; ctx.fillRect(x0, y0, 44 * sw, 66 * sh);
+    tricot(ctx, R, x0, y0, sw, sh);
+    const regle = (x, y, L2, vert) => { ctx.save(); ctx.translate(x, y); if (vert) ctx.rotate(Math.PI / 2); ctx.fillStyle = '#f3d38a'; ctx.strokeStyle = '#7a5a1c'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(-4, 0, L2 + 8, 24, 3); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#4b3510'; ctx.font = `700 ${Math.min(11, u * 0.6)}px system-ui,sans-serif`; ctx.textAlign = 'center'; for (let c = 0; c * u <= L2 + 1; c++) { ctx.fillRect(c * u - 0.5, 0, 1, c % 5 ? 7 : 11); if (c % (u < 14 ? 5 : 2) === 0 && c) ctx.fillText(c, c * u, 21); } ctx.restore(); };
+    regle(x0 + 2 * sw, 8, l40 * u, false); regle(x0 - 6, y0 + 3 * sh, l60 * u, true);
+  }
+  ['e40', 'e60', 'lp'].forEach(i => ($(i).oninput = ech));
+
+  /* ---- manche ---- */
+  let fait = 1;
+  function plan() {
+    const a = +$('m0').value & ~1, b = Math.max(a, +$('m1').value & ~1), r = +$('mr').value, n = (b - a) / 2;
+    const pas = []; let e = 0; for (let k = 1; k <= r - 6 && pas.length < n; k++) { e += n / (r - 6); if (e >= pas.length + 1 - 1e-9) pas.push(k); }
+    const ec = {}; pas.forEach((p, i) => { const d = p - (i ? pas[i - 1] : 0); ec[d] = (ec[d] || 0) + 1; });
+    return { a, b, r, n, pas, ec };
+  }
+  function manche() {
+    const p = plan(), { ctx, w, h } = fit($('manche'), 380), sw = Math.min((w - 20) / 152, 6), sh = Math.min((h - 26) / p.r, sw * 0.95), H = Math.floor(p.r * fait);
+    $('m0o').textContent = p.a; $('m1o').textContent = p.b; $('mro').textContent = p.r;
+    ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, w, h);
+    const S = PROJETS.pull.rangs, B = PROJETS.pull.fond; let k = 0, larg = p.a;
+    for (let j = 0; j < H; j++) {
+      while (k < p.pas.length && p.pas[k] <= j) { k++; larg += 2; }
+      const x = w / 2 - larg * sw / 2, y = h - 12 - (j + 1) * sh, m = j < 14 ? null : S[(j - 14) % S.length];
+      // bande de tricot : trop de mailles pour les dessiner une à une, on groupe par couleur
+      for (let i = 0; i < larg; i++) { const c = m ? (m.r[((i - larg / 2) % 24 + 24) % 24] ? m.c : B) : i % 2 ? '#1c3f80' : '#3a6fc6'; ctx.fillStyle = shade(c, j % 2 ? 0 : -0.1); ctx.fillRect(x + i * sw, y, sw + 0.4, sh + 0.4); ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x + i * sw, y, sw * 0.22, sh + 0.4); }
+      if (p.pas[k - 1] === j) { ctx.fillStyle = '#ffce5a'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(w / 2 + s * (larg * sw / 2 + 5), y + sh / 2, 2.6, 0, 7); ctx.fill(); } }
+    }
+    const t = Object.entries(p.ec).map(([d, n]) => `${n} fois tous les ${d} rangs`).join(', puis ');
+    $('mTxt').innerHTML = p.n ? `<b>${p.n} augmentations de chaque côté.</b> À répartir ainsi : ${t.replace(/tous les 1 rangs/, 'à chaque rang')}, en les alternant. Chaque point jaune est une aiguille de plus.` : '<b>Une manche toute droite.</b> Rien à calculer !';
+  }
+  ['m0', 'm1', 'mr'].forEach(i => ($(i).oninput = () => { fait = 1; manche(); }));
+  $('tric').onclick = () => { if (reduce) return; fait = 0; const t0 = performance.now(), f = t => { fait = Math.min(1, (t - t0) / 3200); manche(); if (fait < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+
+  /* ---- assemblage ---- */
+  let tex = {};
+  function toile(nom, wm, hm, bas) { // un morceau tricoté, peint une fois
+    const s = 7, sh = s * 0.89, c = document.createElement('canvas'); c.width = wm * s; c.height = hm * sh; const x = c.getContext('2d'), S = PROJETS.pull.rangs, B = PROJETS.pull.fond;
+    x.fillStyle = '#16305f'; x.fillRect(0, 0, c.width, c.height);
+    tricot(x, Array.from({ length: hm }, (_, k) => { const j = hm - 1 - k, m = j < bas ? null : S[(j - bas) % S.length]; return Array.from({ length: wm }, (_, i) => (m ? (m.r[((i - wm / 2) % 24 + 24) % 24] ? m.c : B) : i % 2 ? '#1c3f80' : '#3a6fc6')); }), 0, 0, s, sh);
+    return c;
+  }
+  const lis = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  function asm() {
+    if (!tex.corps) { tex.corps = toile('c', 84, 100, 8); tex.manche = toile('m', 60, 76, 8); }
+    const p = +$('av').value, { ctx, w, h } = fit($('asm'), Math.max(300, Math.min(470, w0() * 0.46))), e = Math.min(w / 860, h / 430);
+    ctx.fillStyle = '#efe2d0'; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.translate(w / 2, h / 2 + 8 * e); ctx.scale(e, e);
+    const LC = 200, HC = 330, HE = 118, col = 34; // demi-largeurs et hauteurs du corps
+    const corps = (dev) => { ctx.beginPath(); ctx.moveTo(-LC / 2, HC / 2); ctx.lineTo(-LC / 2, -HC / 2 + HE); ctx.quadraticCurveTo(-LC / 2 + 4, -HC / 2 + HE * 0.7, -LC / 2 + 16, -HC / 2 + 40); ctx.lineTo(-LC / 2 + 14, -HC / 2 + 22); ctx.lineTo(-col, -HC / 2); ctx.quadraticCurveTo(0, -HC / 2 + (dev ? 52 : 12), col, -HC / 2); ctx.lineTo(LC / 2 - 14, -HC / 2 + 22); ctx.lineTo(LC / 2 - 16, -HC / 2 + 40); ctx.quadraticCurveTo(LC / 2 - 4, -HC / 2 + HE * 0.7, LC / 2, -HC / 2 + HE); ctx.lineTo(LC / 2, HC / 2); ctx.closePath(); };
+    const peint = (t, x, y, W, H, sombre) => { ctx.save(); ctx.shadowColor = 'rgba(60,30,10,.35)'; ctx.shadowBlur = 12 * e; ctx.shadowOffsetY = 4 * e; ctx.fillStyle = '#2b5fb4'; ctx.fill(); ctx.restore(); ctx.save(); ctx.clip(); ctx.drawImage(t, x, y, W, H); if (sombre) { ctx.fillStyle = `rgba(10,15,40,${sombre})`; ctx.fillRect(x, y, W, H); } ctx.restore(); ctx.strokeStyle = 'rgba(10,20,50,.55)'; ctx.lineWidth = 1.4; ctx.stroke(); };
+    const a = lis(5, 32, p), b = lis(36, 62, p), c = lis(66, 88, p), f = lis(90, 100, p);
+    // dos, puis devant posé dessus
+    ctx.save(); ctx.translate(-165 * (1 - a), 0); corps(false); peint(tex.corps, -LC / 2, -HC / 2, LC, HC, 0.28 * a); ctx.restore();
+    const manche = s => {
+      ctx.save(); const LM = 128, HM = 236;
+      // à plat : largeur entière ; fermée : pliée en deux, le long du corps
+      const x0 = s * 370, y0 = 40, x1 = s * 146, y1 = -HC / 2 + 128, ang = s * (-0.38) * b;
+      ctx.translate(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b); ctx.rotate(ang); ctx.scale((1 - 0.42 * c) * (s < 0 ? 1 : -1), 1);
+      ctx.beginPath(); ctx.moveTo(-34, HM / 2); ctx.lineTo(-LM / 2, -HM / 2 + 46); ctx.quadraticCurveTo(-42, -HM / 2 + 30, -26, -HM / 2 + 4); ctx.quadraticCurveTo(0, -HM / 2 - 12, 26, -HM / 2 + 4); ctx.quadraticCurveTo(42, -HM / 2 + 30, LM / 2, -HM / 2 + 46); ctx.lineTo(34, HM / 2); ctx.closePath();
+      peint(tex.manche, -LM / 2, -HM / 2 - 12, LM, HM + 12, 0.1 * c); ctx.restore();
+    };
+    manche(-1); manche(1);
+    ctx.save(); ctx.translate(110 * (1 - a), 0); corps(true); peint(tex.corps, -LC / 2, -HC / 2, LC, HC, 0); ctx.restore();
+    // coutures en train de se faire
+    ctx.strokeStyle = '#ffce5a'; ctx.lineWidth = 4; ctx.setLineDash([9, 6]);
+    if (p > 24 && p < 66) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * col, -HC / 2); ctx.lineTo(s * (LC / 2 - 14), -HC / 2 + 22); ctx.stroke(); }
+    if (p > 50 && p < 90) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * (LC / 2 - 14), -HC / 2 + 22); ctx.lineTo(s * (LC / 2 - 16), -HC / 2 + 40); ctx.quadraticCurveTo(s * (LC / 2 - 4), -HC / 2 + HE * 0.7, s * LC / 2, -HC / 2 + HE); ctx.stroke(); }
+    if (p > 76 && p < 98) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * LC / 2, -HC / 2 + HE); ctx.lineTo(s * LC / 2, -HC / 2 + HE + (HC - HE) * lis(76, 90, p)); ctx.stroke(); }
+    ctx.setLineDash([]);
+    if (f > 0) { ctx.strokeStyle = '#f4f4ef'; ctx.lineWidth = 11 * f; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-col, -HC / 2 + 2); ctx.quadraticCurveTo(0, -HC / 2 + 54, col, -HC / 2 + 2); ctx.stroke(); ctx.strokeStyle = 'rgba(40,60,110,.4)'; ctx.lineWidth = 1.2; for (let i = 0; i <= 16; i++) { const t = i / 16, x = -col + 2 * col * t, y = -HC / 2 + 2 + 4 * 26 * t * (1 - t); ctx.beginPath(); ctx.moveTo(x, y - 5 * f); ctx.lineTo(x, y + 5 * f); ctx.stroke(); } }
+    ctx.restore();
+    $('avo').textContent = p;
+    $('asmT').innerHTML = p < 5 ? "<b>Tout est là, à plat :</b> un dos, un devant à l'encolure plus creuse, et deux manches. Quatre morceaux tricotés à leur forme, sans un coup de ciseaux." : p < 36 ? "<b>Les épaules d'abord.</b> Le devant se pose sur le dos, et l'on réunit les deux épaules." : p < 66 ? "<b>Puis les manches.</b> Le haut arrondi de la manche épouse l'emmanchure." : p < 90 ? "<b>Une seule longue couture</b> de chaque côté : du poignet à l'aisselle, puis de l'aisselle au bas du pull." : "<b>Enfin, le col.</b> On reprend les mailles autour de l'encolure, et on tricote une bordure. Il ne reste qu'à rentrer les fils.";
+  }
+  const w0 = () => $('asm').clientWidth;
+  $('av').oninput = asm;
+  const tout = () => { ech(); manche(); asm(); };
+  onResize(tout); tout();
+}
+</script>
+</body>
+</html>

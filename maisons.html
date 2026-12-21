@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les machines de la maison · Maille après maille</title>
+<meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : l'histoire des machines familiales, de la première Passap en bois (1939) à la fin des années 1990 : Passap à Dietikon, Superba et Singer à Mulhouse, Knittax, Brother au Japon. Frise des marques, comparaison des écartements d'aiguilles, visite guidée d'une Passap Duomatic et d'une Singer 2310.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.salle{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:26px}
+@media (max-width:860px){.salle{grid-template-columns:1fr}}
+.vitrine{position:relative;border-radius:14px;overflow:hidden;background:#2b1513;box-shadow:0 10px 30px rgba(43,21,19,.25)}
+.vitrine img{display:block;width:100%;height:auto}
+.pt{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--rouge);color:#fff;font:800 14px/1 var(--sans);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.45);padding:0}
+.pt::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;opacity:0;animation:pouls 2.4s infinite}
+.pt[aria-pressed=true]{background:#fff;color:var(--rouge);border-color:var(--rouge)}
+@keyframes pouls{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pt::after{animation:none}}
+.bulle{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(27,19,17,.92);color:#f3e9e1;border-radius:12px;padding:12px 16px;font:16px/1.45 var(--serif)}
+.bulle b{font-family:var(--sans);color:#ffb3a8}
+.bulle[hidden]{display:none}
+.cartel{background:var(--papier);border:1px solid var(--trait);border-radius:4px;padding:20px 22px;box-shadow:0 1px 0 var(--trait),0 8px 22px rgba(43,21,19,.08);font-family:var(--sans)}
+.cartel .inv{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+.cartel h3{font:700 26px/1.15 var(--serif);margin:.35em 0 .1em}
+.cartel .sous{color:var(--doux);margin:0 0 14px;font-size:15px}
+.cartel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px}
+.cartel dt{font-weight:700;color:var(--doux)}
+.cartel dd{margin:0}
+.cartel p{font:17px/1.55 var(--serif)}
+.cartel .va{font:600 15px/1.3 var(--sans)}
+.salle+.salle{margin-top:clamp(40px,6vw,80px)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre</p>
+    <h1>Les machines de la maison</h1>
+    <p class="lede">Pendant trois siècles et demi, la machine à tricoter vit à l'atelier ou à l'usine. Puis, en une vingtaine d'années, elle s'installe sur la table du salon. Voici l'histoire de cette petite révolution, dont une partie s'est jouée à Mulhouse.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <p class="kicker">Zurich, 1939</p>
+      <h2>Une planche, des crochets</h2>
+      <p>L'Exposition nationale suisse de 1939 présente un drôle d'objet : une planche de bois, une rangée de simples crochets, et en face un peigne garni de pointes qui ressemblent à des clous. Son inventeur, Ernst Luchsinger, travaille dans le négoce du coton avec son frère Kaspar. Ingénieur passionné de technique, il l'a mise au point avec l'aide d'un émigré hongrois dont l'histoire officielle de la maison ne donne même pas le nom.</p>
+      <p>La machine s'appelle <b>Passap</b>, pour <span lang="de"><i>PAtent-Schnell-Strick-APparat</i></span> : appareil breveté à tricoter vite. Il faut encore faire passer les mailles par-dessus les pointes à la main, mais on va cinq à huit fois plus vite qu'aux aiguilles.</p>
+      <p>Les débuts sont modestes : 30 machines vendues en 1939, 289 en 1940, 298 en 1941. L'atelier déménage à Dietikon, près de Zurich, vers 1942. Après la guerre, les ventes gagnent les pays voisins, dont la France : quelque 55 000 machines en 1954, presque toutes en bois.</p>
+      <p>Cette année-là, tout change. La <b>M 201</b> a un corps d'acier et 201 aiguilles à clapet : la maille se forme enfin toute seule. On en vendra environ 200 000, dont une partie assemblée en France. Puis vient la <b>Duomatic</b>, à deux fontures, lancée en 1959 ou 1960. Pour tenir la cadence, l'usine embauche des équipes de nuit.</p>
+    </div>
+    <div class="sim">
+      <canvas id="passap39" aria-label="Schéma animé : un crochet tire le fil à travers la boucle, puis on fait passer la maille par-dessus une pointe"></canvas>
+      <div class="ctl"><label class="slider">Avancer <input type="range" id="p39" min="0" max="100" value="0"><output id="p39o">0</output></label></div>
+      <p class="etape" id="p39t"></p>
+      <p class="cap">Schéma de principe, d'après la description du fabricant : des crochets sans clapet et un peigne de pointes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sombre-band">
+  <div class="wrap">
+    <h2>Soixante ans sur un fil</h2>
+    <p class="soft">Quatre familles de machines, de la planche de bois à l'ordinateur. Touche une pastille.</p>
+    <div class="sim" style="background:#5f0e15;border-color:#8d2a31">
+      <canvas id="lignes" tabindex="0" aria-label="Frise de quatre marques de machines familiales entre 1935 et 2005"></canvas>
+      <p class="etape" id="ligneTxt" aria-live="polite" style="color:var(--encre)"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="kicker">Mulhouse, 1955</p>
+    <h2>L'instituteur qui fabriquait des machines à tricoter</h2>
+    <div class="cols">
+      <div>
+        <p>Alfred Gloeckler naît en Moselle en 1920. Il est jeune instituteur quand la guerre éclate. En 1940, il est envoyé en Allemagne ; en septembre 1942, il s'évade et passe en zone non occupée pour échapper à l'incorporation de force dans l'armée allemande. Il s'engage en 1944 dans la Première Armée et fait les campagnes du Jura et d'Alsace.</p>
+        <p>Démobilisé en 1949, il s'installe à Mulhouse. Il y tient d'abord, avec un camarade de guerre, un comptoir de métaux précieux et de fournitures dentaires. Puis, en 1955, il fonde avec ses associés une entreprise de mécanique : <b>Superba</b>. Son produit : la machine à tricoter familiale.</p>
+        <p>Au début, on y assemble des pièces venues d'un constructeur suisse. Trois ans plus tard, l'entreprise vend déjà 10 000 machines dans l'année. Elle finit même par racheter deux sociétés de mécanique à Dietikon : la ville de Passap !</p>
+      </div>
+      <div>
+        <p>Ses machines partent dans le monde sous plusieurs noms : Superba, Singer, Phildar, White. Voilà comment une <a href="#salles">Singer de la maison</a>, malgré son nom américain, est née en Alsace, dans la région où sa propriétaire enseignait l'allemand.</p>
+        <p>En 1962, l'usine se met aussi à construire des machines pour l'industrie textile. C'est ce qui la sauvera quand les tricoteuses quitteront les salons. En 1982, l'année de la mort de Gloeckler, elle emploie 640 personnes dans deux usines mulhousiennes.</p>
+        <p>Superba existe toujours, à Mulhouse. Elle ne fait plus de machines à tricoter, mais des lignes qui fixent à la chaleur la torsion des fils de moquette. Le fil, toujours le fil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Et ailleurs ?</h2>
+    <div class="anec">
+      <article style="background:var(--papier)">
+        <span class="year">Knittax</span>
+        <h3>« Le rêve de toutes les ménagères »</h3>
+        <p>C'est ainsi qu'un musée de Westphalie présente la Knittax M2 des années 1950, en tôle laquée rose et noire, avec sa poignée de transport blanche et sa boîte pour la pelote. Jusqu'à 190 mailles, promet la publicité. Le musée qui la conserve n'est pas celui du textile : c'est celui de l'hôpital psychiatrique de Warstein.</p>
+      </article>
+      <article style="background:var(--papier)">
+        <span class="year">Brother</span>
+        <h3>Vingt mille cours de tricot</h3>
+        <p>Au Japon, le fabricant de machines à coudre Brother se lance en 1954 avec un modèle de 160 aiguilles. Pour vendre la machine, il faut apprendre à s'en servir : dans les années 1970, la marque compte jusqu'à 20 000 cours de tricot à travers le pays. En 1971 vient la carte perforée, en 1980 l'électronique.</p>
+      </article>
+      <article style="background:var(--papier)">
+        <span class="year">La fin</span>
+        <h3>Trop de pulls bon marché</h3>
+        <p>À la fin des années 1990, la production s'arrête chez presque tous les fabricants : Passap en 1999, Brother dans les mêmes années. Un pull tout fait coûte alors souvent moins cher que la laine pour le tricoter. Les machines, elles, sont solides : elles passent de grenier en brocante, jusqu'à celles et ceux qui savent encore les faire chanter.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Visite guidée de deux machines</h2>
+    <p>Il y en a des dizaines et des dizaines à la maison. En voici deux, à toucher du doigt : les points rouges ouvrent les explications.</p>
+    <div id="salles"></div>
+  </div>
+</section>
+
+<section class="band rouge-band">
+  <div class="wrap cols inv">
+    <div class="sim">
+      <canvas id="ecart" aria-label="Trois rangées d'aiguilles à l'échelle, avec l'écartement choisi, et le tricot correspondant"></canvas>
+      <div class="ctl"><div class="row" id="ecartB"><button class="btn" data-e="3.6">3,6 mm</button><button class="btn" data-e="4.5">4,5 mm</button><button class="btn" data-e="5">5 mm</button><button class="btn" data-e="9">9 mm</button></div></div>
+      <p class="etape" id="ecartT" style="color:var(--encre)"></p>
+    </div>
+    <div>
+      <h2>Le chiffre qui dit tout : l'écartement</h2>
+      <p>C'est la distance entre deux aiguilles, et la première chose à regarder sur une machine. Elle décide de la grosseur du fil : trop gros, il ne passe pas entre les aiguilles ; trop fin, le tricot bâille.</p>
+      <p>La plupart des Brother ont 4,5 mm, la Passap et la Singer de Mulhouse 5 mm. Pour la grosse laine, il faut une machine à 9 mm ; pour la layette et les fils très fins, une machine à 3,6 mm.</p>
+      <p>C'est aussi pour cela qu'une collection grandit toujours : aucune machine ne sait tout tricoter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>Les débuts de Passap, l'exposition de 1939, les ventes et les modèles : <a href="https://www.needlesofsteel.org.uk/woolleys/passap%20history.pdf">« The history of Passap », texte du fabricant, juillet 1997</a>. Les chiffres sont ceux de l'entreprise. Fin de la production en 1999 : <a href="https://machineknitting.fandom.com/wiki/Passap">Machine Knitting Wiki, Passap</a>.</li>
+      <li>Superba : <a href="https://superba.com/en/about-us">superba.com, « About us »</a> (10 000 machines en 1958, département textile en 1962).</li>
+      <li>Knittax M2 : <a href="https://westfalen.museum-digital.de/object/12425">museum-digital:westfalen, Psychiatriemuseum Warstein</a>.</li>
+      <li>Brother : <a href="https://museum.global.brother/guide/zone/2/55?lang=en">Brother Museum, History Zone</a> (1954, cours de tricot) ; <a href="https://needlesofsteel.blogspot.com/2016/06/history-of-brother-knitting-machines.html">Needles of Steel, « History of Brother knitting machines »</a>, d'après Mary Weaver.</li>
+      <li>Passap Duomatic, deux fontures de 179 aiguilles, écartement de 5 mm : <a href="https://lottozero.org/pfaff-duomatic-80">Lottozero, « Pfaff Duomatic 80 »</a>. Pour Passap, Dietikon et le lecteur Deco, voir aussi le chapitre « Deux fontures ».</li>
+      <li>Singer de la série 2310, fabriquée par S.I.T. à Mulhouse, 180 aiguilles de 5 mm, lecteur optique de feuilles Mylar de 60 mailles sur 88 rangs : <a href="https://machineknitting.fandom.com/wiki/Superba_main?oldid=4271">Machine Knitting Wiki, Superba</a>.</li>
+      <li>Superba et S.I.T. à Mulhouse : <a href="https://www.alsace-histoire.org/netdba/gloeckler-alfred-marcel/">Fédération des sociétés d'histoire et d'archéologie d'Alsace, notice Alfred Gloeckler</a>.</li>
+      <li>Écartements : 3,6 mm (fil fin), 4,5 mm (standard), 5 mm (machines européennes) et 9 mm (grosse laine) : <a href="https://kcguild.org.uk/learn/machine-knitting/about-knitting-machines/">Knitting &amp; Crochet Guild, « About knitting machines »</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/livre.js"></script>
+<script>
+{
+  /* LES MACHINES
+     Pour ajouter une machine : copier un bloc { … }, changer les textes, mettre la photo dans img/.
+     Les points (x, y) sont en pourcentage de la largeur et de la hauteur de la photo. */
+  const MACHINES = [
+    {
+      inv: 'Suisse', nom: 'Passap Duomatic', sous: 'Passap, Dietikon (Suisse)',
+      photo: 'img/passap.jpg', alt: "Une Passap Duomatic rouge et grise posée en biais sur un bureau, avec un livre de modèles ouvert sur un pupitre.",
+      fiche: [
+        ['Pays', 'Suisse, « Made in Switzerland » sur le flanc'],
+        ['Époque', 'Duomatic lancée au tournant des années 1960'],
+        ['Fontures', 'deux, d\'environ 180 aiguilles chacune'],
+        ['Écartement', '5 mm'],
+        ['Motifs', 'poussoirs, puis lecteur de cartes Deco'],
+      ],
+      texte: "La reine des machines à deux fontures. Les deux rangées d'aiguilles se font face en V, et une même course du chariot tricote sur les deux. Elle est rouge, comme il se doit.",
+      ch: ['fontures.html', 'Voir le chapitre « Deux fontures »'],
+      points: [
+        { x: 17, y: 33, t: 'Le chariot', d: "Sur une Passap, on parle de « serrures » : une pour chaque fonture, reliées par un pont. Les boutons rouges règlent la tension de la maille et le travail de chaque serrure." },
+        { x: 46, y: 40, t: 'La fonture arrière', d: "Ses aiguilles forment leurs mailles vers l'arrière : de face, elles montrent leurs bosses. Derrière chacune se cache un poussoir, qui décide si elle tricote." },
+        { x: 45, y: 55, t: 'La fonture avant', d: "Les deux fontures sont inclinées l'une vers l'autre. Le tricot descend entre elles, par la fente du milieu." },
+        { x: 73, y: 70, t: 'PASSAP DUOMATIC', d: "Duo, pour les deux fontures, et matic, pour l'automatisme. Le nom est déposé comme marque en 1968." },
+        { x: 59, y: 26, t: 'Le livre de modèles', d: "Sur le pupitre, des pages de points avec leur réglage. Chaque motif a son code, que l'on reporte sur les serrures avant de tricoter." },
+        { x: 77, y: 10, t: 'Le mât et les tendeurs', d: "Le fil descend du cône, passe par les ressorts du mât, puis rejoint le chariot. Une tension régulière, c'est un tricot régulier." },
+      ],
+    },
+    {
+      inv: 'Mulhouse', nom: 'Singer électronique, série 2310', sous: 'S.I.T., Mulhouse, vendue sous la marque Singer',
+      photo: 'img/singer.jpg', alt: "Une machine à tricoter Singer blanche sur un bureau en bois, avec un lecteur de feuilles transparentes à gauche, un cône de fil bleu marine et des livrets Singer.",
+      fiche: [
+        ['Pays', 'France : fabriquée à Mulhouse'],
+        ['Époque', "l'ère électronique, années 1980"],
+        ['Fonture', 'une, de 180 aiguilles'],
+        ['Écartement', '5 mm'],
+        ['Motifs', 'lecteur optique de feuilles Mylar, 60 mailles sur 88 rangs'],
+      ],
+      texte: "Elle porte le nom de Singer, mais elle est alsacienne : les machines Singer vendues en Europe sortaient pour beaucoup des ateliers S.I.T. de Mulhouse, qui fabriquaient aussi les Superba. Son lecteur suit, rang après rang, un dessin tracé au feutre.",
+      ch: ['cartes.html', 'Voir le chapitre « Du trou à la maille »'],
+      points: [
+        { x: 18, y: 30, t: 'Le lecteur de Mylar', d: "On dessine le motif au feutre noir sur une feuille transparente quadrillée, la Mylar. Une cellule lit la feuille à la lumière et dit à chaque aiguille si elle doit tricoter le fil du fond ou celui du motif. Plus besoin de perforer." },
+        { x: 46, y: 14, t: 'Le livret Memo-Matic', d: "Memo-Matic, c'était le nom des machines Singer à cartes perforées, qui « se souviennent » du motif. Le livret orange vient de cette famille." },
+        { x: 61, y: 18, t: 'Le catalogue de points', d: "Le livret des modèles 1110, 2110, 1310 et 2310 : une même famille de machines, des plus simples aux électroniques." },
+        { x: 54, y: 42, t: 'Le cône de fil', d: "Les tricoteuses à la machine achètent leur fil en cônes : des centaines de mètres sans un nœud." },
+        { x: 41, y: 48, t: 'Les poids', d: "On les accroche au bas du tricot pour le tirer vers le bas : sans eux, les mailles remonteraient avec les aiguilles." },
+        { x: 74, y: 62, t: 'Le chariot', d: "La grande molette ronde règle la taille de la maille, comme le cadran de tension du chapitre « Le chariot ». Les boutons autour règlent le travail des cames : c'est là qu'on choisit son point." },
+        { x: 85, y: 47, t: 'Les dessins prêts à lire', d: "Sur la table, des feuilles déjà dessinées attendent leur tour dans le lecteur." },
+        { x: 20, y: 81, t: 'Le serre-table', d: "La machine se fixe au bord de la table par deux serre-joints. Le chariot fait des allers-retours vigoureux : il ne faut pas que tout glisse." },
+      ],
+    },
+  ];
+
+  const salles = document.getElementById('salles');
+  MACHINES.forEach((m, mi) => {
+    const s = document.createElement('div'); s.className = 'salle';
+    s.innerHTML = `
+      <figure class="vitrine">
+        <img src="${m.photo}" alt="${m.alt}" loading="${mi ? 'lazy' : 'eager'}">
+        ${m.points.map((p, i) => `<button class="pt" style="left:${p.x}%;top:${p.y}%" aria-label="${p.t}" aria-pressed="false" data-i="${i}">${i + 1}</button>`).join('')}
+        <div class="bulle" hidden aria-live="polite"></div>
+      </figure>
+      <div class="cartel">
+        <span class="inv">${m.inv}</span>
+        <h3>${m.nom}</h3>
+        <p class="sous">${m.sous}</p>
+        <dl>${m.fiche.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+        <p>${m.texte}</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn main visite">▶ Visite guidée</button>
+        </div>
+        <a class="va" href="${m.ch[0]}">${m.ch[1]} →</a>
+      </div>`;
+    salles.appendChild(s);
+    const fig = s.querySelector('.vitrine'), bulle = fig.querySelector('.bulle'), pts = [...fig.querySelectorAll('.pt')];
+    let ouvert = -1, minuteur = null;
+    const montre = i => {
+      ouvert = i;
+      pts.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+      if (i < 0) { bulle.hidden = true; return; }
+      const p = m.points[i];
+      bulle.innerHTML = `<b>${i + 1}. ${p.t}</b><br>${p.d}`; bulle.hidden = false;
+      // la bulle se met en haut si le point est en bas
+      bulle.style.top = p.y > 55 ? '12px' : 'auto'; bulle.style.bottom = p.y > 55 ? 'auto' : '12px';
+    };
+    const stop = () => { clearInterval(minuteur); minuteur = null; s.querySelector('.visite').textContent = '▶ Visite guidée'; };
+    pts.forEach((b, i) => (b.onclick = e => { e.stopPropagation(); stop(); montre(ouvert === i ? -1 : i); }));
+    fig.addEventListener('click', () => { stop(); montre(-1); });
+    s.querySelector('.visite').onclick = e => {
+      if (minuteur) { stop(); return; }
+      e.target.textContent = '❚❚ Pause';
+      montre(0);
+      minuteur = setInterval(() => { if (ouvert + 1 >= m.points.length) { stop(); montre(-1); } else montre(ouvert + 1); }, 5200);
+    };
+  });
+
+  const { fit, tricot, onResize, boucle, reduce } = window.Livre, $ = id => document.getElementById(id);
+
+  /* ---- la planche de 1939 : un crochet, une pointe ---- */
+  {
+    const cv = $('passap39'), TX = [[0, "<b>Au repos.</b> Le crochet tient la maille. À côté, la pointe attend."], [18, "<b>On pousse le crochet.</b> La vieille maille glisse le long de la tige, et le fil neuf se pose devant."], [45, "<b>On tire.</b> Le crochet ramène le fil. Mais il n'a pas de clapet : rien ne se referme."], [66, "<b>On aide à la main.</b> Le peigne de pointes retient la vieille maille et la fait passer par-dessus le crochet."], [90, "<b>Une maille !</b> Et toutes les aiguilles d'un rang ont fait la même chose. L'aiguille à clapet, elle, s'en serait chargée toute seule."]];
+    const ease = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+    function d() {
+      const p = +$('p39').value, { ctx, w, h } = fit(cv, 300), y = 128, sc = w / 560;
+      ctx.clearRect(0, 0, w, h); ctx.save(); ctx.scale(sc, 1);
+      ctx.fillStyle = '#b98a58'; ctx.beginPath(); ctx.roundRect(330, y - 46, 230, 92, 8); ctx.fill();
+      ctx.strokeStyle = 'rgba(90,55,20,.35)'; ctx.lineWidth = 1.5; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(334, y - 36 + i * 15); ctx.bezierCurveTo(400, y - 42 + i * 15, 470, y - 26 + i * 15, 556, y - 36 + i * 15); ctx.stroke(); }
+      const sort = ease(8, 30, p) - ease(42, 64, p) * 1.25 + ease(92, 100, p) * 0.25, hx = 300 - sort * 130;
+      const fil = (pts, c, l) => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [k, a] of [['rgba(0,0,0,.35)', l + 3], [c, l], ['rgba(255,255,255,.35)', l * 0.25]]) { ctx.strokeStyle = k; ctx.lineWidth = a; ctx.beginPath(); ctx.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) ctx.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); ctx.lineTo(...pts[pts.length - 1]); ctx.stroke(); } };
+      // tricot accroché : la vieille maille
+      const saute = ease(64, 86, p), vx = 300 - saute * 58, vy = y - Math.sin(saute * Math.PI) * 44;
+      fil([[vx - 40 - saute * 20, 270], [vx - 26, 200], [vx - 14, vy + 24], [vx, vy - 14], [vx + 14, vy + 24], [vx + 2, 200], [vx - 10 - saute * 20, 270]], '#b3202a', 11);
+      // aiguille
+      ctx.lineCap = 'round'; for (const [c, l] of [['#4d5359', 10], ['#d6dadd', 6]]) { ctx.strokeStyle = c; ctx.lineWidth = l; ctx.beginPath(); ctx.moveTo(470 + (hx - 300), y); ctx.lineTo(hx, y); ctx.arc(hx, y + 9, 9, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(hx + 9, y + 18); ctx.stroke(); }
+      // fil neuf
+      if (p > 20) { const t = ease(20, 34, p), fx = Math.max(hx + 2, 170); fil([[fx - 4, y + 8 - 130 * (1 - t) - 10], [hx + 3, y + 9 - 130 * (1 - t)], [fx - 2, y + 60 - 60 * (1 - t)], [fx - 40, y + 104 - 90 * (1 - t)]], '#e9b04a', 9); }
+      // pointe du peigne
+      const py = y - 60 + ease(62, 72, p) * 26 - ease(80, 92, p) * 26, pxx = 318 - saute * 66;
+      ctx.strokeStyle = '#5b4a38'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(pxx, 14); ctx.lineTo(pxx, py + 18); ctx.stroke(); ctx.strokeStyle = '#cbbfae'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#b98a58'; ctx.beginPath(); ctx.roundRect(pxx - 70, 4, 140, 22, 5); ctx.fill();
+      ctx.restore();
+      ctx.font = '600 13px system-ui,sans-serif'; ctx.fillStyle = getComputedStyle(document.body).color; ctx.fillText('peigne de pointes', (pxx + 76) * sc, 20); ctx.fillText('crochet', 420 * sc, y - 56);
+      $('p39o').textContent = p; $('p39t').innerHTML = TX.filter(t => p >= t[0]).pop()[1];
+    }
+    $('p39').oninput = d; onResize(d); d();
+  }
+
+  /* ---- la frise des marques ---- */
+  {
+    const L = [
+      { n: 'Passap', c: '#ff8f7d', a: 1939, b: 1999, e: [[1939, "Première machine, en bois, à une rangée de crochets, montrée à l'Exposition nationale suisse. 30 exemplaires vendus."], [1954, "M 201 : corps d'acier, 201 aiguilles à clapet. Environ 200 000 vendues."], [1959, "La Duomatic, à deux fontures reliées. Plus d'un million de machines de cette famille, selon le fabricant."], [1988, "Electronic 6000 : une console électronique dicte le motif."], [1999, "Fin de la fabrication."]] },
+      { n: 'Superba / Singer', c: '#ffd27a', a: 1955, b: 1990, flou: 1, e: [[1955, "Alfred Gloeckler fonde Superba à Mulhouse."], [1958, "10 000 machines vendues dans l'année."], [1962, "L'usine se tourne aussi vers les machines textiles industrielles, son métier d'aujourd'hui."], [1982, "640 salariés dans deux usines mulhousiennes. C'est l'époque des machines électroniques à lecteur de Mylar, comme la Singer 2310."]] },
+      { n: 'Knittax', c: '#b9e3c0', a: 1950, b: 1968, flou: 2, e: [[1955, "La Knittax M2, en tôle rose et noire, « le rêve de toutes les ménagères » des années 1950. Les dates exactes de la marque restent à préciser."]] },
+      { n: 'Brother', c: '#bcd6ff', a: 1954, b: 1998, flou: 1, e: [[1954, "KH1 : 160 aiguilles. La première diversification du fabricant de machines à coudre."], [1960, "KH-511 : quatre boutons pour choisir les aiguilles."], [1971, "KH-800 : la carte perforée, sur 12 mailles."], [1973, "KH-810 : la carte passe à 24 mailles."], [1980, "KH-910 : la première Brother électronique."]] },
+    ];
+    const cv = $('lignes'), A0 = 1935, A1 = 2003; let sel = [0, 0], zones = [];
+    function d() {
+      const w0 = cv.clientWidth, pt = w0 < 560, hl = 64, { ctx, w, h } = fit(cv, L.length * hl + 40), g = pt ? 14 : 150, X = a => g + (a - A0) / (A1 - A0) * (w - g - 18);
+      ctx.clearRect(0, 0, w, h); zones = [];
+      ctx.font = '600 13px system-ui,sans-serif'; ctx.textAlign = 'center';
+      for (let a = 1940; a <= 2000; a += 10) { ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(a), 0); ctx.lineTo(X(a), h - 26); ctx.stroke(); ctx.fillStyle = '#f0c9c2'; if (!pt || a % 20 === 0) ctx.fillText(a, X(a), h - 8); }
+      L.forEach((l, k) => {
+        const y = k * hl + (pt ? 42 : 32), x1 = X(l.a), x2 = X(l.b), gr = ctx.createLinearGradient(x1, 0, x2, 0);
+        gr.addColorStop(0, l.flou === 2 ? l.c + '00' : l.c); gr.addColorStop(0.3, l.c); gr.addColorStop(0.75, l.c); gr.addColorStop(1, l.flou ? l.c + '00' : l.c);
+        ctx.strokeStyle = gr; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+        ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 2; for (let x = x1 + 4; x < x2; x += 8) { ctx.beginPath(); ctx.moveTo(x, y + 4); ctx.lineTo(x + 5, y - 4); ctx.stroke(); }
+        ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '700 15px system-ui,sans-serif'; ctx.fillText(l.n, pt ? 4 : 8, pt ? y - 18 : y + 5);
+        l.e.forEach((e, i) => {
+          const x = X(e[0]), on = sel[0] === k && sel[1] === i; zones.push([x, y, k, i]);
+          ctx.fillStyle = on ? '#fff' : '#7e141c'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, on ? 12 : 9, 0, 7); ctx.fill(); ctx.stroke();
+        });
+      });
+      const e = L[sel[0]].e[sel[1]]; $('ligneTxt').innerHTML = `<b>${L[sel[0]].n}, ${sel[0] === 2 ? 'années 1950' : e[0]}.</b> ${e[1]}`;
+    }
+    cv.onclick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let b = null, bd = 34; zones.forEach(z => { const q = Math.hypot(z[0] - x, (z[1] - y) * 0.8); if (q < bd) { bd = q; b = z; } }); if (b) { sel = [b[2], b[3]]; d(); } };
+    cv.onkeydown = e => { const s = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!s) return; e.preventDefault(); const k = Math.max(0, Math.min(3, sel[0] + s[0])); sel = [k, Math.max(0, Math.min(L[k].e.length - 1, sel[1] + s[1]))]; d(); };
+    onResize(d); d();
+  }
+
+  /* ---- l'écartement ---- */
+  {
+    const cv = $('ecart'); let e = 4.5;
+    const TX = { 3.6: "<b>3,6 mm : le fil fin.</b> Layette, châles, mailles presque invisibles.", 4.5: "<b>4,5 mm : le standard japonais.</b> Celui de presque toutes les Brother à cartes.", 5: "<b>5 mm : l'européenne.</b> Passap, Superba, Singer de Mulhouse. À peine plus large, mais les aiguilles ne s'échangent pas.", 9: "<b>9 mm : la grosse laine.</b> Deux fois moins de mailles pour la même largeur, et un pull en un après-midi." };
+    function d() {
+      const { ctx, w, h } = fit(cv, 330), mm = w / 78, p = e * mm, n = Math.floor((w - 12) / p), x0 = (w - n * p) / 2;
+      ctx.fillStyle = '#2b1513'; ctx.fillRect(0, 0, w, h);
+      const g = ctx.createLinearGradient(0, 0, 0, 84); g.addColorStop(0, '#c9ced4'); g.addColorStop(1, '#8d949d'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, 84);
+      const R = Math.ceil((h - 104) / (p * 0.8)) + 1; tricot(ctx, Array.from({ length: R }, (_, j) => Array.from({ length: n }, (_, i) => ((i + j) % 6 === 0 ? '#f6eee2' : '#d9302b'))), x0, 108, p, p * 0.8);
+      for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * p, l = Math.max(2, p * 0.16); ctx.fillStyle = '#6c737c'; ctx.fillRect(x - l, 0, l * 2, 84); ctx.lineCap = 'round'; for (const [c, k] of [['#3c4249', 1.5], ['#eef1f4', 0.9]]) { ctx.strokeStyle = c; ctx.lineWidth = l * k; ctx.beginPath(); ctx.moveTo(x, 6); ctx.lineTo(x, 104); ctx.arc(x + l * 1.1, 104, l * 1.1, Math.PI, 0, true); ctx.stroke(); } }
+      ctx.fillStyle = '#ffd27a'; ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 2; const a = x0 + p * 0.5, b = a + p; ctx.fillStyle = 'rgba(43,21,19,.86)'; ctx.beginPath(); ctx.roundRect(a - 8, 26, Math.max(110, p + 16), 34, 6); ctx.fill(); ctx.beginPath(); ctx.moveTo(a, 32); ctx.lineTo(a, 42); ctx.moveTo(b, 32); ctx.lineTo(b, 42); ctx.moveTo(a, 37); ctx.lineTo(b, 37); ctx.stroke(); ctx.fillStyle = '#ffd27a'; ctx.font = '700 13px system-ui,sans-serif'; ctx.fillText(String(e).replace('.', ',') + ' mm', b + 8, 42);
+      const cm = 10 * mm, xr = w - cm - 14; ctx.fillStyle = 'rgba(27,12,10,.8)'; ctx.beginPath(); ctx.roundRect(xr - 8, h - 36, cm + 16, 30, 6); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(xr, h - 14); ctx.lineTo(xr + cm, h - 14); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('1 cm', xr + cm / 2, h - 20); ctx.textAlign = 'left';
+      document.querySelectorAll('[data-e]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.e === e)); $('ecartT').innerHTML = TX[e];
+    }
+    $('ecartB').onclick = ev => { if (ev.target.dataset.e) { e = +ev.target.dataset.e; d(); } };
+    onResize(d); d();
+  }
+}
+</script>
+</body>
+</html>

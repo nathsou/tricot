@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le pull, l'écharpe et Lulu · Maille après maille</title>
+<meta name="claude:search" content="Chapitre d'un livre interactif sur les machines à tricoter : les tricots de la maison relevés maille par maille. Lulu le dragon en photo et en grille avec un curseur, les bandes partagées par le pull et l'écharpe, le bonnet en largeur doublée, la règle des 24 mailles, l'étoile de Selbu et le Fair Isle.">
+<link rel="stylesheet" href="css/livre.css">
+<style>
+.compare{position:relative;border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;background:#1e3c35}
+.compare img,.compare canvas{display:block;width:100%;height:auto}
+.compare canvas{position:absolute;inset:0;height:100%;border-radius:0}
+.compare .barre{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.6);pointer-events:none}
+.compare .barre::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--rouge);color:#fff;border:3px solid #fff;border-radius:999px;padding:9px 10px;font:700 14px/1 var(--sans);white-space:nowrap}
+.compare .tag{position:absolute;top:10px;font:700 13px/1 var(--sans);background:rgba(27,19,17,.8);color:#fff;border-radius:999px;padding:7px 12px;pointer-events:none}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);margin-top:18px}
+.pieces canvas{display:block;width:100%;border-radius:10px}
+.pieces figcaption{font:600 15px/1.4 var(--sans);margin-top:8px;color:var(--doux)}
+.paire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.paire img,.paire canvas{display:block;width:100%;border-radius:10px}
+.paire figcaption{grid-column:1/-1;font:15px/1.5 var(--sans)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <p class="kicker">Chapitre</p>
+    <h1>Le pull, l'écharpe et Lulu</h1>
+    <p class="lede">Trois tricots faits à la machine, relevés maille par maille à partir des photos. En les comparant, on tombe sur un petit secret de fabrication : le pull et l'écharpe sont presque le même tricot.</p>
+  </div>
+  <div class="hero-tricot"></div>
+</header>
+
+<main>
+<section class="band">
+  <div class="wrap cols inv">
+    <div class="sim">
+      <div class="compare" id="cmp" role="slider" tabindex="0" aria-label="Curseur entre la photo de Lulu et sa grille" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img src="img/lulu-plat.jpg" width="672" height="728" alt="Lulu tricoté en écru sur vert sapin, photographié sur l'écharpe et redressé">
+        <canvas id="grille" aria-hidden="true"></canvas>
+        <span class="tag" style="left:10px">photo</span><span class="tag" style="right:10px" id="tagD">grille</span>
+        <div class="barre" id="barre"></div>
+      </div>
+      <div class="ctl"><div class="row"><span class="lbl">À droite :</span>
+        <button class="btn" data-g="grille" aria-pressed="true">La grille</button>
+        <button class="btn" data-g="mailles" aria-pressed="false">Les mailles</button>
+        <button class="btn" data-g="calque" aria-pressed="false">Le calque</button></div></div>
+      <p class="cap">Fais glisser la barre. La photo de l'écharpe a été redressée pour que chaque maille tombe dans sa case.</p>
+    </div>
+    <div>
+      <p class="kicker">19 mailles, 24 rangs</p>
+      <h2>Lulu, maille pour maille</h2>
+      <p>Lulu est un dragon en peluche. Pour entrer dans un tricot, il lui a fallu perdre tous ses détails sauf l'essentiel : deux petites cornes au milieu du front, deux oreilles, deux yeux immenses, deux narines et un museau.</p>
+      <p>Son portrait tient dans 19 colonnes et 24 rangs, soit 456 cases. Chaque case pose une seule question : fil clair ou fil foncé ? Tout le reste, c'est l'œil de celui qui regarde qui l'ajoute.</p>
+      <p>Regarde ses yeux : dans chacun, une seule maille foncée, tout en haut, suffit à faire un regard. Déplace-la d'une case dans <a href="atelier.html">l'atelier de motifs</a>, et Lulu louche.</p>
+      <div class="lulu"><canvas id="spr" aria-hidden="true"></canvas><p>Mes flottés, au-dessus des yeux, filent sur neuf mailles derrière mon front. Et tout en haut, à la pointe, il n'y a qu'une maille claire : le fil file derrière jusqu'à la pointe du Lulu voisin !</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap">
+    <h2>Le secret des bandes partagées</h2>
+    <p>Posés côte à côte, le pull et l'écharpe racontent la même histoire de bas en haut : des étoiles, un zigzag semé de petites croix, des sapins, des losanges. Puis vient le grand personnage. Sur le pull, ce sont deux rennes face à face. Sur l'écharpe, au même endroit exactement, c'est Lulu : il a pris la place des rennes.</p>
+    <div class="row" id="bandes" style="margin-top:16px"><span class="lbl">Montrer :</span></div>
+    <div class="pieces">
+      <figure><canvas id="cvPull" aria-label="Le pull, tricoté bande par bande"></canvas><figcaption>Le pull bleu : 48 mailles de large ici, deux répétitions</figcaption></figure>
+      <figure><canvas id="cvEch" aria-label="L'écharpe, tricotée bande par bande"></canvas><figcaption>L'écharpe verte : deux Lulu de front</figcaption></figure>
+    </div>
+    <p class="etape" id="bandeTxt" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Les originaux</h2>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))">
+      <figure class="paire">
+        <img src="img/pull.jpg" alt="Le pull bleu jacquard : sapins verts, étoiles marine et rennes blancs" loading="lazy">
+        <img src="img/echarpe.jpg" alt="L'écharpe verte jacquard : deux Lulu, des sapins et des étoiles écrus" loading="lazy">
+        <figcaption><b>Le pull et l'écharpe.</b> Sur le pull, trois fils de contraste se relaient sur le bleu roi : vert pour les sapins, marine pour les étoiles et les petites frises, blanc pour les rennes et les rayures. Mais jamais plus de deux couleurs dans un même rang : la machine n'a que deux fils à la fois dans son chariot. L'écharpe, elle, garde le même écru du début à la fin.</figcaption>
+      </figure>
+      <figure class="paire">
+        <img src="img/bonnet.jpg" alt="Le bonnet gris tricoté avec Lulu en rouge" loading="lazy">
+        <canvas id="cvBonnet" aria-label="Le bonnet reproduit maille par maille"></canvas>
+        <figcaption><b>Le bonnet.</b> Le même Lulu, case pour case, mais chaque maille du dessin est tricotée deux fois, côte à côte. Lulu passe de 19 à 38 mailles de large sans changer de hauteur : d'où sa bonne tête écrasée. C'est aussi ce bonnet qui a permis de vérifier le relevé : une maille douteuse sur l'écharpe se lit ici en double.</figcaption>
+      </figure>
+    </div>
+    <div class="cols" style="margin-top:36px">
+      <figure><img src="img/lulu.jpg" alt="Lulu, la peluche dragon" loading="lazy" style="border-radius:14px;display:block"><figcaption class="note soft" style="margin-top:8px">Et voici le modèle, en chair et en peluche.</figcaption></figure>
+      <div>
+        <h3>Comment on relève un motif sur une photo</h3>
+        <p>On commence par compter : une maille endroit est un V, et les V s'empilent en colonnes bien droites. Sur l'écharpe, une maille mesure 0,89 fois sa largeur en hauteur ; il faut en tenir compte, sinon Lulu sort trop grand.</p>
+        <p>Ensuite, on pose une grille sur la photo et on la tord jusqu'à ce qu'elle suive le tricot, qui n'est jamais bien plat. Enfin, on lit chaque case, une à une, et on vérifie avec une autre répétition du même dessin.</p>
+        <p>Le relevé a même gardé les petites surprises de l'original. Regarde bien le ventre des deux rennes : ils devraient être le miroir exact l'un de l'autre, et pourtant il s'en faut de deux mailles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panneau)">
+  <div class="wrap cols inv">
+    <div class="sim" style="background:var(--papier)">
+      <canvas id="div" aria-label="Une bande de tricot dont le motif se répète sur la largeur choisie, comparée aux 24 colonnes d'une carte"></canvas>
+      <div class="ctl"><label class="slider">Largeur du motif <input type="range" id="lm" min="2" max="24" value="6"><output id="lmO">6</output></label></div>
+      <p class="etape" id="divTxt" aria-live="polite"></p>
+    </div>
+    <div>
+      <h2>Le nombre magique : 24</h2>
+      <p>Toutes les bandes de ces tricots obéissent à la même règle : elles se répètent toutes les 24 mailles, la largeur d'une carte perforée courante. Lulu et ses voisins, les rennes, la grande étoile et sa petite fleur prennent la carte entière. Les sapins y tiennent deux fois, les losanges quatre fois.</p>
+      <p>Pourquoi 24 ? Parce que c'est un nombre très partageable : par 2, 3, 4, 6, 8 et 12. Un motif de 7 mailles, lui, se cogne au bord de la carte et se casse à chaque répétition. Essaie avec le curseur.</p>
+      <p>C'est grâce à cette largeur commune qu'on peut empiler les bandes à volonté, comme des wagons, et remplacer des rennes par un dragon sans rien changer au reste.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band rouge-band">
+  <div class="wrap">
+    <h2>D'où viennent ces motifs</h2>
+    <div class="anec" style="color:var(--encre)">
+      <article>
+        <span class="year">1857</span>
+        <h3>L'étoile de Selbu</h3>
+        <p>Dans la vallée de Selbu, en Norvège, la jeune Marit Gulsetbrudal (plus tard Emstad) tricote pour l'église des moufles noir et blanc ornées d'une étoile à huit branches. Les voisines les adorent, et l'étoile fait le tour du monde. C'est elle que l'on retrouve sur le pull et sur l'écharpe. Le motif existait sans doute déjà ailleurs en Norvège : Marit l'a rendu célèbre.</p>
+      </article>
+      <article>
+        <span class="year">1921</span>
+        <h3>Un prince lance la mode</h3>
+        <p>Le prince de Galles, futur Édouard VIII, joue au golf à St Andrews en pull Fair Isle, du nom d'une petite île des Shetland. Pour le musée Victoria and Albert, c'est le départ d'une vraie folie du pull tricoté ; pour la spécialiste Alice Starmore, l'événement le plus important de l'histoire commerciale du Fair Isle.</p>
+      </article>
+      <article>
+        <span class="year">2 fils</span>
+        <h3>La règle de l'île</h3>
+        <p>Sur Fair Isle, on change souvent de couleur d'un rang à l'autre, mais on ne tricote jamais plus de deux couleurs dans le même rang. À la main, c'est une question de doigts : un fil dans chaque main. À la machine, c'est le chariot qui n'a que deux guide-fils. Le résultat est le même, et le pull bleu suit la règle à la lettre.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Sources du chapitre</h2>
+    <ul class="src">
+      <li>Les motifs : relevés sur les photos du pull, de l'écharpe et du bonnet, vérifiés sur deux répétitions du dessin quand elles sont visibles.</li>
+      <li>Marit Emstad et la rose de Selbu : <a href="https://en.wikipedia.org/wiki/Marit_Emstad">Wikipedia, Marit Emstad</a> ; <a href="https://en.wikipedia.org/wiki/Selbuvott">Wikipedia, Selbuvott</a>. Selon les récits, 1855 à 1857.</li>
+      <li>Le prince de Galles et le Fair Isle : <a href="https://www.vam.ac.uk/articles/the-fashionable-sweater">Victoria and Albert Museum, « The fashionable sweater »</a>.</li>
+      <li>Deux couleurs par rang : <a href="https://en.wikipedia.org/wiki/Fair_Isle_(technique)">Wikipedia, Fair Isle (technique)</a>.</li>
+      <li>Cartes de 24 mailles : <a href="https://alessandrina.com/2015/09/03/brother-kms-punchcards-and-their-use/">alessandrina.com, « Brother KMs: punchcards and their use »</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="js/motifs.js"></script>
+<script src="js/livre.js"></script>
+<script>
+{
+  const { fit, tricot, shade, onResize, luluSprite } = window.Livre, { MOTIFS, PROJETS, RATIO } = window.TRICOT;
+  const $ = id => document.getElementById(id);
+  luluSprite($('spr'));
+
+  /* ---- photo / grille ---- */
+  const cmp = $('cmp'), gr = $('grille'), NC = 21, NR = 26, ECRU = '#ece6d6', VERT = '#1e3c35';
+  // La photo montre une maille de marge autour de Lulu, entre deux rayures claires.
+  const cases = Array.from({ length: NR }, (_, j) => Array.from({ length: NC }, (_, i) => (j === 0 || j === NR - 1 ? 1 : MOTIFS.lulu.grid[j - 1][i + 2])));
+  let part = 0.5, mode = 'grille';
+  function dessineGrille() {
+    const { ctx, w, h } = fit(gr, cmp.clientHeight, cmp.clientWidth), sw = w / NC, sh = h / NR, x0 = part * w;
+    gr.style.height = '100%';
+    ctx.clearRect(0, 0, w, h); ctx.save();
+    ctx.beginPath(); ctx.rect(x0, 0, w, h); ctx.clip();
+    if (mode === 'mailles') { ctx.fillStyle = shade(VERT, -0.5); ctx.fillRect(0, 0, w, h); tricot(ctx, cases.map(r => r.map(v => (v ? ECRU : VERT))), 0, 0, sw, sh); }
+    else cases.forEach((r, j) => r.forEach((v, i) => {
+      if (mode === 'grille') { ctx.fillStyle = v ? ECRU : VERT; ctx.fillRect(i * sw, j * sh, sw + 0.5, sh + 0.5); ctx.strokeStyle = 'rgba(140,140,120,.45)'; ctx.lineWidth = 1; ctx.strokeRect(i * sw, j * sh, sw, sh); }
+      else if (v) { ctx.fillStyle = 'rgba(217,48,43,.38)'; ctx.strokeStyle = '#ff6a5e'; ctx.lineWidth = 1.5; ctx.fillRect(i * sw + 1, j * sh + 1, sw - 2, sh - 2); ctx.strokeRect(i * sw + 1.5, j * sh + 1.5, sw - 3, sh - 3); }
+    }));
+    ctx.restore();
+    $('barre').style.left = part * 100 + '%';
+    cmp.setAttribute('aria-valuenow', Math.round(part * 100));
+  }
+  const bouge = e => { const r = cmp.getBoundingClientRect(); part = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); dessineGrille(); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); bouge(e); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) bouge(e); });
+  cmp.addEventListener('dragstart', e => e.preventDefault());
+  cmp.addEventListener('keydown', e => { const d = { ArrowLeft: -0.05, ArrowRight: 0.05 }[e.key]; if (d) { part = Math.max(0, Math.min(1, part + d)); dessineGrille(); e.preventDefault(); } });
+  document.querySelectorAll('[data-g]').forEach(b => (b.onclick = () => {
+    mode = b.dataset.g; document.querySelectorAll('[data-g]').forEach(o => o.setAttribute('aria-pressed', o === b));
+    $('tagD').textContent = mode; if (part > 0.85) part = 0.5; dessineGrille();
+  }));
+
+  /* ---- les bandes ---- */
+  const NOMS = [['etoiles', 'Les étoiles'], ['zigzag', 'Le zigzag'], ['sapins', 'Les sapins'], ['losanges', 'Les losanges'], ['perso', 'Rennes / Lulu']];
+  const TXT = {
+    '': "<b>Choisis une bande</b> pour la retrouver dans les deux tricots, ou touche directement un tricot.",
+    etoiles: "<b>Les étoiles, 20 rangs.</b> Une grande étoile à huit pétales de 21 mailles, et une petite fleur dans l'intervalle. Le même dessin, en marine sur le pull, en écru sur l'écharpe.",
+    zigzag: "<b>Le zigzag, 6 rangs.</b> Une ligne brisée de 12 mailles, avec de petites croix dans les creux. Elle repose l'œil entre deux grands motifs.",
+    sapins: "<b>Les sapins, 12 rangs.</b> Un sapin toutes les 12 mailles : la moitié d'une carte. Vert sur le pull, bien sûr.",
+    losanges: "<b>Les losanges, 5 rangs.</b> Le plus petit dessin : 6 mailles, répété quatre fois par carte.",
+    perso: "<b>La place d'honneur.</b> Dix-sept rangs de rennes sous la neige sur le pull ; vingt-quatre rangs de Lulu sur l'écharpe. Tout ce qu'il y a au-dessus et au-dessous est commun.",
+  };
+  const cle = b => { for (const k in MOTIFS) if (MOTIFS[k].rows === b.rows) return k === 'lulu' || k === 'rennes' ? 'perso' : k; return ''; };
+  let choix = '';
+  $('bandes').insertAdjacentHTML('beforeend', NOMS.map(([k, n]) => `<button class="btn" data-b="${k}" aria-pressed="false">${n}</button>`).join(''));
+  const choisit = k => { choix = choix === k ? '' : k; document.querySelectorAll('[data-b]').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === choix)); $('bandeTxt').innerHTML = TXT[choix]; pieces(); };
+  $('bandes').onclick = e => { if (e.target.dataset.b) choisit(e.target.dataset.b); };
+  function piece(id, p) {
+    const cv = $(id), n = p.largeur, w = cv.clientWidth, sw = w / n, sh = sw * RATIO, H = p.rangs.length;
+    const { ctx } = fit(cv, H * sh + sh * 0.2);
+    ctx.fillStyle = shade(p.fond, -0.5); ctx.fillRect(0, 0, w, H * sh + sh);
+    tricot(ctx, p.rangs.slice().reverse().map(({ r, c }) => Array.from({ length: n }, (_, i) => (r[i % 24] ? c : p.fond))), 0, 0, sw, sh);
+    let y = H; cv._z = [];
+    for (const b of p.bandes) {
+      const k = cle(b), y1 = y - b.rows.length; cv._z.push([y1 / H, y / H, k]);
+      if (choix && k !== choix) { ctx.fillStyle = 'rgba(20,12,10,.74)'; ctx.fillRect(0, y1 * sh, w, b.rows.length * sh); }
+      y = y1;
+    }
+    if (!cv.onclick) cv.onclick = e => { const r = cv.getBoundingClientRect(), t = (e.clientY - r.top) / r.height, z = cv._z.find(z => t >= z[0] && t < z[1]); if (z && z[2]) choisit(z[2]); };
+  }
+  function pieces() { piece('cvPull', PROJETS.pull); piece('cvEch', PROJETS.echarpe); }
+  function bonnet() {
+    const p = PROJETS.bonnet, cv = $('cvBonnet'), sw = cv.clientWidth / 48, sh = sw * RATIO, { ctx, w, h } = fit(cv, p.rangs.length * sh);
+    ctx.fillStyle = shade(p.fond, -0.5); ctx.fillRect(0, 0, w, h);
+    tricot(ctx, p.rangs.slice().reverse().map(({ r, c }) => Array.from({ length: 48 }, (_, i) => (r[i % r.length] ? c : p.fond))), 0, 0, sw, sh);
+  }
+
+  /* ---- la règle des 24 ---- */
+  function regle() {
+    const L = +$('lm').value, cv = $('div'), n = 48, w = cv.clientWidth, sw = w / n, sh = sw * RATIO, R = 13, haut = 26;
+    const { ctx } = fit(cv, haut + R * sh + 34);
+    ctx.fillStyle = '#6b1219'; ctx.fillRect(0, 0, w, haut + R * sh + 34);
+    // un losange aussi large que le motif, dessiné sur la carte de 24 colonnes, puis la carte répétée
+    const f = (c, j) => { const x = (c % 24) % L, m = (L - 1) / 2, d = Math.abs(x - m) / (m || 1), v = Math.abs(j - 6) / 6; return Math.abs(d + v * 0.9 - 0.75) < Math.max(0.2, 1.1 / L) ? '#f6eee2' : '#b3202a'; };
+    tricot(ctx, Array.from({ length: R }, (_, j) => Array.from({ length: n }, (_, i) => f(i, j))), 0, haut, sw, sh);
+    ctx.font = '700 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fbe9e5';
+    ctx.fillText('première carte', w / 4, 17); ctx.fillText('la carte recommence', w * 0.75, 17);
+    ctx.strokeStyle = '#ffd24a'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(w / 2, 4); ctx.lineTo(w / 2, haut + R * sh + 30); ctx.stroke(); ctx.setLineDash([]);
+    for (let c = 0; c < 2; c++) for (let x = 0; x < 24; x += L) {
+      const e = Math.min(24, x + L), ok = e - x === L, a = (c * 24 + x) * sw + 1.5, y = haut + R * sh + 12;
+      ctx.fillStyle = ok ? '#e9c46a' : '#fff'; ctx.fillRect(a, y, (e - x) * sw - 3, 10);
+      if (!ok) { ctx.fillStyle = '#d9302b'; ctx.fillRect(a + 2, y + 2, Math.max(1, (e - x) * sw - 7), 6); }
+    }
+    const reste = 24 % L; $('lmO').textContent = L;
+    $('divTxt').innerHTML = reste ? `<b>${L} mailles : ça casse.</b> La carte contient ${Math.floor(24 / L)} motif${24 / L >= 2 ? 's' : ''} entier${24 / L >= 2 ? 's' : ''}, puis un morceau de ${reste} maille${reste > 1 ? 's' : ''}. Il faut élargir le dessin ou le laisser respirer.`
+      : `<b>${L} mailles : ça tombe juste.</b> Le motif tient ${24 / L} fois sur la carte, et la répétition ne se voit pas.${L === 6 ? ' C\'est la largeur des losanges du pull.' : L === 12 ? ' C\'est la largeur des sapins.' : L === 24 ? ' C\'est la largeur des étoiles, des rennes et de Lulu avec sa marge.' : ''}`;
+  }
+  $('lm').oninput = regle;
+  const tout = () => { dessineGrille(); pieces(); bonnet(); regle(); };
+  $('bandeTxt').innerHTML = TXT[''];
+  onResize(tout); tout(); addEventListener('load', dessineGrille);
+}
+</script>
+</body>
+</html>

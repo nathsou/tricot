@@ -8,38 +8,32 @@ Il suffit d'ouvrir `index.html` dans un navigateur, ou de publier le dossier tel
 
 ## Les chapitres
 
-| Fichier | Chapitre |
+La liste, l'ordre et les parties sont dans `js/livre.js` (`PARTIES`) : le sommaire, les numéros
+de chapitre et la navigation s'en déduisent.
+
+| Partie | Fichiers |
 | --- | --- |
-| `index.html` | Couverture, dédicace et sommaire |
-| `maille.html` | 1. La maille |
-| `lee.html` | 2. Le métier de William Lee |
-| `clapet.html` | 3. L'aiguille à clapet |
-| `chariot.html` | 4. Le chariot et ses cames |
-| `cartes.html` | 5. Du trou à la maille (cartes perforées, pull, écharpe et bonnet de Lulu) |
-| `points.html` | 6. Mailles chargées, glissées, ajourées |
-| `fontures.html` | 7. Deux fontures |
-| `frise.html` | 8. La frise du temps |
-| `musee.html` | 9. Le musée de la maison |
-| `machine3d.html` | 10. La machine en 3D (WebGL) |
-| `atelier.html` | 11. L'atelier de motifs |
-| `lexique.html` | 12. Petit lexique français-allemand |
-| `sources.html` | 13. Sources |
+| Couverture | `index.html` |
+| I. L'histoire | `maille.html`, `lee.html`, `clapet.html`, `maisons.html` |
+| II. La mécanique | `chariot.html`, `points.html`, `fontures.html`, `cartes.html`, `machine3d.html` |
+| III. Les tricots de la maison | `tricots.html` |
+| IV. À l'ouvrage | `ouvrage.html`, `entretien.html`, `atelier.html` |
+| Annexes | `frise.html`, `sources.html` |
 
 Fichiers communs : `css/livre.css` (thème rouge), `js/livre.js` (navigation et outils de dessin),
 `js/motifs.js` (les motifs relevés sur les tricots).
 
-## Ajouter une machine au musée
+## Ajouter une machine à la visite guidée
 
 1. Mettre la photo dans `img/`, par exemple `img/brother.jpg` (environ 1200 pixels de large suffisent).
-2. Dans `musee.html`, copier un bloc de la liste `MACHINES` et l'adapter :
-   - `inv`, `nom`, `sous` : le numéro d'inventaire, le nom, le fabricant ;
+2. Dans `maisons.html`, copier un bloc de la liste `MACHINES` et l'adapter :
+   - `inv`, `nom`, `sous` : l'étiquette, le nom, le fabricant ;
    - `fiche` : les lignes du cartel (`['Pays', 'Japon']`, …) ;
    - `texte` : le petit texte du cartel ;
    - `points` : les points cliquables, avec leur position en pourcentage
      (`x: 50, y: 30` = au milieu de la largeur, à 30 % de la hauteur), un titre et une explication.
-3. Enlever une des vitrines vides (`'Inv. 003'`, …) un peu plus bas dans le même fichier.
 
 ## Ajouter un motif
 
 Les motifs sont dans `js/motifs.js` : chaque ligne de texte est un rang, `#` une maille de couleur
-de motif, `.` une maille de fond, sur 24 mailles de large au plus (la largeur d'une carte). Ils apparaissent dans le simulateur de cartes perforées du chapitre 5.
+de motif, `.` une maille de fond, sur 24 mailles de large au plus (la largeur d'une carte). Ils apparaissent dans le simulateur de cartes perforées de `cartes.html`.
