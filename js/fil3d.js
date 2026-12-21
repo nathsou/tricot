@@ -95,20 +95,20 @@
     const op = (k, j) => { const R = rangs[k]; if (!R) return ''; for (const f of R) { const c = f.ops[j]; if (c && c !== '-') return c; } return '-'; };
     const courbes = [];
     rangs.forEach((R, k) => R.forEach((f, nf) => {
-      const pts = [], sens = c => (c === 'p' ? -1 : 1);
+      const pts = [], sens = c => (c === 'p' || c === 'T' ? -1 : 1);
       for (let j = 0; j < NC; j++) {
         const c = f.ops[j] || '.'; if (c === '.') continue;
         const cg = f.ops[j - 1], cd = f.ops[j + 1], sg = sens(c), zg = cg && cg !== '.' ? (sens(cg) + sg) / 2 : sg, zd = cd && cd !== '.' ? (sens(cd) + sg) / 2 : sg;
         // la maille attend-elle un ou plusieurs rangs avant d'être tricotée ?
-        let att = 0; if (c === 'k' || c === 'p' || c === '>') while (op(k + 1 + att, j) === 's' || op(k + 1 + att, j) === 't') att++;
+        let att = 0; if ('kp><'.includes(c)) while ('stT'.includes(op(k + 1 + att, j) || '?')) att++;
         for (let q = pts.length ? 1 : 0; q <= n; q++) {
           const t = (q / n - 0.5) * Math.PI * 2, u = (Math.cos(t) + 1) / 2; let x = x0 + (j + q / n) * w, y = y0 + k * H, z;
           const cote = q / n < 0.5 ? zg : zd, bord = Math.max(0, Math.abs(q / n - 0.5) * 4 - 1.1), sig = sg + (cote - sg) * Math.min(1, bord * bord);
           if (c === '-' || c === 's') { y += -hh + (R.length > 1 ? (nf - 0.5) * 0.3 * H : 0) * Math.sin(Math.PI * q / n) + 0.1 * H * Math.sin(Math.PI * q / n) * (c === 's' ? 1 : 0.4); z = -d * (1 + 0.75 * Math.sin(Math.PI * q / n)); }
           else {
             x += (o.a ?? 0.19) * w * Math.sin(2 * t) * (1 - 0.35 * Math.min(1, att)); y += -hh + u * (2 * hh + att * H); z = -d * Math.cos(2 * t) * sig;
-            if (c === 't') { z = -d * (1 + 0.95 * u); y -= u * 0.1 * H; }
-            if (c === '>') x += w * u * u * (0.92), z -= d * 0.7 * u * u;
+            if (c === 't' || c === 'T') { z = -d * (1 + 0.95 * u) * sg; y -= u * 0.1 * H; }
+            if (c === '>' || c === '<') x += (c === '>' ? 1 : -1) * w * u * u * 0.92, z -= d * 0.7 * u * u;
           }
           pts.push(o.plis ? o.plis(x, y, z) : [x, y, z]);
         }
