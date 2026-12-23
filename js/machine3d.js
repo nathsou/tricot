@@ -26,18 +26,20 @@
     for (const z of [-31.5, 29.5]) fx.tour('z', s * 45, SOL + 1.1, z - 0.6, [[0, 0], [1.4, 0.1], [1.4, 1.1], [0, 1.2]], '#2a2220', 0, 16);
   }
   fx.tube([[-45, SOL + 6, -24], [45, SOL + 6, -24]], 0.9, ACIER, 1, 14);
-  // le mât et ses ressorts
-  fx.boite(-3.4, 5.6, -14.4, 3.4, 7.4, -11.6, BLANC, 0, 0.3).cyl('y', 0, 7.3, -13, 0.42, 51, ACIER, 1, 16);
-  fx.boite(-9, 57.6, -13.5, 9, 58.5, -12.5, ACIER, 1, 0.2);
-  for (const x of [-7, 7]) { fx.cyl('y', x, 58.4, -13, 1.1, 0.35, ACIER, 1).cyl('y', x, 58.85, -13, 1.1, 0.35, ACIER, 1).cyl('y', x, 59.2, -13, 0.4, 0.8, '#2a2220', 0); fx.tube(courbe([[x, 58.6, -12.6], [x, 63, -12], [x, 67.5, -8], [x, 67.2, -4.5], [x, 66.4, -4.8]], 8), 0.09, ACIER, 1, 6); }
-  // deux petites tables : le lecteur à gauche, les cônes à droite
-  for (const [x, l] of [[-80, 21], [82, 17]]) { fx.boite(x - l, -2.4, -31, x + l, 0, 5, '#c28d55', 3, 0.7).cyl('y', x, SOL + 2, -13, 1.7, 66, ACIER, 1).tour('y', x, SOL, -13, [[0, 0], [15, 0], [15.4, 0.5], [14, 1.4], [3, 3], [0, 3]], '#4a4340', 1, 40); }
+  // le mât et ses ressorts, du côté des crochets comme sur la photo : il tient à la fonture par une patte qui passe sous le chariot
+  const XM = 30, FILX = [XM - 6, XM + 6], ZM = 17, ZC = 31;
+  fx.boite(XM - 2.6, 2.3, 7, XM + 2.6, 3.4, 18.6, BLANC, 0, 0.3).cyl('y', XM, 3.3, ZM, 0.42, 55, ACIER, 1, 16);
+  fx.boite(XM - 8, 57.6, ZM - 0.5, XM + 8, 58.5, ZM + 0.5, ACIER, 1, 0.2);
+  for (const x of FILX) { fx.cyl('y', x, 58.4, ZM, 1.1, 0.35, ACIER, 1).cyl('y', x, 58.85, ZM, 1.1, 0.35, ACIER, 1).cyl('y', x, 59.2, ZM, 0.4, 0.8, '#2a2220', 0); fx.tube(courbe([[x, 58.6, ZM - 0.4], [x, 63, ZM - 1], [x, 67.5, ZM - 5], [x, 67.2, ZM - 8.5], [x, 66.4, ZM - 8.2]], 8), 0.09, ACIER, 1, 6); }
+  // deux petites tables : le lecteur à côté de la machine ; les cônes devant, au pied du mât, pour que le fil monte tout droit
+  for (const [x, l, za, zb, zp, k] of [[-80, 21, -31, 5, -13, 1], [XM, 15, 21, 41, ZC, 0.62]]) { fx.boite(x - l, -2.4, za, x + l, 0, zb, '#c28d55', 3, 0.7).cyl('y', x, SOL + 2, zp, 1.7, 66, ACIER, 1).tour('y', x, SOL, zp, [[0, 0], [15 * k, 0], [15.4 * k, 0.5], [14 * k, 1.4], [3, 3], [0, 3]], '#4a4340', 1, 40); }
   // le lecteur de feuilles
   fx.boite(-94, 0, -25, -66, 6, -3, BLANC, 0, 1.1).boite(-92, 5.6, -23.4, -68, 6.25, -17.4, BRUN, 0, 0.25);
   for (let k = 0; k < 5; k++) fx.boite(-79 + k * 2, 6.2, -21.2, -78 + k * 2, 6.7, -19.6, BLANC, 0, 0.15);
   fx.cyl('x', -93.4, 7.2, -10.8, 1.35, 26.8, '#3b3230', 0, 28).cyl('x', -96.4, 7.2, -10.8, 1.7, 2.4, BLANC, 0, 24);
   for (const x of [-94.2, -66.6]) fx.boite(x, 5.6, -12.6, x + 0.8, 8.9, -9, BLANC, 0, 0.3);
   fx.tube(courbe([[-66.5, 1.5, -14], [-61, 0.6, -13], [-58, -5, -9], [-55, -2, -6], [-54, 4.6, -5]], 8), 0.32, '#2a2220', 0, 8);
+  fx.boite(-2.9, 5.6, -14.44, 2.9, 7.4, -11.6, BLANC, 0, 0.3); // le compte-rangs
   const FIXE = S.mesh(fx);
 
   // le parquet, qui se fond dans la page
@@ -223,11 +225,11 @@
       for (let q = d > 0 ? 0 : Wk - 1; q >= 0 && q < Wk && (DEC[i0 + q] || U[i0 + q] >= 3); q += d) j = q;
       if (j < 0) j = d > 0 ? 0 : Wk - 1;
       const vide = !DEC[i0 + j] && U[i0 + j] < 3; lit(i0 + j, vide ? 1 : DEC[i0 + j], 0); const B = [xA(i0 + j) + (vide ? -d : d) * PAS / 2, lu[1], lu[2]];
-      [[ouv.fond, -7, 76], [r.c, 7, 89]].forEach(([c, mx, cxx], q) => {
-        const dx = (q - 0.5) * 0.12, gx = etat.fx + dx, haut = [mx, 66.4, -4.8];
-        gf.tube(courbe([[cxx, 21.5, -13], [cxx * 0.62, 50, -13], [mx, 58.75, -12.6]], 14), RF, c, 2, 6);
-        gf.tube(courbe([[mx, 58.75, -12.6], [mx, 63, -11], haut], 5), RF, c, 2, 6);
-        gf.tube(courbe([haut, [mix(haut[0], gx, 0.5), 33.3, 3.1], [gx, 9, ZY], [gx, YN + 0.7, ZY]], 12), RF, c, 2, 6);
+      [[ouv.fond, FILX[0]], [r.c, FILX[1]]].forEach(([c, mx], q) => { // un fil tendu va tout droit d'un guide au suivant
+        const dx = (q - 0.5) * 0.12, gx = etat.fx + dx, haut = [mx, 66.4, ZM - 8.2], oeillet = [mx, 58.75, ZM - 0.4];
+        gf.tube([[mx, 20.4, ZC], oeillet], RF, c, 2, 6);
+        gf.tube(courbe([oeillet, [mx, 63, ZM - 2.6], haut], 5), RF, c, 2, 6);
+        gf.tube([haut, [gx, 9, ZY], [gx, YN + 0.7, ZY]], RF, c, 2, 6);
         gf.tube([[gx, YN + 0.72, ZY], [mix(gx, B[0], 0.5) + dx, mix(YN + 0.5, B[1], 0.55), mix(ZY, B[2], 0.5)], [B[0], B[1] + q * RF, B[2] + q * RF]], RF, c, 2, 6);
       });
     }
@@ -240,30 +242,30 @@
   }
   function cones() { // de vrais cônes bobinés : une hélice de fil
     const cle = ouv.fond + rang(etat.k).c; if (cle === couleurs) return; couleurs = cle;
-    [[76, ouv.fond], [89, rang(etat.k).c]].forEach(([x, c], q) => {
-      const g = new Geo(9000), pts = [], T = 46; for (let k = 0; k <= T * 20; k++) { const v = k / (T * 20), a = k / 20 * Math.PI * 2, r = 4.6 - 3 * v; pts.push([x + Math.cos(a) * r, 1.1 + v * 17, -13 + Math.sin(a) * r]); }
-      g.tube(pts, 0.24, c, 2, 5).tour('y', x, 0, -13, [[0, 0], [5.4, 0], [5.4, 0.5], [5, 0.8], [4.5, 0.9], [1.45, 18.2], [1.2, 19.4], [0, 19.4]], '#d8c3a0', 4, 28);
+    [[FILX[0], ouv.fond], [FILX[1], rang(etat.k).c]].forEach(([x, c], q) => {
+      const g = new Geo(9000), pts = [], T = 46; for (let k = 0; k <= T * 20; k++) { const v = k / (T * 20), a = k / 20 * Math.PI * 2, r = 4.6 - 3 * v; pts.push([x + Math.cos(a) * r, 1.1 + v * 17, ZC + Math.sin(a) * r]); }
+      g.tube(pts, 0.24, c, 2, 5).tour('y', x, 0, ZC, [[0, 0], [5.4, 0], [5.4, 0.5], [5, 0.8], [4.5, 0.9], [1.45, 18.2], [1.2, 19.4], [0, 19.4]], '#d8c3a0', 4, 28);
       CONES[q] = CONES[q] ? S.maj(CONES[q], g) : S.mesh(g);
     });
   }
 
   /* ---------- caméra et vues ---------- */
   const VUES = {
-    ensemble: { t: [0, 8, 0], yaw: 0.4, pitch: 0.24, d: 192, r: 100 },
+    ensemble: { t: [-8, 8, 0], yaw: -0.3, pitch: 0.24, d: 192, r: 100 },
     place: { t: [0, 4, 0], yaw: Math.PI - 0.2, pitch: 0.62, d: 118, r: 80 },
-    chariot: { suit: () => [etat.cx, 7, 3], yaw: 0.55, pitch: 0.5, d: 58, r: 34 },
+    chariot: { suit: () => [etat.cx, 7, 3], yaw: -0.75, pitch: 0.5, d: 58, r: 34 },
     ralenti: { suit: () => [etat.cx + etat.dir * 0.4, YN - 0.12, ZF + 0.1], yaw: 0.5, pitch: 0.36, d: 8.6, r: 7, verre: 1 },
     dessous: { suit: () => [etat.cx, 6, 3.2], yaw: 0, pitch: 1.02, d: 36, r: 22, verre: 1 },
-    tricot: { suit: () => [0, Math.max(-24, (bas + pied) / 2), ZF], yaw: 0.22, pitch: 0.06, d: 66, r: 40 },
+    tricot: { suit: () => [0, Math.max(-24, (bas + pied) / 2), ZF], yaw: -0.22, pitch: 0.06, d: 66, r: 40 },
     endroit: { suit: () => [0, Math.max(-24, (bas + pied) / 2) - 3, ZF], yaw: Math.PI - 0.25, pitch: -0.16, d: 60, r: 40 },
     lecteur: { t: [-80, 13, -8], yaw: Math.PI - 0.5, pitch: 0.42, d: 62, r: 36 },
     fini: { suit: () => [0, 5, 48], yaw: 0.2, pitch: 0.05, get d() { return Math.max(60, (pied - bas) * 1.95 + 14); }, r: 45 },
   };
-  const cam = { t: [-2, -10, 0], yaw: 1.15, pitch: 0.42, d: 330, vise: 'ensemble', libre: false, r: 105, verre: 0 }, oeil = orbite(cv, cam, { dmin: 3.2, dmax: 420, pmin: -0.6 });
+  const cam = { t: [-2, -10, 0], yaw: -1.05, pitch: 0.42, d: 330, vise: 'ensemble', libre: false, r: 105, verre: 0 }, oeil = orbite(cv, cam, { dmin: 3.2, dmax: 420, pmin: -0.6 });
   cv.addEventListener('dblclick', () => choisir(cam.vise));
   cv.addEventListener('keydown', e => { if (e.key === ' ') { lecture(); e.preventDefault(); } });
   const EXPLIC = {
-    ensemble: "<b>L'ensemble.</b> La fonture et ses 180 aiguilles, le chariot qui va et vient, le mât d'où descendent les deux fils. À gauche, le lecteur et sa feuille de Mylar. Le tricot pend du côté des crochets, tiré par son peigne et ses poids.",
+    ensemble: "<b>L'ensemble.</b> La fonture et ses 180 aiguilles, le chariot qui va et vient, le mât d'où descendent les deux fils. Les cônes sont posés à son pied : le fil monte tout droit, passe par les ressorts, puis redescend au chariot. À gauche, le lecteur et sa feuille de Mylar. Le tricot pend du côté des crochets, tiré par son peigne et ses poids.",
     place: "<b>À la place de la tricoteuse.</b> C'est à peu près la vue de la photo : le cadran et les boutons du chariot sont tournés vers elle, les crochets pointent de l'autre côté. Le tricot descend derrière la fonture, hors de vue.",
     chariot: "<b>Suivre le chariot.</b> La plaque sombre passe au-dessus des crochets : elle guide les deux fils et empêche les mailles de remonter. Au-dessus, les deux cornes brunes et blanches servent de poignées.",
     ralenti: "<b>Une maille, au ralenti.</b> Le chariot est devenu transparent. Regarde un crochet : l'aiguille avance, sa maille ouvre le clapet et glisse sur la tige ; le crochet attrape le fil ; l'aiguille recule, la vieille maille referme le clapet, passe par-dessus et tombe. La neuve a pris sa place.",
@@ -281,7 +283,7 @@
   document.querySelectorAll('[data-vue]').forEach(b => (b.onclick = () => choisir(b.dataset.vue)));
 
   /* ---------- étiquettes, boutons, son ---------- */
-  const ETIQ = [['Le chariot', () => [etat.cx, 15, 3]], ['La fonture', () => [-34, 7, 2]], ['Le lecteur de Mylar', () => [-80, 28, -4]], ['Le mât', () => [0, 69, -8]], ['Les cônes de fil', () => [82, 23, -13]], ['Le tricot', () => [xA(i0 + Wk - 1) + 5, (YN + bas) / 2, ZF]], ['Le peigne et les poids', () => [xA(i0) - 6, bas - 4, ZF]]];
+  const ETIQ = [['Le chariot', () => [etat.cx, 15, 3]], ['La fonture', () => [-34, 7, 2]], ['Le lecteur de Mylar', () => [-80, 28, -4]], ['Le mât', () => [XM, 69, ZM]], ['Les cônes de fil', () => [XM, 23, ZC]], ['Le tricot', () => [xA(i0 + Wk - 1) + 5, (YN + bas) / 2, ZF]], ['Le peigne et les poids', () => [xA(i0) - 6, bas - 4, ZF]]];
   const divs = ETIQ.map(([t]) => { const d = document.createElement('div'); d.className = 'etiq'; d.textContent = t; $('etiquettes').appendChild(d); return d; });
   let montre = true; $('etiq').onclick = () => { montre = !montre; $('etiq').setAttribute('aria-pressed', montre); };
   let verre = false; $('verre').onclick = () => { verre = !verre; $('verre').setAttribute('aria-pressed', verre); };

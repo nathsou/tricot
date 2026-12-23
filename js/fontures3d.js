@@ -4,6 +4,13 @@
   const lisse = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)), mix = (a, b, t) => a + (b - a) * t, s = Math.SQRT1_2;
   const ACIER = '#d2d7de', ROUGE = '#c4252d', ROSE = '#e8928a', muet = { tube() {} };
   const MAV = [1, 0, 0, 0, 0, s, s, 0, 0, -s, s, 0, 0, 0, 0.42, 1], MAR = [-1, 0, 0, 0, 0, s, -s, 0, 0, -s, -s, 0, 0, 0, -0.42, 1];
+  // Les côtes : chaque maille garde sa largeur, mais les colonnes de la fonture avant et celles de l'arrière se rangent sur deux couches.
+  // Entre deux colonnes de sens contraire, le fil passe d'une couche à l'autre. i : rang du point dans le fil ; n : points par maille.
+  function enCotes(p, i, n, sens, centre, larg, ep) {
+    const nc = sens.length, j = Math.min(nc - 1, Math.floor(i / n)), q = i / n - j, loc = p[0] + nc / 2 - j - 0.5, v = q < 0.5 ? j - 1 : j + 1, sg = sens[j];
+    const pied = lisse((Math.abs(q - 0.5) - 0.24) / 0.26), croise = v >= 0 && v < nc && sens[v] !== sg, but = v >= 0 && v < nc ? (centre[j] + centre[v]) / 2 : centre[j] + (q < 0.5 ? -0.5 : 0.5) * larg;
+    return [mix(centre[j] + loc * larg, but, pied), p[2] + sg * ep * (croise ? 1 - pied : 1)];
+  }
   // une fonture : la pente monte vers -z ; aiguilles aux abscisses xs, actives ou non
   function fonture(g, L, xs, on, sens, sort) {
     g.vide(); g.boite(-L / 2 - 0.6, -0.55, 0.5, L / 2 + 0.6, -0.08, 5.2, '#e9e3d6', 0, 0.14).boite(-L / 2 - 0.6, -0.1, 4.7, L / 2 + 0.6, 0.12, 5.2, '#c8102e', 0, 0.06);
@@ -29,11 +36,10 @@
       fonture(gA, N, [...Array(N)].map((_, i) => xf(i)), av, 1); fonture(gB, N, [...Array(N)].map((_, i) => xb(i)), ar, -1); V.S.maj(mA, gA); V.S.maj(mB, gB);
       const col = []; for (let i = 0; i < N; i++) { if (av[i]) col.push(['k', xf(i)]); if (ar[i]) col.push(['p', xb(i)]); } gT.vide(); const n = col.length;
       if (n > 1) {
-        const cotes = col.some(c => c[0] === 'p') && col.some(c => c[0] === 'k'), pas = 0.62, NR = 23, h = 0.52, haut = [], bas = [0], ops = col.map(c => c[0]).join('');
-        for (let j = 0; j <= n; j++) haut.push(j === 0 ? col[0][1] - 0.3 : j === n ? col[n - 1][1] + 0.3 : (col[j - 1][1] + col[j][1]) / 2);
-        col.forEach((c, j) => { const vois = (col[j - 1] || c)[0] !== c[0] || (col[j + 1] || c)[0] !== c[0]; bas.push(bas[j] + pas * (cotes ? (c[0] === 'p' ? mix(0.34, 1, e) : mix(0.92, 1.02, e)) : mix(0.98, 1.3, e))); });
-        const tot = bas[n], b = bas.map(v => v - tot / 2), C = tricot3d(Array.from({ length: NR }, () => [{ c: ROUGE, ops }]), { w: 1, h, r: 0.1, pas: 16, prof: 1.15, y0: 0 }, muet).courbes;
-        for (const c of C) { for (const p of c.pts) { const f = Math.max(0, Math.min(n - 1e-4, p[0] + n / 2)), j = Math.floor(f), y = p[1] - NR * h + 0.45, t = lisse((-y - 0.3) / 5), q = f - j, A = mix(haut[j], haut[j + 1], q), B = mix(b[j], b[j + 1], q); const zc = k => (col[Math.max(0, Math.min(n - 1, k))][0] === 'k' ? 1 : -1), z0 = mix(zc(j), zc(q < 0.5 ? j - 1 : j + 1), Math.max(0, Math.abs(q - 0.5) - 0.15) / 0.7), am = cotes ? mix(0.34, mix(0.24, 0.05, e), t) : 0.3 * (1 - t); p[0] = mix(A, B, t); p[1] = y; p[2] = p[2] + z0 * am; } gT.tube(c.pts, 0.115, c.c, 2, 7); }
+        const sens = col.map(c => (c[0] === 'k' ? 1 : -1)), cotes = sens.includes(1) && sens.includes(-1), NR = 24, h = 0.5, pas = 16, ops = col.map(c => c[0]).join(''), larg = cotes ? mix(0.64, 0.68, e) : mix(0.62, 0.82, e), bas = [0]; // au repos, la maille est plus étroite que l'écartement des aiguilles
+        for (let j = 1; j < n; j++) bas.push(bas[j - 1] + (sens[j] === sens[j - 1] ? larg : mix(0.4, 0.64, e)));
+        const mi = bas[n - 1] / 2, C = tricot3d(Array.from({ length: NR }, () => [{ c: ROUGE, ops }]), { w: 1, h, r: 0.115, a: 0.235, pas, prof: 1.15, y0: 0 }, muet).courbes;
+        for (const c of C) { c.pts.forEach((p, i) => { const y = p[1] - NR * h + 0.45, t = lisse((-y - 0.3) / 5), centre = bas.map((v, j) => mix(col[j][1], v - mi, t)); [p[0], p[2]] = enCotes(p, i, pas, sens, centre, mix(0.9, larg, t), cotes ? mix(0.34, mix(0.3, 0.05, e), t) : 0.3 * (1 - t)); p[1] = y; }); gT.tube(c.pts, 0.13, c.c, 2, 8); }
         $('largeur').textContent = `${n} mailles`;
       }
       V.S.maj(mT, gT);
@@ -61,11 +67,12 @@
     function lits(cx, sens) { const sort = av => (cx === undefined || (mode === 'tube' && av !== (passes % 2 === 0)) ? null : x => vague((x - cx) * sens)); const xs = [...Array(N)].map((_, i) => i - N / 2 + (mode === 'tube' ? 0.5 : 0.25)), xr = mode === 'tube' ? xs : xs.map(x => x + 0.5), t = xs.map(() => true); fonture(gA, N, xs, t, 1, sort(true)); fonture(gB, N, xr, t, -1, sort(false)); V.S.maj(mA, gA); V.S.maj(mB, gB); }
     const col = p => (p % 2 ? ROSE : ROUGE);
     function bati() {
-      gT.vide(); const aller = passes % 2 === 0, tete = a > 0 ? mix(-x0 - 1.7, x0 + 1.7, a) : -x0 - 1.7, cx = aller ? tete : -tete; MC[12] = cx; lits(a > 0 ? cx : undefined, aller ? 1 : -1); const w = mode === 'tube' ? 1 : 0.5, nc = mode === 'tube' ? N : 2 * N, ops = mode === 'tube' ? 'k'.repeat(N) : 'kp'.repeat(N), tot = passes + (a > 0 ? 1 : 0), der = [];
+      gT.vide(); const aller = passes % 2 === 0, tete = a > 0 ? mix(-x0 - 1.7, x0 + 1.7, a) : -x0 - 1.7, cx = aller ? tete : -tete; MC[12] = cx; lits(a > 0 ? cx : undefined, aller ? 1 : -1); const w = 1, nc = mode === 'tube' ? N : 2 * N, ops = mode === 'tube' ? 'k'.repeat(N) : 'kp'.repeat(N), tot = passes + (a > 0 ? 1 : 0), der = [];
       const devant = p => p % 2 === 0, dec = p => { let d = 0; if (mode === 'tube') { for (let q = p + 2; q < tot; q += 2) d += q === passes ? lisse(a * 1.2 - 0.1) : 1; } else { d = tot - 1 - p; if (a > 0 && p < passes) d += lisse(a) - 1; } return d; };
       for (let p = Math.max(0, tot - (mode === 'tube' ? 34 : 17)); p < tot; p++) {
         const d = dec(p), R = mode === 'tube' ? Math.min(1, d / 5) : 0, c = tricot3d([[{ c: col(p), ops }]], { w, h: H, r: 0.13, pas: 18, y0: -d * H + 0.1 }, muet).courbes[0]; let P = c.pts;
-        P = P.map(([x, y, z]) => { if (mode === 'cotes') { const f = x / w + nc / 2, j = Math.min(nc - 1, Math.max(0, Math.floor(f))), q = f - j, t = Math.max(0, Math.abs(q - 0.5) - 0.15) / 0.7, sg = j % 2 ? -1 : 1, k = 1 - 0.2 * lisse(d / 7); return [x * k, y, z + sg * (1 - 2 * t) * 0.3]; }
+        const k = mix(0.5, 0.56, lisse(d / 7)), sens = [...ops].map(o => (o === 'k' ? 1 : -1)), centre = sens.map((_, j) => (j - (nc - 1) / 2) * k);
+        P = P.map(([x, y, z], i) => { if (mode === 'cotes') { const m = enCotes([x, y, z], i, 18, sens, centre, 0.84, 0.3); return [m[0], y, m[1]]; }
           const u = x / (N / 2), sg = devant(p) ? 1 : -1, larg = 1 - 0.1 * R, prof = mix(0.42, 1.9, lisse(R)) * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4))) + 0.12; return [x * larg, y, sg * (prof + z)]; });
         if (p % 2) P.reverse(); let coupe = false; if (p === passes && a > 0) { const f = lisse(1) * Math.max(0, Math.min(1, (a * (2 * x0 + 3.4) - 1.7) / (2 * x0))); P = P.slice(0, Math.max(2, Math.floor(P.length * f))); coupe = true; }
         if (der.length) { const f = der[der.length - 1], n = P[0], v = Math.sign(f[0]) || 1, L = []; for (let q = 0; q <= 10; q++) { const t = q / 10, m = Math.sin(t * Math.PI); L.push([mix(f[0], n[0], t) + v * m * 0.35, mix(f[1], n[1], t), mix(f[2], n[2], t)]); } gT.tube(L, 0.13, col(p), 2, 7); }
