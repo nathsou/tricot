@@ -66,7 +66,7 @@
         <p class="etape" id="mTxt" aria-live="polite"></p>
       </div>
       <div>
-        <p>Un tissu, on le coupe aux ciseaux. Un tricot, on lui donne sa forme en route, en mettant plus ou moins d'aiguilles en travail. Les gens du métier appellent cela un tricot <em>proportionné</em>, ou <span lang="en">fully fashioned</span> : pas de chute, pas de surjet, des bords nets.</p>
+        <p>Un tissu, on le coupe aux ciseaux. Un tricot, le plus souvent, on lui donne sa forme en route, en mettant plus ou moins d'aiguilles en travail. Les gens du métier appellent cela un tricot <em>proportionné</em>, ou <span lang="en">fully fashioned</span> : pas de chute, pas de surjet, des bords nets.</p>
         <p>Pour <b>élargir</b>, on avance une aiguille vide au bord : elle prendra le fil au prochain passage. Pour <b>rétrécir</b>, on déplace les mailles avec un petit outil à deux ou trois crochets. L'astuce des bonnes faiseuses : ne pas toucher à la maille du bord, mais à la deuxième ou la troisième. La lisière reste parfaite, et une ligne de mailles penchées souligne l'emmanchure.</p>
         <p>Reste à répartir ces augmentations bien régulièrement. C'est une vieille énigme d'arithmétique : comment placer 28 marches sur 160 rangs ? Le calcul est ici fait pour toi, prêt à noter dans la marge du modèle.</p>
         <p>Pour les épaules et les talons, on utilise un autre tour, les <a href="chariot.html">rangs raccourcis</a> : on met des aiguilles en attente, et le tricot prend du volume.</p>
@@ -80,20 +80,55 @@
     <p class="kicker">Étape 3</p>
     <h2>Quatre morceaux deviennent un pull</h2>
     <div class="sim">
-      <canvas id="asm" aria-label="Un devant, un dos et deux manches à plat qui s'assemblent en un pull"></canvas>
+      <canvas id="asm" aria-label="Un devant et un dos rectangulaires, deux manches bleues unies, qui s'assemblent en un pull à col cheminée"></canvas>
       <div class="ctl"><label class="slider">Assembler <input type="range" id="av" min="0" max="100" value="0"><output id="avo">0</output></label></div>
       <p class="etape" id="asmT" aria-live="polite"></p>
     </div>
     <div class="cols" style="margin-top:28px">
       <div>
+        <h3>Le pull bleu, vu de près</h3>
+        <p>Regarde <a href="tricots.html">la photo</a> : le jacquard s'arrête net au bord du corps, qui est tout droit. Les manches, le bas et le grand col cheminée sont bleus, sans motif, et les bords sont en côtes. C'est une construction maligne à la machine : tout le travail de motif tient dans deux rectangles, et les manches se tricotent vite, à un seul fil.</p>
+        <p>Comment les morceaux tiennent-ils ensemble ? De l'extérieur, la photo ne le dit pas. Il faut retourner le pull et regarder l'envers des coutures : chaque méthode y laisse sa signature. Toi, tu t'en souviens peut-être !</p>
+        <h3>Le bain et la vapeur</h3>
+        <p>Dernière étape, la plus magique. On mouille le pull ou on le vaporise, on l'épingle à plat aux bonnes mesures, et l'on attend qu'il sèche. Les mailles, tirées dans tous les sens par la machine, se remettent d'accord entre elles. Les bords cessent de <a href="maille.html">rouler</a>, les motifs s'aplanissent, la laine gonfle.</p>
+        <p>Avec un fil acrylique, prudence : trop de vapeur, et le tricot devient mou pour toujours. Les tricoteuses disent qu'il est « tué ». On garde donc le fer à distance.</p>
+      </div>
+      <div>
         <h3>La couture qui n'existe pas</h3>
         <p>Pour réunir deux bords sans bourrelet, on a inventé mieux que la couture : le <em>remmaillage</em>. Avec une aiguille à laine, on refait à la main le chemin exact d'un rang de mailles, entre deux tricots encore ouverts. Si la main est bonne, on ne retrouve plus la jonction.</p>
         <p>Les Anglais l'appellent « couture Kitchener », du nom de Lord Kitchener, ministre de la Guerre en 1914, celui de la célèbre affiche au doigt pointé. Mais la technique est bien plus ancienne que lui : elle fermait déjà la pointe des bas.</p>
       </div>
+    </div>
+    <h3 style="margin-top:28px">Six façons de réunir deux tricots</h3>
+    <ul class="facons">
+      <li><b>À l'aiguille à laine.</b> Le fil passe d'une lisière à l'autre, une barre de chaque côté. On serre, et la couture disparaît sur l'endroit. Lente, souple et invisible : la reine des côtés de pull.</li>
+      <li><b>Le remmaillage.</b> Maille contre maille, sans aucune épaisseur. Pour deux bords encore ouverts.</li>
+      <li><b>Au crochet.</b> Une chaînette à travers les deux bords. Rapide, solide, facile à défaire si l'on s'est trompé.</li>
+      <li><b>Sur la machine à tricoter elle-même.</b> On accroche les deux bords sur les mêmes aiguilles, endroit contre endroit, on tricote un rang et on rabat. Parfait pour les épaules.</li>
+      <li><b>À la remailleuse.</b> Une couronne de pointes : on enfile chaque maille sur la sienne, et la machine coud le tour. C'est elle qui pose les cols dans les ateliers.</li>
+      <li><b>À la machine à coudre ou à la surjeteuse.</b> Oui, c'est permis ! Avec un point élastique ou un zigzag, et sans tirer sur le tricot, sinon la couture gondole. Sur l'envers, on la reconnaît à ses points serrés et réguliers.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Oser les ciseaux</h2>
+    <div class="cols inv">
+      <div class="sim">
+        <canvas id="coupe" aria-label="Un devant en jacquard, piqué puis coupé en deux au milieu, qui devient un gilet boutonné"></canvas>
+        <div class="ctl"><label class="slider">Couper <input type="range" id="cp" min="0" max="100" value="0" aria-label="Avancer dans la coupe"><output id="cpo">0</output></label></div>
+        <p class="etape" id="cpT" aria-live="polite"></p>
+      </div>
       <div>
-        <h3>Le bain et la vapeur</h3>
-        <p>Dernière étape, la plus magique. On mouille le pull ou on le vaporise, on l'épingle à plat aux bonnes mesures, et l'on attend qu'il sèche. Les mailles, tirées dans tous les sens par la machine, se remettent d'accord entre elles. Les bords cessent de <a href="maille.html">rouler</a>, les motifs s'aplanissent, la laine gonfle.</p>
-        <p>Avec un fil acrylique, prudence : trop de vapeur, et le tricot devient mou pour toujours. Les tricoteuses disent qu'il est « tué ». On garde donc le fer à distance.</p>
+        <p>On peut couper un tricot. Le jacquard s'y prête même très bien : ses rangs serrés, ses deux fils et ses flottés se retiennent les uns les autres. Les tricoteuses des Shetland le font depuis longtemps. Elles tricotent un pull en tube, puis ouvrent aux ciseaux le devant, les emmanchures ou l'encolure. La bande que l'on sacrifie s'appelle un <span lang="en">steek</span>.</p>
+        <p>À la machine, l'idée rend de grands services :</p>
+        <ul>
+          <li><b>faire un gilet</b> : un devant d'une seule pièce, coupé au milieu, et les deux côtés du motif tombent juste ;</li>
+          <li><b>creuser une encolure</b> dans un rectangle, sans interrompre le motif ni compter les diminutions ;</li>
+          <li><b>récupérer un beau morceau</b> de jacquard et l'assembler à d'autres : un dos uni, des manches d'un autre fil, un coussin, un sac.</li>
+        </ul>
+        <div class="aside"><h3>Avant de couper</h3><p>Une laine un peu poilue s'accroche à elle-même, et ses bords feutrent avec le temps. Un coton, un acrylique ou une laine traitée pour la machine à laver glissent : là, les deux piqûres à la machine à coudre sont obligatoires. Et l'on essaie d'abord sur l'échantillon. Il ne sert pas qu'à compter !</p></div>
       </div>
     </div>
   </div>
@@ -121,6 +156,8 @@
     <ul class="src">
       <li>L'échantillon de 40 mailles sur 60 rangs, 100 sur 100 pour les points en relief, le repos, les fils noirs : <a href="https://alessandrina.com/?p=11420">alessandrina.com, « Intro to knitting: gauge swatches »</a>.</li>
       <li>Le remmaillage et Lord Kitchener, technique plus ancienne que son nom : <a href="https://en.wikipedia.org/wiki/Grafting_(knitting)">Wikipedia, Grafting (knitting)</a>.</li>
+      <li>Le pull bleu : photo de la maison. Épaule tombante, dont la couture dépasse la pointe de l'épaule : <a href="https://en.wikipedia.org/wiki/Seam_(sewing)">Wikipedia, Seam (sewing)</a>. Couture invisible à l'aiguille : <a href="https://www.handylittleme.com/the-mattress-stitch/">Handy Little Me, « The Mattress Stitch »</a>. La remailleuse et ses pointes : <a href="https://patents.google.com/patent/US2632414">brevet américain n° 2 632 414, « Linking or point seaming machine »</a>.</li>
+      <li>Couper un tricot, ouvertures, emmanchures et encolures, laines qui s'accrochent et laines traitées : <a href="https://en.wikipedia.org/wiki/Steek">Wikipedia, Steek</a>. Fils glissants à piquer à la machine : <a href="https://interweave.com/article/knitting/beginners-guide-to-steeking">Interweave, « Steeking: Beginner's Guide »</a>. Encolure coupée et cousue dans un tricot fait à la machine : <a href="https://ravelry.com/patterns/library/cut-and-sew-neckline-tutorial-for-knitting-machine">Yvonne Kadwell, « Cut and Sew Neckline »</a>.</li>
       <li>Les machines à chaussettes de 1917 : <a href="https://www.loc.gov/item/2017672021/">Library of Congress, 2017672021</a>. Les écolières d'Ypres : <a href="https://www.loc.gov/item/2017677123/">Library of Congress, 2017677123</a>. Aucune restriction de publication connue.</li>
       <li>Le blocage et ses effets : <a href="https://en.wikipedia.org/wiki/Blocking_(textile_arts)">Wikipedia, Blocking (textile arts)</a>.</li>
     </ul>
@@ -164,12 +201,11 @@
     const p = plan(), { ctx, w, h } = fit($('manche'), 380), sw = Math.min((w - 20) / 152, 6), sh = Math.min((h - 26) / p.r, sw * 0.95), H = Math.floor(p.r * fait);
     $('m0o').textContent = p.a; $('m1o').textContent = p.b; $('mro').textContent = p.r;
     ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, w, h);
-    const S = PROJETS.pull.rangs, B = PROJETS.pull.fond; let k = 0, larg = p.a;
+    const B = PROJETS.pull.fond; let k = 0, larg = p.a;
     for (let j = 0; j < H; j++) {
       while (k < p.pas.length && p.pas[k] <= j) { k++; larg += 2; }
-      const x = w / 2 - larg * sw / 2, y = h - 12 - (j + 1) * sh, m = j < 14 ? null : S[(j - 14) % S.length];
-      // bande de tricot : trop de mailles pour les dessiner une à une, on groupe par couleur
-      for (let i = 0; i < larg; i++) { const c = m ? (m.r[((i - larg / 2) % 24 + 24) % 24] ? m.c : B) : i % 2 ? '#1c3f80' : '#3a6fc6'; ctx.fillStyle = shade(c, j % 2 ? 0 : -0.1); ctx.fillRect(x + i * sw, y, sw + 0.4, sh + 0.4); ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x + i * sw, y, sw * 0.22, sh + 0.4); }
+      const x = w / 2 - larg * sw / 2, y = h - 12 - (j + 1) * sh, m = j >= 14; // manche bleue unie, comme celles du pull ; poignet en côtes
+      for (let i = 0; i < larg; i++) { const c = m ? B : i % 2 ? '#1c3f80' : '#3a6fc6'; ctx.fillStyle = shade(c, j % 2 ? 0 : -0.1); ctx.fillRect(x + i * sw, y, sw + 0.4, sh + 0.4); ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x + i * sw, y, sw * 0.22, sh + 0.4); }
       if (p.pas[k - 1] === j) { ctx.fillStyle = '#ffce5a'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(w / 2 + s * (larg * sw / 2 + 5), y + sh / 2, 2.6, 0, 7); ctx.fill(); } }
     }
     const t = Object.entries(p.ec).map(([d, n]) => `${n} fois tous les ${d} rangs`).join(', puis ');
@@ -180,47 +216,77 @@
 
   /* ---- assemblage ---- */
   let tex = {};
-  function toile(nom, wm, hm, bas) { // un morceau tricoté, peint une fois
+  function toile(wm, hm, bas, uni, haut = 0) { // un morceau tricoté, peint une fois ; bas, haut : rangs de côtes
     const s = 7, sh = s * 0.89, c = document.createElement('canvas'); c.width = wm * s; c.height = hm * sh; const x = c.getContext('2d'), S = PROJETS.pull.rangs, B = PROJETS.pull.fond;
     x.fillStyle = '#16305f'; x.fillRect(0, 0, c.width, c.height);
-    tricot(x, Array.from({ length: hm }, (_, k) => { const j = hm - 1 - k, m = j < bas ? null : S[(j - bas) % S.length]; return Array.from({ length: wm }, (_, i) => (m ? (m.r[((i - wm / 2) % 24 + 24) % 24] ? m.c : B) : i % 2 ? '#1c3f80' : '#3a6fc6')); }), 0, 0, s, sh);
+    tricot(x, Array.from({ length: hm }, (_, k) => { const j = hm - 1 - k, cotes = j < bas || k < haut, m = cotes || uni ? null : S[(j - bas) % S.length]; return Array.from({ length: wm }, (_, i) => (m ? (m.r[((i - wm / 2) % 24 + 24) % 24] ? m.c : B) : cotes ? (i % 2 ? '#1c3f80' : '#3a6fc6') : B)); }), 0, 0, s, sh);
     return c;
   }
   const lis = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
   function asm() {
-    if (!tex.corps) { tex.corps = toile('c', 84, 100, 8); tex.manche = toile('m', 60, 76, 8); }
+    if (!tex.corps) { tex.corps = toile(84, 128, 15); tex.manche = toile(64, 88, 12, true); tex.col = toile(44, 34, 34, true); }
     const p = +$('av').value, { ctx, w, h } = fit($('asm'), Math.max(300, Math.min(470, w0() * 0.46))), e = Math.min(w / 910, h / 430);
-    ctx.fillStyle = '#fde3e6'; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.translate(w / 2, h / 2 + 8 * e); ctx.scale(e, e);
-    const LC = 200, HC = 330, HE = 118, col = 34; // demi-largeurs et hauteurs du corps
-    const corps = (dev) => { ctx.beginPath(); ctx.moveTo(-LC / 2, HC / 2); ctx.lineTo(-LC / 2, -HC / 2 + HE); ctx.quadraticCurveTo(-LC / 2 + 4, -HC / 2 + HE * 0.7, -LC / 2 + 16, -HC / 2 + 40); ctx.lineTo(-LC / 2 + 14, -HC / 2 + 22); ctx.lineTo(-col, -HC / 2); ctx.quadraticCurveTo(0, -HC / 2 + (dev ? 52 : 12), col, -HC / 2); ctx.lineTo(LC / 2 - 14, -HC / 2 + 22); ctx.lineTo(LC / 2 - 16, -HC / 2 + 40); ctx.quadraticCurveTo(LC / 2 - 4, -HC / 2 + HE * 0.7, LC / 2, -HC / 2 + HE); ctx.lineTo(LC / 2, HC / 2); ctx.closePath(); };
-    const peint = (t, x, y, W, H, sombre) => { ctx.save(); ctx.shadowColor = 'rgba(60,30,10,.35)'; ctx.shadowBlur = 12 * e; ctx.shadowOffsetY = 4 * e; ctx.fillStyle = '#2b5fb4'; ctx.fill(); ctx.restore(); ctx.save(); ctx.clip(); ctx.drawImage(t, x, y, W, H); if (sombre) { ctx.fillStyle = `rgba(10,15,40,${sombre})`; ctx.fillRect(x, y, W, H); } ctx.restore(); ctx.strokeStyle = 'rgba(10,20,50,.55)'; ctx.lineWidth = 1.4; ctx.stroke(); };
-    const a = lis(5, 32, p), b = lis(36, 62, p), c = lis(66, 88, p), f = lis(90, 100, p);
-    // dos, puis devant posé dessus
-    ctx.save(); ctx.translate(-165 * (1 - a), 0); corps(false); peint(tex.corps, -LC / 2, -HC / 2, LC, HC, 0.28 * a); ctx.restore();
+    ctx.fillStyle = '#fde3e6'; ctx.fillRect(0, 0, w, h); ctx.save(); ctx.translate(w / 2, h / 2 + 34 * e); ctx.scale(e, e);
+    // un corps tout droit : deux rectangles. AH : hauteur de l'ouverture laissée pour la manche
+    const LC = 212, HC = 290, Y0 = -HC / 2, EP = 9, AH = 82, col = 40, LM = 196, PO = 34, TH = 0.24;
+    const contour = dev => { ctx.beginPath(); ctx.moveTo(-LC / 2, HC / 2); ctx.lineTo(-LC / 2, Y0 + EP); ctx.lineTo(-col, Y0); ctx.quadraticCurveTo(0, Y0 + (dev ? 66 : 14), col, Y0); ctx.lineTo(LC / 2, Y0 + EP); ctx.lineTo(LC / 2, HC / 2); ctx.closePath(); };
+    const peint = (t, x, y, W, H, sombre) => { ctx.save(); ctx.shadowColor = 'rgba(60,30,10,.35)'; ctx.shadowBlur = 10 * e; ctx.shadowOffsetY = 3 * e; ctx.fillStyle = '#2b5fb4'; ctx.fill(); ctx.restore(); ctx.save(); ctx.clip(); ctx.drawImage(t, x, y, W, H); if (sombre) { ctx.fillStyle = `rgba(10,15,40,${sombre})`; ctx.fillRect(x, y, W, H); } ctx.restore(); ctx.strokeStyle = 'rgba(10,20,50,.55)'; ctx.lineWidth = 1.2; ctx.stroke(); };
+    const a = lis(5, 32, p), b = lis(36, 64, p), pli = lis(42, 64, p), c = lis(68, 88, p), f = lis(90, 100, p);
+    const X = -122 * (1 - a), ax = LC / 2 - 1, ay = Y0 + EP;
+    ctx.save(); ctx.translate(X, 0); contour(false); peint(tex.corps, -LC / 2, Y0, LC, HC, 0.3 * a); ctx.restore();
+    // la manche : pliée en deux dans sa longueur, son bord du haut vient se coller tout du long contre le côté droit du corps
     const manche = s => {
-      ctx.save(); const LM = 128, HM = 236;
-      // à plat : largeur entière ; fermée : pliée en deux, le long du corps
-      const x0 = s * 370, y0 = 40, x1 = s * 146, y1 = -HC / 2 + 128, ang = s * (-0.38) * b;
-      ctx.translate(x0 + (x1 - x0) * b, y0 + (y1 - y0) * b); ctx.rotate(ang); ctx.scale((1 - 0.42 * c) * (s < 0 ? 1 : -1), 1);
-      ctx.beginPath(); ctx.moveTo(-34, HM / 2); ctx.lineTo(-LM / 2, -HM / 2 + 46); ctx.quadraticCurveTo(-42, -HM / 2 + 30, -26, -HM / 2 + 4); ctx.quadraticCurveTo(0, -HM / 2 - 12, 26, -HM / 2 + 4); ctx.quadraticCurveTo(42, -HM / 2 + 30, LM / 2, -HM / 2 + 46); ctx.lineTo(34, HM / 2); ctx.closePath();
-      peint(tex.manche, -LM / 2, -HM / 2 - 12, LM, HM + 12, 0.1 * c); ctx.restore();
+      ctx.save(); ctx.scale(s, 1); const u = Math.PI / 2 + (TH - Math.PI / 2) * b, v = Math.PI + (Math.PI / 2 - Math.PI) * b, px = 350 + (ax - 350) * b, py = -LM / 2 + 20 + (ay + LM / 2 - 20) * b;
+      const moitie = (k, ombre) => { if (Math.abs(k) < 0.02) return; ctx.save(); ctx.transform(Math.cos(v) * k, Math.sin(v) * k, Math.cos(u), Math.sin(u), px, py); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(AH, 0); ctx.lineTo(PO, LM); ctx.lineTo(0, LM); ctx.closePath(); ctx.save(); ctx.clip(); ctx.drawImage(tex.manche, -AH, 0, 2 * AH, LM); if (ombre) { ctx.fillStyle = `rgba(10,15,40,${ombre})`; ctx.fillRect(-1, 0, AH + 2, LM); } ctx.restore(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(AH, 0); ctx.lineTo(PO, LM); ctx.lineTo(0, LM); ctx.strokeStyle = 'rgba(10,20,50,.5)'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore(); };
+      moitie(-Math.cos(Math.PI * pli), 0.35 * pli); moitie(1, 0); ctx.restore();
     };
     manche(-1); manche(1);
-    ctx.save(); ctx.translate(110 * (1 - a), 0); corps(true); peint(tex.corps, -LC / 2, -HC / 2, LC, HC, 0); ctx.restore();
-    // coutures en train de se faire
-    ctx.strokeStyle = '#ffce5a'; ctx.lineWidth = 4; ctx.setLineDash([9, 6]);
-    if (p > 24 && p < 66) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * col, -HC / 2); ctx.lineTo(s * (LC / 2 - 14), -HC / 2 + 22); ctx.stroke(); }
-    if (p > 50 && p < 90) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * (LC / 2 - 14), -HC / 2 + 22); ctx.lineTo(s * (LC / 2 - 16), -HC / 2 + 40); ctx.quadraticCurveTo(s * (LC / 2 - 4), -HC / 2 + HE * 0.7, s * LC / 2, -HC / 2 + HE); ctx.stroke(); }
-    if (p > 76 && p < 98) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * LC / 2, -HC / 2 + HE); ctx.lineTo(s * LC / 2, -HC / 2 + HE + (HC - HE) * lis(76, 90, p)); ctx.stroke(); }
+    ctx.save(); ctx.translate(-X, 0); contour(true); peint(tex.corps, -LC / 2, Y0, LC, HC, 0); ctx.restore();
+    // les coutures en train de se faire
+    const bout = s => { const x = ax + LM * Math.cos(TH) , y = ay + LM * Math.sin(TH) + PO; return [s * x, y]; };
+    ctx.strokeStyle = '#ffce5a'; ctx.lineWidth = 3.5; ctx.setLineDash([8, 6]);
+    if (p > 27 && p < 44) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * col, Y0); ctx.lineTo(s * LC / 2, Y0 + EP); ctx.stroke(); }
+    if (p > 60 && p < 72) for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * LC / 2, ay); ctx.lineTo(s * LC / 2, ay + AH); ctx.stroke(); }
+    if (p > 68 && p < 94) for (const s of [-1, 1]) { const [bx, by] = bout(s), l1 = Math.hypot(bx - s * LC / 2, by - ay - AH), l2 = HC / 2 - ay - AH, d = c * (l1 + l2), k = Math.min(1, d / l1); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + (s * LC / 2 - bx) * k, by + (ay + AH - by) * k); if (d > l1) ctx.lineTo(s * LC / 2, ay + AH + d - l1); ctx.stroke(); }
     ctx.setLineDash([]);
-    if (f > 0) { ctx.strokeStyle = '#f4f4ef'; ctx.lineWidth = 11 * f; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-col, -HC / 2 + 2); ctx.quadraticCurveTo(0, -HC / 2 + 54, col, -HC / 2 + 2); ctx.stroke(); ctx.strokeStyle = 'rgba(40,60,110,.4)'; ctx.lineWidth = 1.2; for (let i = 0; i <= 16; i++) { const t = i / 16, x = -col + 2 * col * t, y = -HC / 2 + 2 + 4 * 26 * t * (1 - t); ctx.beginPath(); ctx.moveTo(x, y - 5 * f); ctx.lineTo(x, y + 5 * f); ctx.stroke(); } }
+    // le col cheminée : des côtes bleues, montées sur l'encolure
+    if (f > 0) { const HT = 74 * f, y = Y0 - HT, g = col - 7, B2 = t => Y0 + 2 * t * (1 - t) * 66;
+      ctx.beginPath(); ctx.ellipse(0, y + 3, g, 8 * f, 0, 0, 7); ctx.fillStyle = '#14295a'; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-col - 2, Y0 + 1); ctx.quadraticCurveTo(-g + 1, Y0 - HT * 0.35, -g, y + 3); ctx.quadraticCurveTo(0, y + 3 + 16 * f, g, y + 3); ctx.quadraticCurveTo(g - 1, Y0 - HT * 0.35, col + 2, Y0 + 1); ctx.quadraticCurveTo(0, Y0 + 72, -col - 2, Y0 + 1); ctx.closePath();
+      peint(tex.col, -col - 4, y, 2 * col + 8, HT + 40, 0); }
     ctx.restore();
     $('avo').textContent = p;
-    $('asmT').innerHTML = p < 5 ? "<b>Tout est là, à plat :</b> un dos, un devant à l'encolure plus creuse, et deux manches. Quatre morceaux tricotés à leur forme, sans un coup de ciseaux." : p < 36 ? "<b>Les épaules d'abord.</b> Le devant se pose sur le dos, et l'on réunit les deux épaules." : p < 66 ? "<b>Puis les manches.</b> Le haut arrondi de la manche épouse l'emmanchure." : p < 90 ? "<b>Une seule longue couture</b> de chaque côté : du poignet à l'aisselle, puis de l'aisselle au bas du pull." : "<b>Enfin, le col.</b> On reprend les mailles autour de l'encolure, et on tricote une bordure. Il ne reste qu'à rentrer les fils.";
+    $('asmT').innerHTML = p < 5 ? "<b>Tout est là, à plat :</b> un dos et un devant, deux simples rectangles, et deux manches en trapèze. C'est la coupe du pull bleu de la maison : un corps droit, sans emmanchure creusée." : p < 36 ? "<b>Les épaules d'abord.</b> Le devant se pose sur le dos, et l'on réunit les deux épaules." : p < 66 ? "<b>Puis les manches.</b> Pliée en deux, chacune se coud à plat contre le bord droit du corps. La couture tombe un peu plus bas que l'épaule : on dit une épaule tombante." : p < 90 ? "<b>Une seule longue couture</b> de chaque côté : du poignet à l'aisselle, puis de l'aisselle au bas du pull." : "<b>Enfin, le col cheminée.</b> Une bande de côtes bleues, montée sur l'encolure, qui tient debout toute seule. Il ne reste qu'à rentrer les fils.";
   }
+
+  /* ---- couper dans le jacquard ---- */
+  function coupe() {
+    if (!tex.pan) { tex.pan = toile(72, 84, 10); tex.bord = toile(6, 84, 84, true); }
+    const p = +$('cp').value, W = $('coupe').clientWidth, { ctx, w, h } = fit($('coupe'), Math.max(300, Math.min(400, W * 0.72))), H = h - 56, L = Math.min(w * 0.62, H * 0.98), y0 = 34, x0 = w / 2;
+    const pts = lis(4, 34, p), ci = lis(38, 66, p), ou = lis(68, 86, p), bo = lis(84, 93, p), jeu = L * 0.11 * ou * (1 - lis(93, 100, p)); // à la fin, on boutonne
+    ctx.fillStyle = '#fde3e6'; ctx.fillRect(0, 0, w, h);
+    const larg = L / 2, u = L / 72;
+    for (const s of [-1, 1]) {
+      ctx.save(); ctx.translate(x0 + s * jeu, y0); if (s > 0) ctx.scale(1, 1);
+      const x = s < 0 ? -larg : 0; ctx.save(); ctx.shadowColor = 'rgba(60,30,10,.3)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; ctx.fillStyle = '#2b5fb4'; if (ou > 0) ctx.fillRect(x, 0, larg, H); ctx.restore();
+      ctx.drawImage(tex.pan, s < 0 ? 0 : tex.pan.width / 2, 0, tex.pan.width / 2, tex.pan.height, x, 0, larg, H);
+      // deux lignes de piqûre de chaque côté de la future coupe
+      ctx.strokeStyle = '#ffce5a'; ctx.lineWidth = 1.8; ctx.setLineDash([5, 3]); for (const d of [1.2, 2.2]) { ctx.beginPath(); ctx.moveTo(s * d * u, 0); ctx.lineTo(s * d * u, H * pts); if (pts > 0) ctx.stroke(); } ctx.setLineDash([]);
+      if (bo > 0) { const lb = 6 * u; ctx.save(); ctx.globalAlpha = Math.min(1, bo * 2); ctx.drawImage(tex.bord, s < 0 ? -2.6 * u : 2.6 * u - lb, 0, lb, H * bo); ctx.strokeStyle = 'rgba(10,20,50,.5)'; ctx.lineWidth = 1; ctx.strokeRect(s < 0 ? -2.6 * u : 2.6 * u - lb, 0, lb, H * bo); if (s > 0) for (let k = 0; k < 6; k++) { const y = H * (0.07 + k * 0.17); if (y > H * bo) break; ctx.beginPath(); ctx.arc(2.6 * u - lb / 2, y, u * 1.5, 0, 7); ctx.fillStyle = '#f4f1e6'; ctx.fill(); ctx.stroke(); } ctx.restore(); }
+      ctx.restore();
+    }
+    if (ci > 0 && ou === 0) { const yc = y0 + H * ci; ctx.strokeStyle = '#1a0509'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, yc); ctx.stroke(); // les ciseaux
+      ctx.save(); ctx.translate(x0, yc - 14); ctx.scale(1.25, 1.25); const o = 0.16 + 0.14 * Math.abs(Math.sin(p * 0.9));
+      for (const s of [-1, 1]) { ctx.save(); ctx.rotate(s * o); ctx.lineWidth = 1; ctx.strokeStyle = '#4b535e'; ctx.fillStyle = s < 0 ? '#c3c9d2' : '#dfe3e9'; ctx.beginPath(); ctx.moveTo(-3.4, -8); ctx.lineTo(3.4, -8); ctx.lineTo(3.2, 14); ctx.lineTo(s * 0.4, 40); ctx.lineTo(-3.2, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#c8102e'; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(s * -1, -17); ctx.stroke(); ctx.beginPath(); ctx.ellipse(s * -3.5, -27, 7, 10.5, 0, 0, 7); ctx.stroke(); ctx.restore(); }
+      ctx.fillStyle = '#4b535e'; ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, 7); ctx.fill(); ctx.restore(); }
+    $('cpo').textContent = p;
+    $('cpT').innerHTML = p < 5 ? "<b>Un devant en jacquard, d'une seule pièce.</b> Le motif court d'un bord à l'autre. On va oser l'impensable." : p < 38 ? "<b>D'abord, piquer.</b> Deux lignes de points serrés de chaque côté de la future coupe. Elles attrapent toutes les mailles et tous les flottés." : p < 68 ? "<b>Couper, entre les piqûres.</b> Le cœur bat un peu. Mais une maille coupée ne file pas de côté : elle s'arrête à la première ligne de points." : p < 88 ? "<b>Deux devants d'un coup,</b> et le motif reste parfaitement aligné de l'un à l'autre." : "<b>Une bande de côtes sur chaque bord,</b> qui cache la coupe, et des boutons. Le pull est devenu un gilet.";
+  }
+  $('cp').oninput = coupe;
   const w0 = () => $('asm').clientWidth;
   $('av').oninput = asm;
-  const tout = () => { ech(); manche(); asm(); };
+  const tout = () => { ech(); manche(); asm(); coupe(); };
   onResize(tout); tout();
 }
 </script>
