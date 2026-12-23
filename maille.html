@@ -13,7 +13,7 @@
   <div class="wrap">
     <p class="kicker">Chapitre</p>
     <h1>La maille</h1>
-    <p class="lede">Un tricot, c'est un seul fil, plié en boucles qui passent chacune dans la boucle du rang d'en dessous. Tout le reste de ce livre, des aiguilles de William Lee aux cartes perforées, ne sert qu'à fabriquer ces boucles plus vite.</p>
+    <p class="lede">Un tricot, c'est un seul fil, plié en boucles qui passent chacune dans la boucle du rang d'en dessous. Et toutes les machines à tricoter, du métier de William Lee en 1589 aux modèles à cartes perforées, n'ont qu'un but : former ces boucles plus vite.</p>
   </div>
 </header>
 
@@ -235,21 +235,22 @@
       const l = +document.getElementById('lb').value;
       document.getElementById('lbOut').textContent = l.toString().replace('.', ',') + ' mm';
       const c = l / KC, w = l / KW;                       // en mm
-      const W = cvG.clientWidth || 420, H = 300;
+      const W = cvG.clientWidth || 420, H = 350;
       const { ctx } = window.Livre.fit(cvG, H, W);
       ctx.fillStyle = '#2a0a10'; ctx.fillRect(0, 0, W, H);
-      const px = Math.min(14, (W - 120) / (w * 5.2));    // pixels par mm, fixe pour la plupart des écrans
-      const sw = w * px, sh = c * px, nx = 5, ny = Math.min(9, Math.floor((H - 70) / sh));
-      const x0 = 70, y0 = 20;
-      for (let r = 0; r < ny; r++) for (let k = 0; k < nx; k++) window.Livre.vee(ctx, x0 + k * sw, y0 + r * sh, sw, sh * 1.12, (k + r) % 4 === 1 ? '#d9302b' : '#c8102e');
+      const px = Math.min(15, (W - 100) / 30);           // pixels par mm : l'échelle ne change pas, seules les mailles grandissent
+      const sw = w * px, sh = c * px, x0 = 70, y0 = 14, r = Math.min(0.62 * px, sw * 0.215, sh * 0.29); // toujours le même fil, d'un peu plus d'un millimètre
+      const nx = Math.floor((W - x0 - 14) / sw), HT = H - y0 - 58, ny = Math.max(2, Math.floor((HT - 1.68 * sh - 2 * r) / sh) + 1), ht = (ny - 1) * sh + 1.68 * sh + 2 * r, ic = Math.floor(nx / 2), jc = Math.floor((ny - 1) / 2);
+      window.Livre.jersey(ctx, x0 - r, y0, nx * sw + 2 * r, ht, { w: sw, h: sh, r, x: r, mailles: nx, rangs: ny, y: 0.84 * sh + r, col: (i, j) => (i === ic && j === jc ? '#f3ead9' : '#d01a30') });
+      const yh = y0 + 0.84 * sh + r + (ny - 1 - jc) * sh - sh / 2; // la maille claire, celle que l'on mesure
       ctx.strokeStyle = '#f3e9e1'; ctx.fillStyle = '#f3e9e1'; ctx.lineWidth = 1.5; ctx.font = '700 13px system-ui, sans-serif';
       // largeur d'une maille
-      const yb = y0 + ny * sh + 16;
-      ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x0 + sw, yb); ctx.moveTo(x0, yb - 5); ctx.lineTo(x0, yb + 5); ctx.moveTo(x0 + sw, yb - 5); ctx.lineTo(x0 + sw, yb + 5); ctx.stroke();
-      ctx.textAlign = 'left'; ctx.fillText(`une maille : ${w.toFixed(1).replace('.', ',')} mm de large`, x0, yb + 20);
+      const yb = y0 + ht + 12, xb = x0 + ic * sw;
+      ctx.beginPath(); ctx.moveTo(xb, yb); ctx.lineTo(xb + sw, yb); ctx.moveTo(xb, yb - 5); ctx.lineTo(xb, yb + 5); ctx.moveTo(xb + sw, yb - 5); ctx.lineTo(xb + sw, yb + 5); ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillText(`une maille : ${w.toFixed(1).replace('.', ',')} mm de large`, xb + sw / 2, yb + 21);
       // hauteur d'un rang
-      ctx.beginPath(); ctx.moveTo(x0 - 14, y0); ctx.lineTo(x0 - 14, y0 + sh); ctx.moveTo(x0 - 19, y0); ctx.lineTo(x0 - 9, y0); ctx.moveTo(x0 - 19, y0 + sh); ctx.lineTo(x0 - 9, y0 + sh); ctx.stroke();
-      ctx.save(); ctx.translate(x0 - 22, y0 + sh / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(`${c.toFixed(1).replace('.', ',')} mm`, 0, 0); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(x0 - 20, yh); ctx.lineTo(x0 - 20, yh + sh); ctx.moveTo(x0 - 25, yh); ctx.lineTo(x0 - 15, yh); ctx.moveTo(x0 - 25, yh + sh); ctx.lineTo(x0 - 15, yh + sh); ctx.stroke();
+      ctx.save(); ctx.translate(x0 - 32, yh + sh / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(`${c.toFixed(1).replace('.', ',')} mm`, 0, 0); ctx.restore();
       // le fil pour un mètre d'écharpe : 47 mailles, deux fils par rang (l'un tricote, l'autre flotte)
       const rangsParMetre = 1000 / c, filParRang = 47 * l + 47 * w;
       const metres = rangsParMetre * filParRang / 1000;

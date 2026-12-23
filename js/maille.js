@@ -74,20 +74,30 @@
   /* ---------- la torsion ---------- */
   (function () {
     const V = vitrine($('cvFil'), { H: 300, d: 14, yaw: 0.25, pitch: 0.2, ratio: 1.7, r: 6.5 }); if (!V) return;
-    const m = V.S.mesh(null), g = new Geo(80000); V.montre([{ m }]); let nb = 3, sens = -1, but = 0.55, t = -1, sale = true;
+    const m = V.S.mesh(null), g = new Geo(80000); V.montre([{ m }]); let nb = 3, sens = 1, but = 0.55, t = -1, sale = true;
     const al = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return x - Math.floor(x); }, TEINTES = [ROUGE, '#e9ddc9', '#8e1a22', '#e26a5c'];
     function bati() {
-      g.vide(); const L = 13, N = 90, lache = 1 + (1 - t) * (1 - t) * 1.3, F = nb === 1 ? 46 : nb === 2 ? 34 : 26, rb = (nb === 1 ? 0.95 : nb === 2 ? 0.66 : nb === 3 ? 0.58 : 0.5) * lache, R = nb === 1 ? 0 : rb * 0.86 / Math.sin(Math.PI / nb), k2 = sens * t * 1.25, k1 = nb === 1 ? sens * t * 1.5 : -sens * t * 2.3;
-      for (let b = 0; b < nb; b++) for (let f = 0; f < F; f++) {
-        const u = Math.sqrt((f + 0.5) / F), a0 = f * 2.39996, r0 = rb * u, folle = al(f, b) > 0.93, pts = [], fr = 0.7 + al(f, b + 9) * 1.2;
-        for (let i = 0; i <= N; i++) { const x = (i / N - 0.5) * L, A = k2 * x + b * Math.PI * 2 / nb, a = a0 + (k1 + k2) * x, ond = (1 - t * 0.7) * 0.09 * Math.sin(x * fr * 2 + f * 3), rr = r0 + ond + (folle ? 0.42 * Math.pow(Math.max(0, Math.sin(x * 0.5 + f)), 6) : 0); pts.push([x, Math.sin(A) * R + Math.sin(a) * rr, Math.cos(A) * R + Math.cos(a) * rr + ond]); }
-        g.tube(pts, rb * 0.92 / Math.sqrt(F), shade(TEINTES[nb === 1 ? 0 : b], (al(f, b + 3) - 0.5) * 0.22), 4, 6);
+      // Chaque brin est un faisceau à part, rond, qui touche ses voisins sans s'y mêler : ses fibres tournent autour de lui et ne passent jamais dans un autre.
+      g.vide(); const L = 13, lache = 1 + (1 - t) * (1 - t) * 0.55, rb = [0, 0.95, 0.72, 0.6, 0.52][nb] * lache, k2 = sens * t * 1.7;
+      let R = 0; if (nb > 1) for (let q = 0; q < 8; q++) R = rb * 1.02 * Math.sqrt(1 + (k2 * R * Math.cos(Math.PI / nb)) ** 2) / Math.sin(Math.PI / nb);
+      const k1 = nb === 1 ? k2 : -k2 * (1 + R / rb) * 1.08, F = [0, 330, 240, 190, 150][nb], rf = rb * 0.05, coeur = rb * (0.72 + 0.2 * Math.min(1, t * 2.5));
+      const pt = (b, x, f, r) => { const A = nb > 1 ? k2 * x + b * Math.PI * 2 / nb : 0, s = Math.sin(A), c = Math.cos(A), v = k2 * R, n = Math.hypot(1, v), u = Math.cos(f) * r, w = Math.sin(f) * r / n; return [x - w * v, s * (R + u) + c * w, c * (R + u) - s * w]; };
+      for (let b = 0; b < nb; b++) {
+        const teinte = TEINTES[nb === 1 ? 0 : b], ame = []; for (let i = 0; i <= 80; i++) ame.push(pt(b, (i / 80 - 0.5) * L, 0, 0));
+        g.tube(ame, coeur, shade(teinte, -0.3), 4, 14);
+        for (let f = 0; f < F; f++) { // des fibres courtes : chacune sort du cœur, court à la surface, y rentre ; quelques bouts dépassent
+          const lg = 3.2 + al(f, b) * 3.4, x0 = -L / 2 - 1.5 + ((f * 0.56984 + b * 0.37) % 1) * (L + 1), f0 = f * 0.75488 * Math.PI * 2 + al(f, b + 5) * 0.3, bout = al(f, b + 7) > 0.86, haut = 0.9 + 0.12 * al(f, b + 2), on = al(f, b + 9) * 6.3, n = 22, P = [];
+          for (let i = 0; i <= n; i++) { const e = i / n, x = x0 + e * lg; if (x < -L / 2 || x > L / 2) continue;
+            const bord = Math.min(1, e * 6, bout ? 1 : (1 - e) * 6), sort = bout ? Math.max(0, e - 0.72) / 0.28 : 0;
+            P.push(pt(b, x, f0 + k1 * x + (0.1 + 0.22 * (1 - t)) * Math.sin(x * 1.7 + on), coeur * 0.9 + (rb * haut - coeur * 0.9) * bord + rb * (0.03 + 0.1 * (1 - t)) * Math.sin(x * 2.3 + on) + sort * sort * rb * (0.35 + 0.5 * al(f, b + 4)))); }
+          if (P.length > 2) g.tube(P, e => rf * (bout ? 1 - 0.5 * e : 1), shade(teinte, (al(f, b + 3) - 0.5) * 0.34), 4, 5);
+        }
       }
       V.S.maj(m, g);
-      $('filTxt').innerHTML = t < 0.12 ? '<b>Une mèche.</b> Les fibres sont côte à côte, sans rien pour les tenir. On tire, et elle se casse.' : t > 0.85 ? "<b>Trop tordu.</b> Le fil est dur, nerveux, et fait des boucles tout seul dès qu'il n'est plus tendu. On garde cet effet pour les crêpes." : nb === 1 ? '<b>Un seul brin.</b> Moelleux et léger, mais fragile, et la torsion que rien ne compense peut faire pencher le jersey.' : `<b>${nb} brins retors.</b> Les brins tournent dans un sens, le fil dans l'autre. Le fil est rond, solide et tranquille : parfait pour la machine.`;
+      $('filTxt').innerHTML = t < 0.12 ? '<b>Une mèche.</b> Les fibres sont côte à côte, sans rien pour les tenir. On tire, et elle se casse.' : t > 0.85 ? "<b>Trop tordu.</b> Le fil est dur, nerveux, et fait des boucles tout seul dès qu'il n'est plus tendu. On garde cet effet pour les crêpes." : nb === 1 ? '<b>Un seul brin.</b> Moelleux et léger, mais fragile, et la torsion que rien ne compense peut faire pencher le jersey.' : `<b>${nb} brins retors.</b> Chaque brin garde ses propres fibres : elles tournent dans un sens, et les brins s'enroulent dans l'autre. Les deux effets s'annulent, si bien qu'en surface les fibres sont presque dans l'axe du fil alors que les brins, eux, sont en biais. Le fil est rond, solide et tranquille : parfait pour la machine.`;
     }
     V.anime = dt => { if (t < 0) t = but; const e = but - t; if (Math.abs(e) > 0.003) { t += e * Math.min(1, dt / 100); sale = true; } if (!sale) return false; sale = false; bati(); return true; };
-    $('tors').oninput = e => (but = e.target.value / 100); $('sens').onclick = () => { sens = -sens; sale = true; $('sens').textContent = sens < 0 ? 'Torsion S' : 'Torsion Z'; };
+    $('tors').oninput = e => (but = e.target.value / 100); $('sens').onclick = () => { sens = -sens; sale = true; $('sens').textContent = sens > 0 ? 'Torsion S' : 'Torsion Z'; };
     document.querySelectorAll('[data-b]').forEach(b => (b.onclick = () => { nb = +b.dataset.b; sale = true; document.querySelectorAll('[data-b]').forEach(q => q.setAttribute('aria-pressed', q === b)); }));
   })();
 

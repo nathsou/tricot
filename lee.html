@@ -260,7 +260,7 @@
 {
   const ETAPES = [
     "<b>1. On pose le fil.</b> Un fil neuf est posé en travers de toutes les aiguilles, sur les tiges, derrière les becs. Les mailles du rang d'avant sont plus loin sur les tiges.",
-    "<b>2. Les platines le plient.</b> De fines lames de métal, les <em>platines</em>, descendent entre les aiguilles et poussent le fil vers le bas : il forme une boucle entre chaque paire d'aiguilles. C'est le <em>cueillage</em>.",
+    "<b>2. Les platines le plient.</b> De fines lames de métal, les <em>platines</em>, descendent l'une après l'autre entre les aiguilles. Le fil reste droit tant qu'aucune ne le touche. Chacune, en le poussant, tire de la bobine de quoi faire une boucle. (Le vrai métier s'y prend en deux temps, comme on le voit plus bas.) C'est le <em>cueillage</em>.",
     "<b>3. Sous les becs.</b> Les boucles neuves sont avancées le long des tiges jusque sous les becs, dans le crochet.",
     "<b>4. La presse.</b> Une barre, la <em>presse</em>, appuie sur tous les becs à la fois. Leur pointe entre dans la châsse : les crochets sont fermés, avec la boucle neuve dedans.",
     "<b>5. L'abattage.</b> Les platines poussent tout le tricot vers l'avant. Les anciennes boucles montent sur les becs fermés, la presse peut se relever, et elles tombent par-dessus le bout des aiguilles : les boucles neuves viennent de passer à travers elles.",
@@ -281,7 +281,7 @@
       const x0 = pad + q * (cw + pad), sw = cw / n, sh = sw * 0.8;
       ctx.save(); ctx.beginPath(); ctx.rect(x0, 30, cw, H - 40); ctx.clip();
       ctx.fillStyle = shade(col, -0.5); ctx.fillRect(x0, 30, cw, H - 40);
-      for (let y = 30 - sh * 0.15; y < H; y += sh) for (let i = 0; i < n; i++) vee(ctx, x0 + i * sw, y, sw, sh, col);
+      window.Livre.jersey(ctx, x0, 30, cw, H - 40, { w: sw, h: sh, r: sw * 0.2, mailles: n, rangs: Math.ceil((H - 40) / sh) + 2, y: -sh / 2, col: () => col });
       ctx.restore();
       ctx.fillStyle = couleur('--encre');
       ctx.font = '700 14px system-ui, sans-serif'; ctx.textAlign = 'center';

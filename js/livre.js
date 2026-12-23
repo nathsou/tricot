@@ -24,7 +24,7 @@
     ] },
     { t: 'Pour finir', annexe: true, s: 'La chronologie et les sources', ch: [
       { f: 'frise.html', t: 'La frise du temps', s: "Mille ans de mailles, de l'Égypte à Mulhouse" },
-      { f: 'sources.html', t: 'Sources', s: "D'où viennent les faits de ce livre" },
+      { f: 'sources.html', t: 'Sources', s: "D'où viennent les faits racontés ici" },
     ] },
   ];
   const ROMAIN = ['I', 'II', 'III', 'IV', 'V'];
@@ -97,70 +97,59 @@
   /* Le fil : chaque maille est une petite image calculée une fois (fil retors, ombre, fibres), puis recopiée. */
   const cache = new Map();
   const bruit = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-  // Peint un fil le long d'une suite de points [x, y, rayon] (en pixels) dans une image RGBA.
-  function peintFil(img, W, H, pts, rgb, pas, graine) {
-    let long = 0;
-    const L = pts.map((p, i) => (i ? (long += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])) : 0));
-    let rmax = 0; pts.forEach(p => (rmax = Math.max(rmax, p[2])));
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    const x0 = Math.max(0, Math.floor(Math.min(...xs) - rmax - 1)), x1 = Math.min(W, Math.ceil(Math.max(...xs) + rmax + 1));
-    const y0 = Math.max(0, Math.floor(Math.min(...ys) - rmax - 1)), y1 = Math.min(H, Math.ceil(Math.max(...ys) + rmax + 1));
-    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-      const px = x + 0.5, py = y + 0.5;
-      let bd = 1e9, bl = 0, bs = 0, br = 1, bnx = 0, bny = 0;
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy || 1;
-        const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / q));
-        const ex = px - a[0] - dx * t, ey = py - a[1] - dy * t, r = a[2] + (b[2] - a[2]) * t, d = Math.hypot(ex, ey) - r;
-        if (d < bd) { bd = d; br = r; bl = L[i - 1] + Math.sqrt(q) * t; bs = (ex * dy - ey * dx) / Math.sqrt(q) / r; bnx = ex / r; bny = ey / r; }
-      }
-      const al = Math.max(0, Math.min(1, 0.5 - bd));
-      if (!al) continue;
-      const nz = Math.sqrt(Math.max(0, 1 - bnx * bnx - bny * bny));
-      // brins retors : des rayures en biais, plus marquées au milieu du fil
-      const ph = (bl / pas + bs * 0.55) * Math.PI * 2, brin = Math.pow(0.5 + 0.5 * Math.cos(ph), 0.7);
-      const li = Math.max(0, -0.42 * bnx - 0.55 * bny + 0.72 * nz);
-      let v = 0.42 + 0.66 * li;
-      v *= 0.8 + 0.24 * brin;
-      v *= 0.95 + 0.1 * bruit(x + graine * 17, y * 0.5);
-      v *= 0.62 + 0.38 * Math.min(1, nz * 1.9);
-      const sp = Math.pow(li, 8) * 0.12 * brin;
-      const o = (y * W + x) * 4, A = img[o + 3] / 255;
-      for (let c = 0; c < 3; c++) img[o + c] = img[o + c] * (1 - al) + Math.min(255, rgb[c] * v + 255 * sp + 5) * al;
-      img[o + 3] = 255 * (al + A * (1 - al));
-    }
+  // Une vraie boucle de jersey, vue de face : le pied entre deux mailles, une jambe, la tête, l'autre jambe.
+  // L'unité est la largeur d'une maille ; y monte, z vient vers l'œil. att : rangs d'attente (maille glissée).
+  function boucle2D(H, prof, att, dos) {
+    const P = [], hh = 0.84 * H;
+    for (let q = 0; q <= 48; q++) { const v = q / 48, t = (v - 0.5) * Math.PI * 2, u = (Math.cos(t) + 1) / 2; P.push([v + 0.19 * Math.sin(2 * t) * (att ? 0.7 : 1), -hh + u * (2 * hh + att * H), (dos ? 1 : -1) * prof * Math.cos(2 * t)]); }
+    return P;
   }
+  // Peint des fils qui se croisent : à chaque pixel, c'est le fil le plus proche de l'œil que l'on voit.
+  // fils : [{ P: [[x, y, z], …] en pixels, rgb, id }] ; garde : ne rendre que ce fil-là.
+  function peintFils(W, H, fils, r, garde) {
+    const Z = new Float32Array(W * H).fill(-1e9), I = new Int32Array(W * H).fill(-1), N = new Float32Array(W * H * 4), im = new ImageData(W, H), D = im.data, pas = r * 1.9;
+    fils.forEach((f, id) => {
+      let long = 0;
+      for (let i = 1; i < f.P.length; i++) {
+        const a = f.P[i - 1], b = f.P[i], dx = b[0] - a[0], dy = b[1] - a[1], q = dx * dx + dy * dy || 1e-6, l = Math.sqrt(q), lz = Math.hypot(l, b[2] - a[2]);
+        const x0 = Math.max(0, Math.floor(Math.min(a[0], b[0]) - r)), x1 = Math.min(W - 1, Math.ceil(Math.max(a[0], b[0]) + r)), y0 = Math.max(0, Math.floor(Math.min(a[1], b[1]) - r)), y1 = Math.min(H - 1, Math.ceil(Math.max(a[1], b[1]) + r));
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+          const px = x + 0.5 - a[0], py = y + 0.5 - a[1], t = Math.max(0, Math.min(1, (px * dx + py * dy) / q)), ex = px - dx * t, ey = py - dy * t, d2 = (ex * ex + ey * ey) / (r * r); if (d2 >= 1) continue;
+          const nz = Math.sqrt(1 - d2), z = a[2] + (b[2] - a[2]) * t + nz * r, k = y * W + x; if (z <= Z[k]) continue;
+          Z[k] = z; I[k] = id; N[k * 4] = ex / r; N[k * 4 + 1] = ey / r; N[k * 4 + 2] = nz; N[k * 4 + 3] = (long + lz * t) / pas + (ex * dy - ey * dx) / l / r * 0.5;
+        }
+        long += lz;
+      }
+    });
+    for (let k = 0; k < W * H; k++) {
+      const id = I[k]; if (id < 0 || (garde !== undefined && id !== garde)) continue;
+      const nx = N[k * 4], ny = N[k * 4 + 1], nz = N[k * 4 + 2], li = Math.max(0, -0.42 * nx - 0.55 * ny + 0.72 * nz), brin = Math.pow(0.5 + 0.5 * Math.cos(N[k * 4 + 3] * Math.PI * 2), 0.7);
+      const fond = Math.max(0, Math.min(1, (Z[k] / r + 1.1) / 2.6)), v = (0.42 + 0.66 * li) * (0.8 + 0.24 * brin) * (0.62 + 0.38 * Math.min(1, nz * 1.9)) * (0.42 + 0.6 * fond) * (0.95 + 0.1 * bruit(k % W, (k / W) * 0.5)), sp = Math.pow(li, 8) * 30 * brin, c = fils[id].rgb;
+      for (let q = 0; q < 3; q++) D[k * 4 + q] = Math.min(255, c[q] * v * 1.08 + sp + 5); D[k * 4 + 3] = 255;
+    }
+    return im;
+  }
+  const enRgb = c => { const k = parseInt(c.slice(1), 16); return [k >> 16, (k >> 8) & 255, k & 255]; };
+  // passe une image calculée deux fois trop grande dans une toile à la bonne taille : les bords sont lissés
+  function reduit(im, w, h) { const a = document.createElement('canvas'), b = document.createElement('canvas'); a.width = im.width; a.height = im.height; a.getContext('2d').putImageData(im, 0, 0); b.width = w; b.height = h; const c = b.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(a, 0, 0, w, h); return b; }
+  // Un morceau de jersey entier, à n'importe quelle échelle. w, h : la maille ; r : le rayon du fil ; col(i, j) : sa couleur, j compté du bas.
+  function jersey(ctx, x, y, W, H, o) {
+    const m = ctx.getTransform(), e = Math.min(4, 2 * Math.hypot(m.a, m.b)), F = [];
+    for (let j = 0; j < o.rangs; j++) { let P = [], c0 = null; const lance = () => { if (P.length) F.push({ P, rgb: enRgb(c0) }); };
+      for (let i = 0; i < o.mailles; i++) { const c = o.col(i, j), B = boucle2D(o.h / o.w, (o.prof || 1.12) * o.r / o.w, 0).map(p => [((o.x || 0) + (i + p[0]) * o.w) * e, (H - (o.y || 0) - (j * o.h + p[1] * o.w)) * e, p[2] * o.w * e]); if (c !== c0) { lance(); P = []; c0 = c; } P.push(...B); }
+      lance(); }
+    ctx.drawImage(reduit(peintFils(Math.ceil(W * e), Math.ceil(H * e), F, o.r * e), Math.ceil(W * e / 2), Math.ceil(H * e / 2)), x, y, W, H);
+  }
+  // Une maille seule, découpée dans du jersey : exactement ce qu'on en voit quand ses voisines sont là. Posées côte à côte, elles s'emboîtent.
   function maille(genre, col, w, h, n, ech, g) {
-    const q = Math.min(3, ech), pw = Math.max(4, Math.round(w * q)), ph = Math.max(3, Math.round(h * q)), hr = ph / n;
+    const q = Math.min(3, ech, 150 / w), pw = Math.max(4, Math.round(w * q)), ph = Math.max(3, Math.round(h * q)), hr = ph / n;
     const cle = genre + col + pw + 'x' + ph + 'x' + n + g;
     let im = cache.get(cle);
     if (im) return im;
     if (cache.size > 900) cache.clear();
-    const mx = Math.ceil(pw * 0.16), my = Math.ceil(hr * 0.42), cv = document.createElement('canvas');
-    cv.width = pw + 2 * mx; cv.height = ph + 2 * my;
-    const c = cv.getContext('2d'), data = c.createImageData(cv.width, cv.height);
-    const k = parseInt(col.slice(1), 16), rgb = [k >> 16, (k >> 8) & 255, k & 255], pas = Math.max(3, pw * 0.3);
-    if (genre === 'V') {
-      for (const s of [-1, 1]) {
-        const pts = [];
-        for (let i = 0; i <= 14; i++) {
-          const t = i / 14, e = t * t * (3 - 2 * t);
-          pts.push([mx + pw * (0.5 + s * (0.095 + 0.225 * e + 0.045 * Math.sin(t * Math.PI))), my + ph + hr * 0.2 - (ph + hr * 0.42) * t,
-            pw * (0.13 + 0.12 * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.86))) / (n > 1 ? 1.12 : 1)]);
-        }
-        peintFil(data.data, cv.width, cv.height, pts, rgb, pas, g + s);
-      }
-    } else {
-      const arc = (y, a, x0, x1, r) => {
-        const pts = [];
-        for (let i = 0; i <= 14; i++) { const t = i / 14, x = x0 + (x1 - x0) * t; pts.push([mx + pw * x, my + ph * (y - a * Math.sin(Math.PI * t)), pw * r * (0.7 + 0.3 * Math.sin(Math.PI * t))]); }
-        peintFil(data.data, cv.width, cv.height, pts, rgb, pas, g + y);
-      };
-      arc(0.98, -0.06, -0.16, 0.32, 0.22); arc(0.98, -0.06, 0.68, 1.16, 0.22);
-      arc(0.72, 0.4, 0.02, 0.98, 0.25);
-    }
-    c.putImageData(data, 0, 0);
-    im = { cv, mx: mx / pw, my: my / ph };
+    const E = 2, R = Math.min(0.205 * pw, 0.27 * hr), mx = Math.ceil(R + 1), my = Math.ceil(hr * 0.42 + R + 1), Hm = hr / pw, W = pw + 2 * mx, H = ph + 2 * my, F = [], rgb = enRgb(col), dos = genre !== 'V', cy = my + ph - hr / 2;
+    for (let j = -2; j <= n + 1; j++) for (let i = -1; i <= 1; i++) { if (i === 0 && j > 0 && j < n) continue; const moi = !i && !j; if (moi) F.moi = F.length; F.push({ rgb, P: boucle2D(Hm, 1.05 * R / pw, moi ? n - 1 : 0, dos).map(p => [(mx + (i + p[0]) * pw) * E, (cy - j * hr - p[1] * pw) * E, p[2] * pw * E]) }); }
+    im = { cv: reduit(peintFils(W * E, H * E, F, R * E, F.moi), W, H), mx: mx / pw, my: my / ph };
     cache.set(cle, im);
     return im;
   }
@@ -257,6 +246,6 @@
     g.forEach((r, y) => r.forEach((v, x) => { if (v) s.fillRect(x - 2, y + 1, 1, 1); }));
   }
 
-  window.Livre = { PARTIES, CHAPITRES, TITRE, tricot, reduce, shade, vee, bump, fit, onResize, boucle, luluSprite, couleur, LAINES, sommaire };
+  window.Livre = { PARTIES, CHAPITRES, TITRE, tricot, reduce, shade, vee, bump, jersey, fit, onResize, boucle, luluSprite, couleur, LAINES, sommaire };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', barres); else barres();
 })();
